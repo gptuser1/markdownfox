@@ -14,10 +14,6 @@ object FolderReducer {
                 state.copy(filter = "")
             }
 
-            FolderAction.TogglePanel -> {
-                state.copy(panelCollapsed = !state.panelCollapsed)
-            }
-
             is FolderAction.Filter -> {
                 state.copy(filter = action.text)
             }

@@ -20,8 +20,6 @@
     <string name="more">More</string>
     <string name="open_folder_drawer">Open folder</string>
     <!-- UX2-4: the same ≡ collapses and restores the docked folder panel on tablets. -->
-    <string name="hide_folder_panel">Hide folder</string>
-    <string name="show_folder_panel">Show folder</string>
     <string name="close_folder_drawer">Close the file list</string>
     <string name="unsaved_dot">Unsaved</string>
     <string name="save">Save</string>

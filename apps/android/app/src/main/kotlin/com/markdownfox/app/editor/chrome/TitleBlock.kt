@@ -2,6 +2,7 @@ package com.markdownfox.app.editor.chrome
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -15,6 +16,7 @@ import androidx.compose.foundation.layout.sizeIn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.Layout
@@ -50,8 +52,9 @@ private val BadgeShape = RoundedCornerShape(4.dp)
 private val FullBreadcrumbWidth = 360.dp
 
 /**
- * The name, the red dot and the status line or breadcrumb. Nothing is tapped here:
- * the Navigator opens from the header's magnifier, so the title is pure text.
+ * The name, the red dot and the status line or breadcrumb. The block is one
+ * button: a tap opens the Navigator (and closes it while it is open), the
+ * pointer of the magnifier it replaced, so the header has one less 48 dp slot.
  *
  * @param compact one line instead of two, for a large font in a bar with
  *   little height (UX-7): "name ● · Couldn't save". The status is kept
@@ -65,6 +68,9 @@ fun TitleBlock(
     compact: Boolean = false,
 ) {
     val title = state.title.ifEmpty { stringResource(R.string.untitled) }
+    val navigatorOpen = state.navigator != null
+    val navigatorLabel =
+        stringResource(if (navigatorOpen) R.string.close_navigator else R.string.open_navigator)
     Row(modifier, verticalAlignment = Alignment.CenterVertically) {
         BoxWithConstraints(
             contentAlignment = Alignment.CenterStart,
@@ -72,6 +78,13 @@ fun TitleBlock(
                 Modifier
                     .weight(1f)
                     .heightIn(min = SS.dimens.pillHitArea)
+                    .clickable(
+                        interactionSource = remember { MutableInteractionSource() },
+                        indication = null,
+                        role = Role.Button,
+                        onClickLabel = navigatorLabel,
+                    ) { onAction(EditorAction.NavigatorTapped) }
+                    .testTag(TITLE_TAP_TAG)
                     .padding(horizontal = SS.dimens.grid * 2, vertical = SS.dimens.grid),
         ) {
             val wide = maxWidth >= FullBreadcrumbWidth
@@ -104,6 +117,9 @@ fun TitleBlock(
         if (state.bigFile) BigFileChip { onAction(EditorAction.BigFileChipTapped) }
     }
 }
+
+/** The title block's tap target, which opens the Navigator. */
+const val TITLE_TAP_TAG = "title-tap"
 
 private const val TITLE_ID = "title"
 private const val DOT_ID = "dot"

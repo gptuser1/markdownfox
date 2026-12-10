@@ -208,15 +208,15 @@ class ChromeCountTest {
 
     @Test
     @Config(qualifiers = "w900dp-h1200dp-320dpi")
-    fun `docked, Save all appears with the first unsaved file and goes with the last`() {
-        show(Samples.unsaved.copy(folder = folder(dirty = true)))
+    fun `on a tablet the drawer offers Save all while a file is unsaved`() {
+        show(Samples.unsaved.copy(folder = folder(dirty = true), folderDrawer = true))
         assertTrue(SAVE_ALL in labels())
     }
 
     @Test
     @Config(qualifiers = "w900dp-h1200dp-320dpi")
-    fun `docked and clean, there is no Save all`() {
-        show(Samples.saved.copy(folder = folder(dirty = false)))
+    fun `a clean tablet drawer has no Save all`() {
+        show(Samples.saved.copy(folder = folder(dirty = false), folderDrawer = true))
         assertFalse(SAVE_ALL in labels())
         assertNoDialog()
     }

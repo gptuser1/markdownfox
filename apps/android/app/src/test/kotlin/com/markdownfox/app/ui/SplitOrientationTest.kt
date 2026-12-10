@@ -71,7 +71,7 @@ class SplitOrientationTest {
         assertTrue(splitSideBySide(800.dp, 800.dp, 800.dp))
         // Wide but small (a 500 x 300 dp split-screen window): 250 dp columns would be too thin.
         assertFalse(splitSideBySide(500.dp, 500.dp, 300.dp))
-        // A docked folder panel narrows the page below 600 dp: stacked even in landscape.
+        // A page narrowed below 600 dp (a small window, a phone's side dock): stacked even in landscape.
         assertFalse(splitSideBySide(560.dp, 900.dp, 600.dp))
     }
 

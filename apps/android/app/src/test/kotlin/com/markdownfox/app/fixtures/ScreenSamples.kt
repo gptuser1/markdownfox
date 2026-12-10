@@ -36,7 +36,7 @@ object ScreenSamples {
             FolderEntryRow("e", "todo.txt", 0, false, muted = true),
         )
 
-    /** A folder with one unsaved file, docked or as a closed drawer depending on the width. */
+    /** A folder with one unsaved file, shown in the drawer. */
     val folder = FolderUiState("product-docs", "t", rows, fileCount = 4, unsavedCount = 1)
 
     /** The current file has a long name, to show what a 360 dp header does with it. */
@@ -73,13 +73,13 @@ object ScreenSamples {
 
     val split600: EditorUiState = Samples.section.copy(mode = ViewMode.Split)
 
-    /** handbook.md is the file on screen, so it is the row the panel marks current, as in the header. */
-    val docked: EditorUiState =
+    /** handbook.md is the file on screen, so it is the row the drawer marks current, as in the header. */
+    val tablet: EditorUiState =
         Samples.section.copy(
             folder = folder.copy(rows = rows.map { if (it.current) it.copy(name = Samples.section.title) else it }),
         )
 
-    val wideSplit: EditorUiState = docked.copy(mode = ViewMode.Split)
+    val wideSplit: EditorUiState = tablet.copy(mode = ViewMode.Split)
 
     private const val HOUR = 3_600_000L
 

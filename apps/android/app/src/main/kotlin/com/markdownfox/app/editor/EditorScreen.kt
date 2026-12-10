@@ -33,7 +33,6 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.union
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsPadding
-import androidx.compose.material3.VerticalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
@@ -56,7 +55,6 @@ import androidx.compose.ui.unit.dp
 import com.markdownfox.app.R
 import com.markdownfox.app.core.ui.SS
 import com.markdownfox.app.editor.chrome.EditorBannerView
-import com.markdownfox.app.editor.chrome.FolderButton
 import com.markdownfox.app.editor.chrome.LandscapeBar
 import com.markdownfox.app.editor.chrome.TopBar
 import com.markdownfox.app.editor.chrome.stripDocumentFor
@@ -81,9 +79,7 @@ import com.markdownfox.app.ui.strip.StripMode
 import com.markdownfox.app.ui.strip.StripRows
 import kotlin.math.roundToInt
 
-/** The folder panel docks from this width (ux-spec "Layouts"). */
-private val DockedWidth = 840.dp
-private val PanelWidth = 300.dp
+/** The folder drawer's width, at every window size. */
 private val DrawerWidth = 320.dp
 
 /** A window this short is a phone on its side: one 48 dp bar, no bottom bar. */
@@ -123,16 +119,18 @@ fun EditorScreen(
     val largeFont = LocalDensity.current.fontScale > LARGE_FONT_SCALE
     BoxWithConstraints(modifier.fillMaxSize().background(SS.colors.bg)) {
         val landscape = maxWidth > maxHeight && maxHeight < LandscapeMaxHeight
-        val docked = maxWidth >= DockedWidth && state.folder != null
-        val layout = ScreenLayout(landscape, docked, imeVisible, largeFont, stripRows, wide = maxWidth > maxHeight)
-        val drawerOpen = !docked && state.folderDrawer
-        val behindDrawer = if (drawerOpen) Modifier.clearAndSetSemantics {} else Modifier
-        // One progress for the whole drawer movement: the panel slides in on it and the
-        // editor behind is pushed along with it (SquircleCE's drawer, ux-spec "Drawer").
+        val layout = ScreenLayout(landscape, imeVisible, largeFont, stripRows, wide = maxWidth > maxHeight)
+        val behindDrawer = if (state.folderDrawer) Modifier.clearAndSetSemantics {} else Modifier
+        // One progress for the whole drawer movement: the panel slides in over the
+        // editor on it, and the editor behind is pushed along with it (SquircleCE's
+        // drawer, ux-spec "Drawer"). The same at every width: a panel that instead
+        // docked beside the text appeared and shoved the page over in one frame.
         val drawerSlide = remember { Animatable(0f) }
-        LaunchedEffect(state.folderDrawer, docked) {
-            val target = if (state.folderDrawer && !docked) 1f else 0f
-            drawerSlide.animateTo(target, tween(DRAWER_MILLIS, easing = FastOutSlowInEasing))
+        LaunchedEffect(state.folderDrawer) {
+            drawerSlide.animateTo(
+                if (state.folderDrawer) 1f else 0f,
+                tween(DRAWER_MILLIS, easing = FastOutSlowInEasing),
+            )
         }
         val density = LocalDensity.current
         val drawerPx = with(density) { minOf(DrawerWidth.toPx(), maxWidth.toPx()) }
@@ -146,17 +144,9 @@ fun EditorScreen(
                 .offset { IntOffset((drawerPx * DRAWER_PUSH * drawerSlide.value).roundToInt(), 0) }
                 .then(behindDrawer),
         ) {
-            if (docked && !state.folder.panelCollapsed) {
-                FolderPanel(
-                    state.folder,
-                    { onAction(EditorAction.Folder(it)) },
-                    Modifier.width(PanelWidth).statusBarsPadding(),
-                )
-                VerticalDivider(thickness = SS.dimens.hairline, color = SS.colors.border)
-            }
             EditorColumn(state, onAction, layout, codePane, previewPane, previewState, splitTyping, Modifier.weight(1f))
         }
-        if (!docked) Drawer(state, onAction, drawerSlide, drawerPx)
+        Drawer(state, onAction, drawerSlide, drawerPx)
     }
     EditorOverlays(state, display, onAction, themeControls)
 }
@@ -164,7 +154,6 @@ fun EditorScreen(
 /** The layout facts every part of the screen agrees on. */
 private data class ScreenLayout(
     val landscape: Boolean,
-    val docked: Boolean,
     val imeVisible: Boolean,
     val largeFont: Boolean,
     /** Settings → Formatting bar, before the fallback. */
@@ -250,26 +239,15 @@ private fun Header(
     onAction: (EditorAction) -> Unit,
     layout: ScreenLayout,
 ) {
-    val folder = state.folder
-    // UX2-4: docked, the ≡ collapses and restores the panel, so it is never stuck open.
-    // Everywhere else ≡ is always there: with no folder it opens the drawer's empty
-    // state, which is where "Open folder" lives.
-    val folderButton =
-        when {
-            folder == null -> FolderButton.OpenDrawer
-            !layout.docked -> FolderButton.OpenDrawer
-            folder.panelCollapsed -> FolderButton.ShowPanel
-            else -> FolderButton.HidePanel
-        }
     when {
         // Landscape with the keyboard while editing: the header steps aside; the strip carries name, dot and Save.
         layout.landscape && layout.imeVisible && state.editing ->
             Box(Modifier.background(SS.colors.chrome).statusBarsPadding())
 
         // Both bars paint the status-bar strip in the chrome colour themselves (UX-27).
-        layout.landscape -> LandscapeBar(state, onAction, folderButton, layout.largeFont)
+        layout.landscape -> LandscapeBar(state, onAction, layout.largeFont)
 
-        else -> TopBar(state, onAction, folderButton, layout.largeFont)
+        else -> TopBar(state, onAction, layout.largeFont)
     }
 }
 
@@ -365,6 +343,9 @@ private fun Drawer(
                 .semantics { paneTitle = folder?.name ?: emptyTitle }
                 .statusBarsPadding()
                 .navigationBarsPadding()
+                // The scrim runs edge to edge; the panel itself keeps clear of a side nav bar
+                // in landscape, as the content behind does.
+                .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal))
         if (folder != null) {
             FolderPanel(folder, { onAction(EditorAction.Folder(it)) }, panel)
         } else {

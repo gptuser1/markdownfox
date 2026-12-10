@@ -18,8 +18,6 @@
     <string name="copy_all">全部复制</string>
     <string name="more">更多</string>
     <string name="open_folder_drawer">打开文件夹</string>
-    <string name="hide_folder_panel">隐藏文件夹</string>
-    <string name="show_folder_panel">显示文件夹</string>
     <string name="close_folder_drawer">关闭文件列表</string>
     <string name="unsaved_dot">未保存</string>
     <string name="save">保存</string>

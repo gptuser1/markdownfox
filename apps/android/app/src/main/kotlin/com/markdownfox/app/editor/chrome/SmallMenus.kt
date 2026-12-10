@@ -122,15 +122,13 @@ fun inkSwitchColors() =
     )
 
 /**
- * The top bar's mode button: one icon (the current mode's), which opens [ModeChooser].
- * Shared by the portrait header and the landscape bar. [iconOnly] is kept so both
- * call sites can pass their font-scale decision; the icon never changes size.
+ * The top bar's mode button: one icon (the current mode's), which opens
+ * [ModeChooser]. Shared by the portrait header and the landscape bar.
  */
 @Composable
 fun ModeButton(
     state: EditorUiState,
     onAction: (EditorAction) -> Unit,
-    @Suppress("UNUSED_PARAMETER") iconOnly: Boolean,
 ) {
     Box {
         IconButton(
@@ -202,30 +200,6 @@ fun EditButton(
             contentDescription =
                 stringResource(if (state.editing) R.string.edit_on else R.string.edit_off),
             tint = if (state.editing) SS.colors.ink else SS.colors.inkMuted,
-        )
-    }
-}
-
-/**
- * The top bar's magnifier: opens the Navigator (outline, files and its search
- * field), and closes it again while it is open. The title used to carry this
- * tap; it is plain text now.
- */
-@Composable
-fun NavigatorButton(
-    state: EditorUiState,
-    onAction: (EditorAction) -> Unit,
-) {
-    val open = state.navigator != null
-    IconButton(
-        onClick = { onAction(EditorAction.NavigatorTapped) },
-        modifier = Modifier.testTag("navigator-button"),
-    ) {
-        Icon(
-            AppIcons.search,
-            contentDescription =
-                stringResource(if (open) R.string.close_navigator else R.string.open_navigator),
-            tint = SS.colors.ink,
         )
     }
 }

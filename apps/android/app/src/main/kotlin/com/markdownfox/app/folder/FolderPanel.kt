@@ -42,9 +42,9 @@ private val IndentPerDepth = 16.dp
 private val SaveAllShape = RoundedCornerShape(20.dp)
 
 /**
- * The folder tree: the modal drawer on phones and the docked panel at
- * ≥ 840 dp (ux-spec "Layouts"). "n unsaved files · Save all" exists only
- * while n > 0; Save all is red because it needs you.
+ * The folder tree: the drawer's content at every window size (ux-spec
+ * "Layouts"). "n unsaved files · Save all" exists only while n > 0; Save
+ * all is red because it needs you.
  */
 @Composable
 fun FolderPanel(

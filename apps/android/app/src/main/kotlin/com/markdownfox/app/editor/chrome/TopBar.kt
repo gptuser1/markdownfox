@@ -45,24 +45,21 @@ const val PORTRAIT_COMPACT_FONT_SCALE = 1.5f
 const val LANDSCAPE_COMPACT_FONT_SCALE = 1.3f
 
 /**
- * The 56 dp header (docs/ux-spec.md, "Top bar"): [≡] title · Save · Copy
- * · ⋮, with the reading-position line as its bottom hairline. The title
- * keeps 120 dp and truncates before it can push Copy or Save.
+ * The 56 dp header (docs/ux-spec.md, "Top bar"): ≡ · title · mode · edit
+ * · Save · Copy · ⋮, with the reading-position line as its bottom hairline.
+ * The title keeps 120 dp and truncates before it can push the actions out.
  *
  * It paints the status-bar strip above itself in the chrome colour (UX-27)
  * and grows taller with the font rather than letting its two lines bleed
  * out (UX-7); above [PORTRAIT_COMPACT_FONT_SCALE] the two lines fold into
  * one ([TitleBlock]).
  *
- * @param folderButton the `≡` in folder mode: the drawer on phones, the
- *   docked panel on tablets; null outside folder mode.
  * @param copyInMenu above 1.5× font scale Copy moves into ⋮; Save never moves.
  */
 @Composable
 fun TopBar(
     state: EditorUiState,
     onAction: (EditorAction) -> Unit,
-    folderButton: FolderButton?,
     copyInMenu: Boolean,
     modifier: Modifier = Modifier,
 ) {
@@ -75,7 +72,7 @@ fun TopBar(
                     .heightIn(min = SS.dimens.topBar)
                     .padding(start = SS.dimens.grid, end = SS.dimens.grid),
         ) {
-            folderButton?.let { FolderButtonView(it, onAction) }
+            FolderButtonView(onAction)
             TitleBlock(
                 state,
                 onAction,
@@ -88,32 +85,15 @@ fun TopBar(
     }
 }
 
-/** What the header's `≡` does in folder mode. */
-enum class FolderButton {
-    /** Phones: open the modal drawer. */
-    OpenDrawer,
-
-    /** Tablets: collapse the docked panel, giving its width back to the text (UX2-4). */
-    HidePanel,
-
-    /** Tablets: bring the collapsed panel back. */
-    ShowPanel,
-}
-
-/** The `≡` itself, shared by the portrait header and the landscape bar. */
+/**
+ * The `≡` itself, shared by the portrait header and the landscape bar. It is
+ * always there — with no folder it opens the drawer's empty state, which is
+ * where "Open folder" lives.
+ */
 @Composable
-fun FolderButtonView(
-    kind: FolderButton,
-    onAction: (EditorAction) -> Unit,
-) {
-    val (action, label) =
-        when (kind) {
-            FolderButton.OpenDrawer -> FolderAction.OpenDrawer to R.string.open_folder_drawer
-            FolderButton.HidePanel -> FolderAction.TogglePanel to R.string.hide_folder_panel
-            FolderButton.ShowPanel -> FolderAction.TogglePanel to R.string.show_folder_panel
-        }
-    IconButton(onClick = { onAction(EditorAction.Folder(action)) }) {
-        Icon(AppIcons.menu, stringResource(label), tint = SS.colors.ink)
+fun FolderButtonView(onAction: (EditorAction) -> Unit) {
+    IconButton(onClick = { onAction(EditorAction.Folder(FolderAction.OpenDrawer)) }) {
+        Icon(AppIcons.menu, stringResource(R.string.open_folder_drawer), tint = SS.colors.ink)
     }
 }
 
@@ -124,10 +104,10 @@ fun RowScope.TopBarActions(
     onAction: (EditorAction) -> Unit,
     copyInMenu: Boolean,
 ) {
-    // View controls lead the action cluster: the magnifier, the mode chooser and
-    // the edit toggle sit to the left of Save, so Save / Copy / ⋮ keep their order.
-    NavigatorButton(state, onAction)
-    ModeButton(state, onAction, iconOnly = false)
+    // View controls lead the action cluster: the mode chooser and the edit
+    // toggle sit to the left of Save, so Save / Copy / ⋮ keep their order. The
+    // magnifier is gone: a tap on the title opens the Navigator.
+    ModeButton(state, onAction)
     EditButton(state, onAction)
     // Save sits before Copy. The slot keeps a fixed width so neither moves
     // between states, and its content is right-aligned against Copy, so the
@@ -137,10 +117,10 @@ fun RowScope.TopBarActions(
         button = state.save.button,
         onTap = { onAction(EditorAction.SaveTapped) },
         onLongPress = { onAction(EditorAction.SaveLongPressed) },
-        // The Row measures Save before Copy, ⋮, the three view buttons and the
+        // The Row measures Save before Copy, ⋮, the two view buttons and the
         // weighted title, so Save's room still includes them: leave them their
         // 48 dp each and the title its minimum.
-        reserve = TitleMinWidth + SS.dimens.iconButton * (if (copyInMenu) 4 else 5),
+        reserve = TitleMinWidth + SS.dimens.iconButton * (if (copyInMenu) 3 else 4),
     )
     if (!copyInMenu) {
         Box {
