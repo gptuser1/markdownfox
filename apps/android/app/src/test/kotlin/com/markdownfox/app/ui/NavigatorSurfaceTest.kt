@@ -2,6 +2,7 @@ package com.markdownfox.app.ui
 
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertHeightIsAtLeast
@@ -10,13 +11,12 @@ import androidx.compose.ui.test.assertWidthIsEqualTo
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
-import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.unit.dp
 import com.markdownfox.app.editor.EditorAction
-import com.markdownfox.app.editor.chrome.TITLE_TAP_TAG
 import com.markdownfox.app.fixtures.EditorFixture
 import com.markdownfox.app.fixtures.Samples
 import com.markdownfox.app.navigator.NavigatorAction
@@ -109,12 +109,12 @@ class NavigatorSurfaceTest {
     }
 
     /**
-     * The header's magnifier opens the sheet and closes it again, and the
-     * title itself is plain text. Run against the real view model, so the
-     * toggle is the app's, not the test's.
+     * The title stays above the open sheet and closes it again; TalkBack
+     * hears its state. Run against the real view model, so the toggle is
+     * the app's, not the test's.
      */
     @Test
-    fun `the magnifier opens the Navigator and tapping it again closes it`() {
+    fun `tapping the title opens the Navigator and tapping it again closes it`() {
         RuntimeEnvironment.setQualifiers("w412dp-h${HEIGHT_DP}dp-420dpi")
         val f = EditorFixture(temp.root, UnconfinedTestDispatcher())
         f.vm.start()
@@ -122,12 +122,14 @@ class NavigatorSurfaceTest {
             val state by f.vm.uiState.collectAsState()
             Themed(dark = false) { EditorFor(state, f.vm::onAction) }
         }
-        rule.onNodeWithTag(TITLE_TAP_TAG).performClick()
+        val title = SemanticsMatcher.expectValue(SemanticsProperties.StateDescription, "Navigator, collapsed")
+        rule.onNode(title).performSemanticsAction(SemanticsActions.OnClick)
         rule.waitForIdle()
         assertNotNull("the first tap opens it", f.vm.uiState.value.navigator)
         rule.onNode(navigator).assertExists()
 
-        rule.onNodeWithTag(TITLE_TAP_TAG).performClick()
+        val open = SemanticsMatcher.expectValue(SemanticsProperties.StateDescription, "Navigator, expanded")
+        rule.onNode(open).assertIsDisplayed().performClick()
         rule.waitForIdle()
         assertNull("the second tap closes it", f.vm.uiState.value.navigator)
         rule.onNode(navigator).assertDoesNotExist()
@@ -137,7 +139,7 @@ class NavigatorSurfaceTest {
     fun `Back closes the Navigator first`() {
         val f = EditorFixture(temp.root, UnconfinedTestDispatcher())
         f.vm.start()
-        f.vm.onAction(EditorAction.NavigatorTapped)
+        f.vm.onAction(EditorAction.TitleTapped)
         assertNotNull(f.vm.uiState.value.navigator)
         f.vm.onAction(EditorAction.BackPressed)
         assertNull(f.vm.uiState.value.navigator)

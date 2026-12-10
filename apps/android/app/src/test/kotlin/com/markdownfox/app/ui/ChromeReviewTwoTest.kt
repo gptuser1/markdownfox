@@ -7,6 +7,7 @@ import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.SemanticsNodeInteraction
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.getBoundsInRoot
+import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
@@ -199,17 +200,15 @@ class ChromeReviewTwoTest {
         val bounds = chip.getBoundsInRoot()
         assertTrue("chip is ${bounds.width} wide", bounds.width >= 48.dp)
         assertTrue("chip is ${bounds.height} tall", bounds.height >= 48.dp)
-        // The text node, not the merged title button, so the chip's edge meets the text's.
         val title =
             rule
                 .onNode(
-                    hasText("server-log-export.md", substring = true),
-                    useUnmergedTree = true,
+                    hasClickAction() and hasText("server-log-export.md", substring = true),
                 ).getBoundsInRoot()
         assertTrue("the chip sits inside the title's tap area", bounds.left >= title.right)
         chip.performClick()
         assertTrue(EditorAction.BigFileChipTapped in actions)
-        assertFalse(EditorAction.NavigatorTapped in actions)
+        assertFalse(EditorAction.TitleTapped in actions)
     }
 
     @Test

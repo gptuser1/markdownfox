@@ -83,7 +83,7 @@ internal object EditorEffects {
                 vm.refresh()
             }
 
-            EditorAction.NavigatorTapped -> {
+            EditorAction.TitleTapped -> {
                 vm.navigator.toggle()
             }
 
