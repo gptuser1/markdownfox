@@ -105,7 +105,7 @@ sealed interface EditorBanner {
     /**
      * "Your unsaved edits are back" (ux-spec "Recovery").
      *
-     * @property closedBySwipe true when the app was swiped from Recents: "SS Markdown was closed before you saved".
+     * @property closedBySwipe true when the app was swiped from Recents: "Markdownfox was closed before you saved".
      */
     data class Recovered(
         val atMillis: Long,

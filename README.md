@@ -1,13 +1,14 @@
 <p align="center">
-  <img src="docs/brand/logo-240.png" width="120" alt="SS Markdown logo">
+  <img src="docs/logo.png" width="120" alt="Markdownfox logo">
 </p>
 
-<h1 align="center">SS Markdown</h1>
+<h1 align="center">Markdownfox</h1>
 
 <p align="center">
   A calm, fast Markdown editor for Android that never loses your work.<br>
-  Open source, offline, with no accounts and no ads. Built by
-  <a href="https://www.scorchsoft.com">Scorchsoft</a>.
+  Open source, offline, with no accounts and no ads. Forked from
+  <a href="https://github.com/scorchsoft/ss-markdown">SS Markdown</a>
+  with a Chinese UI and a renamed, rebranded identity.
 </p>
 
 ---
@@ -17,7 +18,7 @@
 > host and in CI; the performance budgets still need numbers from real
 > phones. See the [roadmap](docs/roadmap.md).
 
-## Why SS Markdown
+## Why Markdownfox
 
 - **Big files feel like small ones.** Your text lives in a piece tree,
   the same kind of structure VS Code uses. Typing never shuffles
@@ -127,8 +128,8 @@ are listed in the [changelog](CHANGELOG.md).
 
 ## Disclaimer
 
-SS Markdown is provided **"as is", without warranty of any kind**,
-express or implied. The authors and Scorchsoft accept no liability for
+Markdownfox is provided **"as is", without warranty of any kind**,
+express or implied. The original authors accept no liability for
 any loss or damage arising from its use, including loss of data.
 Although the app is built to protect your work, please keep your own
 backups of anything important. The full terms are in sections 7 and 8
@@ -136,18 +137,12 @@ of the [Apache License 2.0](LICENSE).
 
 ## Licence
 
-Copyright 2026 [Scorchsoft Ltd](https://www.scorchsoft.com). Licensed
-under the [Apache License 2.0](LICENSE). Third-party attributions are
-in [NOTICE](NOTICE).
+Markdownfox is a fork of [SS Markdown](https://github.com/scorchsoft/ss-markdown),
+which is Copyright 2026 [Scorchsoft Ltd](https://www.scorchsoft.com) and
+licensed under the [Apache License 2.0](LICENSE). Third-party attributions
+are in [NOTICE](NOTICE).
 
-The licence covers the code only. **Scorchsoft** is a trademark of
-Scorchsoft Ltd. The Scorchsoft name and logos, and the SS Markdown name,
-logo and app icon, are not open source. A fork must use its own
-name and icon: see [TRADEMARKS.md](TRADEMARKS.md).
-
----
-
-<p align="center">
-  Made by <a href="https://www.scorchsoft.com">Scorchsoft</a>, an app
-  and AI development studio.
-</p>
+The Apache License covers the code only. **Scorchsoft** is a trademark of
+Scorchsoft Ltd; the SS Markdown name, logo and app icon are not open source
+and are not used by this fork. Markdownfox uses its own name and icon.
+See [TRADEMARKS.md](TRADEMARKS.md) for the original terms.

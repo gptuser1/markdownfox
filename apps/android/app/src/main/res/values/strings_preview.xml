@@ -77,11 +77,11 @@
     <string name="export_pictures_note">Pictures keep their original format and size.</string>
     <string name="export_save_as">Save as</string>
     <string name="export_separate">Separate files · default</string>
-    <string name="export_separate_hint">Downloads/SS Markdown/%1$s/, numbered in order</string>
+    <string name="export_separate_hint">Downloads/Markdownfox/%1$s/, numbered in order</string>
     <string name="export_zip">One ZIP file</string>
     <string name="export_zip_hint">%1$s-images.zip · you choose where it goes (remembered)</string>
     <string name="export_share">Share instead</string>
-    <string name="msg_images_exported">Saved to Downloads/SS Markdown/%1$s</string>
+    <string name="msg_images_exported">Saved to Downloads/Markdownfox/%1$s</string>
     <string name="msg_images_failed">Couldn\'t export the images</string>
     <string name="msg_nothing_to_export">No diagrams or pictures in this file</string>
     <string name="msg_pdf_failed">Couldn\'t prepare the PDF. Open Preview, then ⋮ → Export… → PDF again.</string>
@@ -168,6 +168,6 @@
     <string name="font_current">in use</string>
     <string name="font_get">Get</string>
     <string name="font_ok">OK</string>
-    <string name="font_download_note">Downloaded once over the internet, then kept on this phone and works offline. This is the only thing SS Markdown ever downloads.</string>
+    <string name="font_download_note">Downloaded once over the internet, then kept on this phone and works offline. This is the only thing Markdownfox ever downloads.</string>
     <string name="font_import">Or import a .ttf / .otf</string>
 </resources>

@@ -3,7 +3,7 @@
 # asset that carries its full licence text; LicenceTextsTest fails if one is
 # missing. licences/ is generated at build time from the repository's LICENSE
 # and core/text/NOTICE (app/build.gradle.kts, licenceTexts).
-SS Markdown | Apache License 2.0 | https://github.com/scorchsoft | licences/Apache-2.0.txt
+Markdownfox (fork of SS Markdown) | Apache License 2.0 | https://github.com/gptuser1/markdownfox | licences/Apache-2.0.txt
 Visual Studio Code piece tree (ported to Kotlin in core/text) | MIT License | https://github.com/microsoft/vscode | licences/vscode-piece-tree-MIT.txt
 AndroidX Activity, Core and Lifecycle | Apache License 2.0 | https://developer.android.com/jetpack/androidx | licences/Apache-2.0.txt
 Jetpack Compose (UI, Foundation, Material 3) | Apache License 2.0 | https://developer.android.com/jetpack/compose | licences/Apache-2.0.txt

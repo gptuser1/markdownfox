@@ -108,7 +108,7 @@ data class RecentFile(
     val pinned: Boolean = false,
 )
 
-/** Where shared text goes; remembered after each use (ux-spec "Share into SS Markdown"). */
+/** Where shared text goes; remembered after each use (ux-spec "Share into Markdownfox"). */
 enum class AppendPosition { Bottom, Top }
 
 /** What precedes appended text. */

@@ -2,7 +2,7 @@
 <!-- Every user-facing string. Copy follows the signed-off mockups
      (docs/ux-spec.md). Plurals live in plurals.xml. -->
 <resources>
-    <string name="app_name">SS Markdown</string>
+    <string name="app_name">Markdownfox</string>
     <string name="untitled">Untitled</string>
 
     <!-- View modes -->
@@ -112,7 +112,7 @@
     <!-- Banners -->
     <string name="recovered_title">Your unsaved edits are back</string>
     <string name="recovered_body">The app closed unexpectedly at %1$s. Everything you typed up to then has been restored. The file on disk hasn\'t been touched.</string>
-    <string name="recovered_body_swipe">SS Markdown was closed before you saved, at %1$s. Everything you typed up to then has been restored. The file on disk hasn\'t been touched.</string>
+    <string name="recovered_body_swipe">Markdownfox was closed before you saved, at %1$s. Everything you typed up to then has been restored. The file on disk hasn\'t been touched.</string>
     <string name="recovered_got_it">Got it</string>
     <string name="recovered_compare">Compare</string>
     <string name="recovered_discard">Discard edits</string>
@@ -132,12 +132,12 @@
     <string name="dismiss">Dismiss</string>
     <string name="open_failed_title">Couldn\'t open that file</string>
     <string name="open_failed_missing">It was moved or deleted, or the app that stored it is gone. Nothing was changed.</string>
-    <string name="open_failed_permission">SS Markdown no longer has permission to read it. Open it again to give access. Nothing was changed.</string>
+    <string name="open_failed_permission">Markdownfox no longer has permission to read it. Open it again to give access. Nothing was changed.</string>
     <string name="open_failed_timed_out">Its storage took too long to answer. Nothing was changed; try again when it\'s reachable.</string>
     <string name="open_failed_unreadable">The app that stores it couldn\'t read it. Nothing was changed.</string>
     <string name="open_failed_pick">Open a file…</string>
     <string name="open_failed_retry">Try again</string>
-    <string name="encoding_unsupported_title">This file is %1$s, which SS Markdown can\'t save</string>
+    <string name="encoding_unsupported_title">This file is %1$s, which Markdownfox can\'t save</string>
     <string name="encoding_invalid_title">This file isn\'t valid %1$s text</string>
     <string name="encoding_read_only_body">It\'s open read-only, so the file stays exactly as it is. Save as… keeps an editable UTF-8 copy.</string>
 
@@ -361,13 +361,13 @@
     <string name="file_duplicate">Duplicate</string>
     <string name="file_delete">Delete</string>
     <string name="file_delete_title">Delete %1$s?</string>
-    <string name="file_delete_body">The file is deleted from the folder. Its version history stays in SS Markdown.</string>
+    <string name="file_delete_body">The file is deleted from the folder. Its version history stays in Markdownfox.</string>
     <string name="file_name">Name</string>
     <!-- Pictures beside the document (ux-spec "Pictures"). -->
     <string name="menu_insert_image">Insert image…</string>
     <string name="menu_show_pictures">Show pictures beside this file…</string>
     <string name="copy_picture_title">Copy this picture next to the file?</string>
-    <string name="copy_picture_body">It is outside this file\'s folder, so a link to it would not work elsewhere. SS Markdown copies it into an images folder beside the file and links to the copy.</string>
+    <string name="copy_picture_body">It is outside this file\'s folder, so a link to it would not work elsewhere. Markdownfox copies it into an images folder beside the file and links to the copy.</string>
     <string name="copy_picture_confirm">Copy into this file\'s folder</string>
     <string name="msg_picture_folder_granted">Showing pictures from %1$s</string>
     <string name="msg_picture_folder_unrelated">That folder doesn\'t hold this file. Choose the folder it\'s in.</string>

@@ -32,7 +32,7 @@ class MediaActions(
     private val context: Context,
     private val io: CoroutineDispatcher,
 ) {
-    /** Writes [files] into `Downloads/SS Markdown/<folder>/`. Returns how many were written. */
+    /** Writes [files] into `Downloads/Markdownfox/<folder>/`. Returns how many were written. */
     suspend fun saveToDownloads(
         folder: String,
         files: List<ExportFile>,
@@ -152,7 +152,7 @@ class MediaActions(
     }
 
     private companion object {
-        const val APP_FOLDER = "SS Markdown"
+        const val APP_FOLDER = "Markdownfox"
         const val SHARED_DIR = "shared"
     }
 }

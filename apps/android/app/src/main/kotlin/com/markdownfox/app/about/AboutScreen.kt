@@ -20,10 +20,10 @@ import com.markdownfox.app.ui.SettingRow
 
 /**
  * Settings → About (ux-spec "Storage" → About): the version, "Made by
- * Scorchsoft" as a plain credit, the Apache 2.0 licence with a link to the
+ * the original authors" as a plain credit, the Apache 2.0 licence with a link to the
  * source code on GitHub, the as-is disclaimer and the Open-source
  * licences list. GitHub is the only link: the app is free and community
- * supported, so it never points people at Scorchsoft for support.
+ * supported, so it never points people at the original authors for support.
  */
 @Composable
 fun AboutScreen(
