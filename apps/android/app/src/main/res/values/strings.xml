@@ -25,8 +25,8 @@
     <string name="close_folder_drawer">关闭文件列表</string>
     <string name="unsaved_dot">未保存</string>
     <string name="save">保存</string>
-    <string name="save_as">另存为…</string>
-    <string name="save_as_short">另存…</string>
+    <string name="save_as">另存为</string>
+    <string name="save_as_short">另存</string>
     <string name="saving">正在保存</string>
     <string name="retry">重试</string>
     <string name="all_saved">已全部保存</string>
@@ -64,27 +64,27 @@
 
     <!-- 菜单 -->
     <string name="menu_new">新建</string>
-    <string name="menu_open_file">打开文件…</string>
-    <string name="menu_open_folder">打开文件夹…</string>
-    <string name="menu_save_as">另存为…</string>
+    <string name="menu_open_file">打开文件</string>
+    <string name="menu_open_folder">打开文件夹</string>
+    <string name="menu_save_as">另存为</string>
     <string name="menu_save_all">全部保存 (%1$d)</string>
     <string name="menu_find_replace">查找和替换</string>
     <string name="menu_find_hint">Ctrl F</string>
     <string name="menu_version_history">版本历史</string>
-    <string name="menu_export">导出…</string>
+    <string name="menu_export">导出</string>
     <string name="export_pdf">PDF</string>
     <string name="export_pdf_hint">打印，或保存为 PDF</string>
     <string name="export_html">HTML</string>
     <string name="export_html_hint">单个网页，含图片</string>
     <string name="export_text">纯文本</string>
     <string name="export_text_hint">去除 Markdown 符号，适合邮件使用</string>
-    <string name="export_images">图片…</string>
+    <string name="export_images">图片</string>
     <string name="export_images_hint">图表、公式和图片：ZIP 或文件</string>
     <string name="msg_export_failed">无法准备导出。请打开预览，然后重试导出。</string>
-    <string name="menu_export_images">导出图片…</string>
+    <string name="menu_export_images">导出图片</string>
     <string name="menu_export_images_hint">ZIP 或文件</string>
     <string name="menu_share">分享</string>
-    <string name="menu_copy_as">复制为…</string>
+    <string name="menu_copy_as">复制为</string>
     <string name="copy_markdown">复制 Markdown</string>
     <string name="copy_markdown_hint">原样复制源文件</string>
     <string name="copy_formatted">复制格式化文本</string>
@@ -129,7 +129,7 @@
     <string name="open_failed_permission">Markdownfox 已失去读取权限。请重新打开以授予访问权限。未做任何更改。</string>
     <string name="open_failed_timed_out">存储响应超时。未做任何更改，可访问时请重试。</string>
     <string name="open_failed_unreadable">保存该文件的应用无法读取它。未做任何更改。</string>
-    <string name="open_failed_pick">打开文件…</string>
+    <string name="open_failed_pick">打开文件</string>
     <string name="open_failed_retry">重试</string>
     <string name="encoding_unsupported_title">该文件为 %1$s 编码，Markdownfox 无法保存</string>
     <string name="encoding_invalid_title">该文件不是有效的 %1$s 文本</string>
@@ -201,7 +201,7 @@
     <string name="table_delete_confirm_title">删除此表格？</string>
     <string name="table_delete_confirm_body">整个表格及其所有行和内容都会被删除。撤销可恢复。</string>
     <string name="leave_draft_title">此草稿尚未保存到文件</string>
-    <string name="leave_draft_save_as">另存为…</string>
+    <string name="leave_draft_save_as">另存为</string>
     <string name="leave_draft_keep">保留为草稿</string>
     <string name="leave_draft_delete">删除草稿</string>
     <string name="leave_draft_note">保留的草稿会留在本机，位于导航器的「草稿」中。「删除草稿」可立即撤销。</string>
@@ -218,7 +218,7 @@
     <string name="conflict_keep_theirs">保留文件版本</string>
     <string name="conflict_keep_theirs_hint">你的编辑保留在历史中，可随时恢复</string>
     <string name="conflict_keep_theirs_hint_history_off">历史已关闭，你的编辑将丢失</string>
-    <string name="conflict_use_mine">改用我的版本…</string>
+    <string name="conflict_use_mine">改用我的版本</string>
     <string name="conflict_no_base">你的编辑所基于的副本已丢失，无法合并。请通过比较来选择。</string>
     <string name="use_mine_title">使用你的版本？</string>
     <string name="use_mine_body">保存时将用你的文本替换其他应用的更改，对方版本保留在历史中。</string>
@@ -287,7 +287,7 @@
     <string name="nav_in_folder">在 %1$s 中</string>
     <string name="nav_drafts">草稿 · 在本机</string>
     <string name="nav_old_draft">旧草稿</string>
-    <string name="nav_open_file">打开文件…</string>
+    <string name="nav_open_file">打开文件</string>
     <string name="nav_no_results">没有匹配“%1$s”的内容</string>
     <string name="nav_no_headings">暂无标题。以 # 开头的行会显示在这里。</string>
     <string name="nav_ctrl_k">Ctrl K</string>
@@ -298,7 +298,7 @@
     <string name="section_copy">复制章节为 Markdown</string>
     <string name="section_copy_formatted">复制章节为格式化文本</string>
     <string name="section_select">选择章节</string>
-    <string name="section_export">导出章节…</string>
+    <string name="section_export">导出章节</string>
     <string name="section_select_text">改为选择文本</string>
 
     <!-- 视图 -->
@@ -348,8 +348,8 @@
     <string name="file_delete_title">删除 %1$s？</string>
     <string name="file_delete_body">文件将从文件夹中删除，其版本历史仍保留在 Markdownfox 中。</string>
     <string name="file_name">名称</string>
-    <string name="menu_insert_image">插入图片…</string>
-    <string name="menu_show_pictures">显示此文件旁的图片…</string>
+    <string name="menu_insert_image">插入图片</string>
+    <string name="menu_show_pictures">显示此文件旁的图片</string>
     <string name="copy_picture_title">将图片复制到文件旁边？</string>
     <string name="copy_picture_body">图片位于此文件所在文件夹之外，直接链接在其他地方无法使用。Markdownfox 会将其复制到文件旁的 images 文件夹并链接副本。</string>
     <string name="copy_picture_confirm">复制到此文件所在文件夹</string>

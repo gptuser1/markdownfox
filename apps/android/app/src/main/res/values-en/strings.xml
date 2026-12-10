@@ -27,9 +27,9 @@
     <string name="close_folder_drawer">Close the file list</string>
     <string name="unsaved_dot">Unsaved</string>
     <string name="save">Save</string>
-    <string name="save_as">Save as…</string>
+    <string name="save_as">Save as</string>
     <!-- UX2-1: beside the Save-as glyph, when "Save as…" cannot fit at a very large font. Never "Save". -->
-    <string name="save_as_short">As…</string>
+    <string name="save_as_short">As</string>
     <string name="saving">Saving</string>
     <string name="retry">Retry</string>
     <string name="all_saved">All saved</string>
@@ -68,28 +68,28 @@
 
     <!-- Menu -->
     <string name="menu_new">New</string>
-    <string name="menu_open_file">Open file…</string>
-    <string name="menu_open_folder">Open folder…</string>
-    <string name="menu_save_as">Save as…</string>
+    <string name="menu_open_file">Open file</string>
+    <string name="menu_open_folder">Open folder</string>
+    <string name="menu_save_as">Save as</string>
     <!-- Folder mode only, while files are unsaved; %1$d is how many. -->
     <string name="menu_save_all">Save all (%1$d)</string>
     <string name="menu_find_replace">Find &amp; replace</string>
     <string name="menu_find_hint">Ctrl F</string>
     <string name="menu_version_history">Version history</string>
-    <string name="menu_export">Export…</string>
+    <string name="menu_export">Export</string>
     <string name="export_pdf">PDF</string>
     <string name="export_pdf_hint">Print, or save as a PDF</string>
     <string name="export_html">HTML</string>
     <string name="export_html_hint">One web page, pictures included</string>
     <string name="export_text">Plain text</string>
     <string name="export_text_hint">No Markdown symbols, as for an email</string>
-    <string name="export_images">Images…</string>
+    <string name="export_images">Images</string>
     <string name="export_images_hint">Diagrams, maths and pictures: ZIP or files</string>
     <string name="msg_export_failed">Couldn\'t prepare the export. Open Preview, then try Export again.</string>
-    <string name="menu_export_images">Export images…</string>
+    <string name="menu_export_images">Export images</string>
     <string name="menu_export_images_hint">ZIP or files</string>
     <string name="menu_share">Share</string>
-    <string name="menu_copy_as">Copy as…</string>
+    <string name="menu_copy_as">Copy as</string>
     <!-- The Copy chooser (ux-spec "Top bar"): the last-used choice is listed first. -->
     <string name="copy_markdown">Copy Markdown</string>
     <string name="copy_markdown_hint">The source, exactly as written</string>
@@ -138,7 +138,7 @@
     <string name="open_failed_permission">Markdownfox no longer has permission to read it. Open it again to give access. Nothing was changed.</string>
     <string name="open_failed_timed_out">Its storage took too long to answer. Nothing was changed; try again when it\'s reachable.</string>
     <string name="open_failed_unreadable">The app that stores it couldn\'t read it. Nothing was changed.</string>
-    <string name="open_failed_pick">Open a file…</string>
+    <string name="open_failed_pick">Open a file</string>
     <string name="open_failed_retry">Try again</string>
     <string name="encoding_unsupported_title">This file is %1$s, which Markdownfox can\'t save</string>
     <string name="encoding_invalid_title">This file isn\'t valid %1$s text</string>
@@ -216,7 +216,7 @@
     <string name="table_delete_confirm_title">Delete this table?</string>
     <string name="table_delete_confirm_body">The whole table goes, every row and its text. Undo brings it back.</string>
     <string name="leave_draft_title">This draft isn\'t saved to a file yet</string>
-    <string name="leave_draft_save_as">Save as…</string>
+    <string name="leave_draft_save_as">Save as</string>
     <string name="leave_draft_keep">Keep as draft</string>
     <string name="leave_draft_delete">Delete draft</string>
     <string name="leave_draft_note">A kept draft stays on this phone, under Drafts in the Navigator. “Delete draft” can be undone straight after.</string>
@@ -234,7 +234,7 @@
     <string name="conflict_keep_theirs">Keep the file\'s version</string>
     <string name="conflict_keep_theirs_hint">Your edits stay in History, restorable any time</string>
     <string name="conflict_keep_theirs_hint_history_off">History is off, so your edits will be gone</string>
-    <string name="conflict_use_mine">Use my version instead…</string>
+    <string name="conflict_use_mine">Use my version instead</string>
     <string name="conflict_no_base">The copy your edits started from was lost, so Merge isn\'t available. Compare to choose.</string>
     <string name="use_mine_title">Use your version?</string>
     <string name="use_mine_body">This replaces the other app\'s changes with your text when you save. Their version stays in History.</string>
@@ -304,7 +304,7 @@
     <string name="nav_in_folder">In %1$s</string>
     <string name="nav_drafts">Drafts · on this phone</string>
     <string name="nav_old_draft">Old draft</string>
-    <string name="nav_open_file">Open a file…</string>
+    <string name="nav_open_file">Open a file</string>
     <string name="nav_no_results">Nothing matches “%1$s”</string>
     <string name="nav_no_headings">No headings yet. Lines that start with # appear here.</string>
     <string name="nav_ctrl_k">Ctrl K</string>
@@ -315,7 +315,7 @@
     <string name="section_copy">Copy section as Markdown</string>
     <string name="section_copy_formatted">Copy section as formatted text</string>
     <string name="section_select">Select section</string>
-    <string name="section_export">Export section…</string>
+    <string name="section_export">Export section</string>
     <string name="section_select_text">Select text instead</string>
 
     <!-- View (⋮ → View, or long-press a mode) -->
@@ -367,8 +367,8 @@
     <string name="file_delete_body">The file is deleted from the folder. Its version history stays in Markdownfox.</string>
     <string name="file_name">Name</string>
     <!-- Pictures beside the document (ux-spec "Pictures"). -->
-    <string name="menu_insert_image">Insert image…</string>
-    <string name="menu_show_pictures">Show pictures beside this file…</string>
+    <string name="menu_insert_image">Insert image</string>
+    <string name="menu_show_pictures">Show pictures beside this file</string>
     <string name="copy_picture_title">Copy this picture next to the file?</string>
     <string name="copy_picture_body">It is outside this file\'s folder, so a link to it would not work elsewhere. Markdownfox copies it into an images folder beside the file and links to the copy.</string>
     <string name="copy_picture_confirm">Copy into this file\'s folder</string>

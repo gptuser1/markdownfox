@@ -125,7 +125,7 @@ class KillRecoveryTest {
                     .toString(),
             )
 
-            saved.writeText("") // What the system picker leaves for "Save as…".
+            saved.writeText("") // What the system picker leaves for "Save as".
             val outcome = withContext(Dispatchers.Main) { after.saveAs(draft, DocumentUri(SAVED_URI)) }
             assertTrue(outcome is SaveOutcome.Saved)
             assertEquals("# Draft\ntyped, never saved\n", saved.readText())
