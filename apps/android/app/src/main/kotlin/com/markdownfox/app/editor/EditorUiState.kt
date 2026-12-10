@@ -43,6 +43,8 @@ data class EditorUiState(
     val breadcrumb: List<String> = emptyList(),
     val readingFraction: Float = 0f,
     val mode: ViewMode = ViewMode.Code,
+    /** Whether editing is on. Off is read-only: no keyboard, no formatting strip. Defaults off. */
+    val editing: Boolean = false,
     val codeZoom: Int = 100,
     val previewZoom: Int = 100,
     val defaultCodeZoom: Int = 100,
@@ -280,6 +282,9 @@ sealed interface PendingLeave {
 sealed interface EditorOverlay {
     /** The ⋮ menu. */
     data object Menu : EditorOverlay
+
+    /** The view-mode chooser, opened from the top bar's mode button. */
+    data object ModeMenu : EditorOverlay
 
     /** Long-press Save: Save as… · Autosave this file. */
     data class SaveMenu(

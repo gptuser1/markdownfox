@@ -50,6 +50,8 @@ fun CodePaneHost(
     background: Executor,
     modifier: Modifier = Modifier,
     lineNumbers: Boolean = true,
+    /** Whether editing is on; off keeps the Code view selectable but raises no keyboard. */
+    editable: Boolean = true,
     /** The Preview theme, whose code colours fenced blocks use here too; null for the defaults. */
     codeTheme: Theme? = null,
 ) {
@@ -69,6 +71,7 @@ fun CodePaneHost(
             background = background,
             modifier = Modifier.fillMaxSize(),
             codeTheme = codeTheme,
+            editable = editable,
             onViewReady = { view ->
                 holder.view = view
                 shown = view
@@ -101,6 +104,7 @@ internal fun CodePane(
     listener: EditorListener? = null,
     background: Executor? = null,
     codeTheme: Theme? = null,
+    editable: Boolean = true,
     onViewReady: (MarkdownCodeView) -> Unit = {},
 ) {
     val colors = SS.colors
@@ -125,6 +129,7 @@ internal fun CodePane(
         lineNumbers = lineNumbers,
         listener = listener,
         background = background,
+        editable = editable,
         onViewReady = onViewReady,
     )
 }

@@ -2,7 +2,6 @@ package com.markdownfox.app.editor
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -51,10 +50,8 @@ import com.markdownfox.app.core.ui.SS
 import com.markdownfox.app.editor.chrome.EditorBannerView
 import com.markdownfox.app.editor.chrome.FolderButton
 import com.markdownfox.app.editor.chrome.LandscapeBar
-import com.markdownfox.app.editor.chrome.ModeBar
 import com.markdownfox.app.editor.chrome.TopBar
 import com.markdownfox.app.editor.chrome.stripDocumentFor
-import com.markdownfox.app.editor.chrome.viewHighlight
 import com.markdownfox.app.editor.panes.EditorPanes
 import com.markdownfox.app.editor.panes.PreviewHostState
 import com.markdownfox.app.editor.preview.PreviewStripKeys
@@ -240,8 +237,9 @@ private fun Header(
             else -> FolderButton.HidePanel
         }
     when {
-        // Landscape with the keyboard: the header steps aside; the strip carries name, dot and Save.
-        layout.landscape && layout.imeVisible -> Box(Modifier.background(SS.colors.chrome).statusBarsPadding())
+        // Landscape with the keyboard while editing: the header steps aside; the strip carries name, dot and Save.
+        layout.landscape && layout.imeVisible && state.editing ->
+            Box(Modifier.background(SS.colors.chrome).statusBarsPadding())
 
         // Both bars paint the status-bar strip in the chrome colour themselves (UX-27).
         layout.landscape -> LandscapeBar(state, onAction, folderButton, layout.largeFont)
@@ -257,44 +255,32 @@ private fun Footer(
     layout: ScreenLayout,
     rows: StripRows,
 ) {
-    when {
-        layout.imeVisible -> {
-            val strip =
-                state.strip.copy(
-                    mode = if (state.previewTyping) StripMode.Preview else StripMode.Code,
-                    canUndo = state.canUndo || state.strip.canUndo,
-                    document = if (layout.landscape) stripDocumentFor(state) else null,
-                )
-            FormattingStrip(
-                state = strip,
-                onKey = { onAction(EditorAction.StripKeyTapped(it)) },
-                onSymbol = { onAction(EditorAction.SymbolTapped(it)) },
-                onCursor = { onAction(EditorAction.CursorStepped(it)) },
-                onBlock = { onAction(EditorAction.BlockChosen(it)) },
-                onSave = { onAction(EditorAction.SaveTapped) },
-                onTableAction = { action ->
-                    onAction(EditorAction.Table(PreviewStripKeys.tableOp(action)))
-                },
-                modifier = Modifier.imePadding(),
-                rows = rows,
-            )
-        }
-
-        layout.landscape -> {
-            Box(Modifier.navigationBarsPadding())
-        }
-
-        else -> {
-            ModeBar(
-                mode = state.mode,
-                onSelect = { onAction(EditorAction.SelectMode(it)) },
-                iconOnly = layout.largeFont,
-                modes = if (state.isMarkdown) ViewMode.entries else listOf(ViewMode.Code),
-                onLongPress = { onAction(EditorAction.OpenView(it.viewHighlight())) },
-                modifier = Modifier.navigationBarsPadding(),
-            )
-        }
+    // Read-only browsing has no bottom bar. The mode switch now lives in the top bar.
+    if (!state.editing) {
+        Box(Modifier.navigationBarsPadding())
+        return
     }
+    // Editing is on: the strip stays resident, whether or not the keyboard is up.
+    val strip =
+        state.strip.copy(
+            mode = if (state.previewTyping) StripMode.Preview else StripMode.Code,
+            canUndo = state.canUndo || state.strip.canUndo,
+            // In landscape with the keyboard the header stepped aside, so the strip carries the header's document.
+            document = if (layout.landscape && layout.imeVisible) stripDocumentFor(state) else null,
+        )
+    FormattingStrip(
+        state = strip,
+        onKey = { onAction(EditorAction.StripKeyTapped(it)) },
+        onSymbol = { onAction(EditorAction.SymbolTapped(it)) },
+        onCursor = { onAction(EditorAction.CursorStepped(it)) },
+        onBlock = { onAction(EditorAction.BlockChosen(it)) },
+        onSave = { onAction(EditorAction.SaveTapped) },
+        onTableAction = { action ->
+            onAction(EditorAction.Table(PreviewStripKeys.tableOp(action)))
+        },
+        modifier = if (layout.imeVisible) Modifier.imePadding() else Modifier.navigationBarsPadding(),
+        rows = rows,
+    )
 }
 
 /**
@@ -358,8 +344,7 @@ private fun NavigatorSurface(sheet: @Composable (Modifier) -> Unit) {
             sheet(
                 Modifier
                     .width(NavigatorPopoverWidth)
-                    .heightIn(max = NavigatorPopoverMaxHeight)
-                    .border(SS.dimens.hairline, SS.colors.border),
+                    .heightIn(max = NavigatorPopoverMaxHeight),
             )
         } else {
             sheet(Modifier.fillMaxSize())

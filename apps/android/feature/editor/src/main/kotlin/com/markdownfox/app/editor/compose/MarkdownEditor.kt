@@ -46,6 +46,8 @@ fun MarkdownEditor(
     listener: EditorListener? = null,
     /** Where large pastes are prepared ([MarkdownCodeView.backgroundExecutor]); null keeps its inline default. */
     background: Executor? = null,
+    /** Whether a tap may raise the keyboard; false keeps the view selectable but read-only. */
+    editable: Boolean = true,
     onViewReady: (MarkdownCodeView) -> Unit = {},
 ) {
     val bound = remember { BoundDocument() }
@@ -72,6 +74,7 @@ fun MarkdownEditor(
             view.showLineNumbers = lineNumbers
             if (typeface != null && view.codeTypeface != typeface) view.codeTypeface = typeface
             if (view.zoomPercent != zoomPercent) view.zoomPercent = zoomPercent
+            view.editable = editable
             view.listener = listener
         },
     )

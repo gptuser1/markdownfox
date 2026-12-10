@@ -20,7 +20,6 @@ import com.markdownfox.app.R
 import com.markdownfox.app.core.ui.SS
 import com.markdownfox.app.editor.EditorAction
 import com.markdownfox.app.editor.EditorUiState
-import com.markdownfox.app.editor.ViewMode
 import com.markdownfox.app.folder.FolderAction
 import com.markdownfox.app.ui.AppIcons
 
@@ -54,13 +53,8 @@ fun LandscapeBar(
                 Modifier.weight(1f).widthIn(min = TitleMinWidth),
                 compact = LocalDensity.current.fontScale > LANDSCAPE_COMPACT_FONT_SCALE,
             )
-            ModeSwitcher(
-                mode = state.mode,
-                onSelect = { onAction(EditorAction.SelectMode(it)) },
-                iconOnly = true,
-                modes = if (state.isMarkdown) ViewMode.entries else listOf(ViewMode.Code),
-                onLongPress = { onAction(EditorAction.OpenView(it.viewHighlight())) },
-            )
+            ModeButton(state, onAction, iconOnly = true)
+            EditButton(state, onAction)
             TopBarActions(state, onAction, copyInMenu)
         }
         ReadingLine(state.readingFraction)

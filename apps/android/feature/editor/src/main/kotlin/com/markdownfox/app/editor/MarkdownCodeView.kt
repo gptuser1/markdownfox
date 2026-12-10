@@ -67,6 +67,13 @@ class MarkdownCodeView
         /** Receives selection, edit, anchor, zoom and paste changes. */
         var listener: EditorListener? = null
 
+        /**
+         * Whether the caret may open the keyboard. Read-only browsing keeps text
+         * selectable and scrollable, but a tap must not raise the IME; the host
+         * flips this with the edit toggle. Selection and copying still work.
+         */
+        var editable: Boolean = true
+
         internal val frame = FrameMetrics(resources.displayMetrics.density)
         internal val font = EditorFont(resources, frame)
         internal val geometry = EditorGeometry(font.measurer, { session.document.text }, { session.document.version })
@@ -421,11 +428,12 @@ class MarkdownCodeView
             return consumed || super.onTouchEvent(event)
         }
 
-        /** A click (a tap, or an accessibility action) focuses the editor and raises the keyboard. */
+        /** A click focuses the editor; the keyboard rises only while editing is on. */
         override fun performClick(): Boolean {
             super.performClick()
             requestFocus()
-            inputMethods?.showSoftInput(this, 0)
+            // Read-only browsing: the caret and selection still work, but no IME.
+            if (editable) inputMethods?.showSoftInput(this, 0)
             return true
         }
 

@@ -124,6 +124,10 @@ fun RowScope.TopBarActions(
     onAction: (EditorAction) -> Unit,
     copyInMenu: Boolean,
 ) {
+    // View controls lead the action cluster: the mode chooser and the edit
+    // toggle sit to the left of Save, so Save / Copy / ⋮ keep their order.
+    ModeButton(state, onAction, iconOnly = false)
+    EditButton(state, onAction)
     // Save sits before Copy. The slot keeps a fixed width so neither moves
     // between states, and its content is right-aligned against Copy, so the
     // slack falls on the title side, where it reads as title space. With
@@ -132,10 +136,10 @@ fun RowScope.TopBarActions(
         button = state.save.button,
         onTap = { onAction(EditorAction.SaveTapped) },
         onLongPress = { onAction(EditorAction.SaveLongPressed) },
-        // The Row measures Save before Copy, ⋮ and the weighted title, so
-        // Save's room still includes them: leave them their 48 dp each and the
-        // title its minimum.
-        reserve = TitleMinWidth + SS.dimens.iconButton * (if (copyInMenu) 1 else 2),
+        // The Row measures Save before Copy, ⋮, the two view buttons and the
+        // weighted title, so Save's room still includes them: leave them their
+        // 48 dp each and the title its minimum.
+        reserve = TitleMinWidth + SS.dimens.iconButton * (if (copyInMenu) 3 else 4),
     )
     if (!copyInMenu) {
         Box {
