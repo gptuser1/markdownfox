@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 当工作无法回到原处时的恢复文案（robustness §1、§2a；评审 R2-DS-1…DS-4）。 -->
+<resources>
+    <string name="not_kept_title_failed">历史未能保留副本</string>
+    <string name="not_kept_title_off">历史已关闭</string>
+    <string name="not_kept_body_failed">目前尚未做任何更改。历史未能保存你的编辑副本（手机可能空间不足）。若继续，这些编辑将无法找回。</string>
+    <string name="not_kept_body_off">目前尚未做任何更改。历史已关闭，因此没有保留你的编辑副本。若继续，这些编辑将无法找回。</string>
+    <string name="not_kept_go_on">仍然放弃</string>
+    <string name="not_kept_go_on_merge">仍然合并</string>
+    <string name="not_kept_keep">保留我的编辑</string>
+    <string name="msg_edits_discarded_not_kept">编辑已放弃 · 历史未能保留副本，只能通过撤销恢复</string>
+
+    <string name="copy_unreachable_title">已从 %1$s 恢复</string>
+    <string name="copy_unreachable_body">该已无法访问，因此你未保存的编辑已作为新草稿保存在此处。使用「另存为」可将其保存到你想要的位置。</string>
+    <string name="copy_not_applied_title">上次的编辑，作为副本</string>
+    <string name="copy_not_applied_body">这些编辑无法应用到 %1$s，因此已作为新草稿保存在此处。文件本身未改动。</string>
+    <string name="copy_set_aside_title">暂存的编辑，作为副本</string>
+    <string name="copy_set_aside_body">这些对 %1$s 的编辑此前被暂存。它们已作为新草稿保存在此处，暂存副本仍保留在存储中。</string>
+    <string name="copy_fragments">只能读取你输入的部分文字：删除的内容以及各段的位置已丢失。</string>
+    <string name="copy_unknown_file">某个文件</string>
+
+    <string name="kept_body_copy">此后文件发生了更改，且制作副本所基于的版本已不存在，因此无法应用。请以副本方式打开以阅读和保存。在此之前它们保持原样；编辑此文件会将它们移到一旁，仍列在「设置 → 存储」中。</string>
+    <string name="kept_open_copy">作为副本打开</string>
+
+    <string name="problem_target_open">该文件在此处已打开且有未保存的编辑；请先保存或关闭它</string>
+
+    <string name="storage_set_aside">暂存的编辑</string>
+    <string name="storage_set_aside_note">无法应用到其文件的编辑。它们不会被自动删除；以副本方式打开即可阅读和保存。</string>
+    <string name="storage_set_aside_row">%1$s · %2$s</string>
+    <string name="storage_set_aside_open">作为副本打开</string>
+    <string name="storage_set_aside_clear">清理暂存编辑</string>
+    <string name="storage_set_aside_over_cap">暂存编辑现已占用 %1$s，超过了无需询问即保留的 %2$s。请打开需要的作为副本，然后导出并清理其余内容。在你操作之前不会删除任何内容。</string>
+    <string name="confirm_export_set_aside_first">先导出其文字（.zip）</string>
+</resources>

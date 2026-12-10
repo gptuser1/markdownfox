@@ -4,11 +4,11 @@
 Usage: strictmode_check.py LOGCAT_FILE [--summary FILE]
 
 LOGCAT_FILE is `adb logcat -d -v threadtime` from a run of the DEBUGGABLE
-app, which logs every violation with its stack (SSMarkdownApplication
+app, which logs every violation with its stack (MarkdownfoxApplication
 enables StrictMode with penaltyLog in debuggable builds).
 
 A violation is the app's when its stack holds a frame in
-`com.scorchsoft.ssmarkdown.` that is the nearest app frame to the
+`com.markdownfox.app.` that is the nearest app frame to the
 violating call AND no allowlisted library sits between the two. The
 allowlist below is the WebView/Chromium internals no app can change: a
 WebView's own start-up reads its files on the calling thread, and
@@ -22,7 +22,7 @@ import argparse
 import re
 import sys
 
-APP_FRAME = "com.scorchsoft.ssmarkdown."
+APP_FRAME = "com.markdownfox.app."
 
 # Library code between the violating call and our frame that we cannot
 # change. Matching is on the frame's class prefix.

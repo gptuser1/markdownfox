@@ -12,7 +12,7 @@ set -u
 out=apps/android/build/emulator-evidence
 mkdir -p "$out"
 status=0
-pkg=com.scorchsoft.ssmarkdown
+pkg=com.markdownfox.app
 gradle_args=(--no-daemon --console=plain -p apps/android)
 
 # The host's memory and swap every 30 s for the whole run, and its biggest

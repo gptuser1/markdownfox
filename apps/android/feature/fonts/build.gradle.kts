@@ -8,7 +8,7 @@ plugins {
 }
 
 android {
-    namespace = "com.scorchsoft.ssmarkdown.feature.fonts"
+    namespace = "com.markdownfox.app.feature.fonts"
 }
 
 // core:theme's FontFaceSource and coroutines types are in this module's

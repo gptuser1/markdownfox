@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="licence_text_missing">此许可文本未包含在应用中。完整列表见 github.com/scorchsoft 的 NOTICE 文件。</string>
+</resources>

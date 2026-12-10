@@ -1,0 +1,140 @@
+name: foxbuild
+
+# 唯一出包 workflow。工作流名与文件名固定为 foxbuild，不要改：
+# versionCode = 0x000000ff + github.run_number，改名会让 run_number 归零。
+#
+# 触发：
+#   - 手动 workflow_dispatch：填 tag 则发到该 tag，留空则更新滚动 tag ci-latest
+#   - push v* tag：发到该 tag
+#
+# 构建：release 行为已由 -Pssmarkdown.minifyDebug=true 保证（不可调试、经 R8
+# 优化，用仓库自带的 sideload-debug.keystore 签名，密码 android）。不用 Play
+# upload key，那套凭据不在仓库里，也不必要。
+#
+# 产物名固定 markdownfox-arm64-v8a-ci-latest.apk，附 .sha256；ci-latest 标
+# pre-release。多次构建同名同路径，下载链接恒定。
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag; leave empty to update ci-latest"
+        required: false
+        default: ""
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: foxbuild-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - name: Set up Java
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      # 无 Gradle wrapper（项目刻意如此）；CI 钉死同一版本。
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v6
+        with:
+          gradle-version: "8.14.3"
+          cache-disabled: true
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
+
+      # versionCode = 255 + run_number（从 256 起，本 workflow 内单调）；
+      # versionName = git describe + -ci.<build>。
+      - name: Derive version
+        env:
+          RUN_NUMBER: ${{ github.run_number }}
+        run: |
+          set -euo pipefail
+          RUN_NUMBER="${RUN_NUMBER:-1}"
+          VERSION_CODE=$(( 0x000000ff + RUN_NUMBER ))
+          DESC="$(git describe --tags --always --long --abbrev=8 2>/dev/null || echo "nogit")"
+          VERSION_NAME="${DESC}-ci.${RUN_NUMBER}"
+          echo "VERSION_CODE=$VERSION_CODE"
+          echo "VERSION_NAME=$VERSION_NAME"
+          {
+            echo "VERSION_CODE=$VERSION_CODE"
+            echo "VERSION_NAME=$VERSION_NAME"
+          } >> "$GITHUB_ENV"
+
+      # 把派生版本写进 build.gradle.kts，让 APK 内的 versionCode/versionName
+      # 也是单调构建号（而不只是 release notes 上好看）。构建后由 git 还原，
+      # 不留脏工作区。
+      - name: Apply version to manifest
+        run: |
+          set -euo pipefail
+          F=apps/android/app/build.gradle.kts
+          sed -i "s/versionCode = [0-9]*/versionCode = ${VERSION_CODE}/" "$F"
+          sed -i "s/versionName = \"[^\"]*\"/versionName = \"${VERSION_NAME}\"/" "$F"
+          grep -n 'versionCode\|versionName' "$F" | head -4
+
+      # minifyDebug 产物：debug 签名但不可调试、R8 已优化，体积与正式包相当。
+      - name: Build release-behaviour APK
+        run: |
+          gradle --no-daemon -p apps/android \
+            -Pssmarkdown.minifyDebug=true \
+            :app:assembleDebug
+
+      - name: Prepare artefacts
+        run: |
+          set -euo pipefail
+          APK="$(find apps/android/app/build/outputs/apk/debug -name '*.apk' | head -1)"
+          [ -n "$APK" ] || { echo "APK not found" >&2; exit 1; }
+          OUT="markdownfox-arm64-v8a-ci-latest.apk"
+          cp "$APK" "$OUT"
+          sha256sum "$OUT" > "$OUT.sha256"
+          ls -l "$OUT" "$OUT.sha256"
+
+      - name: Choose tag
+        id: tag
+        env:
+          INPUT_TAG: ${{ inputs.tag }}
+          REF_NAME: ${{ github.ref_name }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          set -euo pipefail
+          if [ -n "${INPUT_TAG}" ]; then TAG="${INPUT_TAG}"
+          elif [ "${EVENT}" = "push" ]; then TAG="${REF_NAME}"
+          else TAG="ci-latest"; fi
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "Release tag: $TAG"
+
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.tag.outputs.tag }}
+          VERSION_NAME: ${{ env.VERSION_NAME }}
+          VERSION_CODE: ${{ env.VERSION_CODE }}
+        run: |
+          set -euo pipefail
+          ASSETS="markdownfox-arm64-v8a-ci-latest.apk markdownfox-arm64-v8a-ci-latest.apk.sha256"
+          NOTES="Version: ${VERSION_NAME} (versionCode ${VERSION_CODE})"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" $ASSETS --clobber
+            gh release edit "$TAG" --notes "$NOTES"
+          else
+            PRERELEASE=""
+            [ "$TAG" = "ci-latest" ] && PRERELEASE="--prerelease"
+            gh release create "$TAG" $ASSETS --title "$TAG" --notes "$NOTES" $PRERELEASE
+          fi

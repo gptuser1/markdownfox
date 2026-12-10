@@ -14,7 +14,7 @@ ssmarkdownCoverage {
 }
 
 android {
-    namespace = "com.scorchsoft.ssmarkdown.feature.files"
+    namespace = "com.markdownfox.app.feature.files"
     testOptions {
         unitTests.all { test ->
             // Same cap as :app: each Robolectric fork carries a sandbox.

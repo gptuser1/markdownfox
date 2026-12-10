@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 预览、查看器、导出、主题和字体。语气参见 docs/brand。 -->
+<resources>
+    <!-- 预览窗格 -->
+    <string name="preview_paused">预览已暂停</string>
+    <string name="preview_paused_body">该文档在一分钟内两次导致预览停止。文本是安全的，代码视图仍可使用。</string>
+    <string name="preview_retry">重试</string>
+    <string name="preview_use_code">改用代码视图</string>
+    <string name="msg_preview_restarted">预览已重启 · 已保留你的位置</string>
+    <string name="msg_edit_refused">该部分无法在预览中编辑 · 请使用代码视图</string>
+
+    <!-- 链接 -->
+    <string name="link_open">打开</string>
+    <string name="link_edit">编辑链接</string>
+    <string name="link_prompt_title">添加链接</string>
+    <string name="link_prompt_text">链接文字</string>
+    <string name="link_prompt_url">地址（URL）</string>
+    <string name="link_prompt_done">完成</string>
+    <string name="link_remove">移除链接</string>
+    <string name="link_copy">复制链接</string>
+    <string name="link_blocked">无法从此位置打开该链接。</string>
+    <string name="msg_link_blocked">该链接无法打开</string>
+    <string name="msg_link_copied">链接已复制</string>
+
+    <!-- 图表面板 -->
+    <string name="media_kind_diagram">图表</string>
+    <string name="media_kind_picture">图片</string>
+    <string name="media_view">全屏查看</string>
+    <string name="media_view_hint">捏合缩放</string>
+    <string name="media_save_png">保存为 PNG</string>
+    <string name="media_save_png_hint">%1$d×（在「导出图片」中设置）</string>
+    <string name="media_save_svg">保存为 SVG</string>
+    <string name="media_copy">复制图片</string>
+    <string name="media_share">分享…</string>
+    <string name="media_source">在代码中显示源码</string>
+    <string name="msg_image_copied">图片已复制</string>
+    <string name="msg_image_saved">已保存 %1$s</string>
+
+    <!-- 表格 -->
+    <string name="table_title">表格</string>
+    <string name="table_add_row">在下方添加行</string>
+    <string name="table_add_column">在右侧添加列</string>
+    <string name="table_row_up">上移行</string>
+    <string name="table_row_down">下移行</string>
+    <string name="table_column_left">左移列</string>
+    <string name="table_column_right">右移列</string>
+    <string name="table_align_left">列左对齐</string>
+    <string name="table_align_center">列居中</string>
+    <string name="table_align_right">列右对齐</string>
+    <string name="table_delete_row">删除行</string>
+    <string name="table_delete_table">删除表格</string>
+    <string name="table_delete_column">删除列</string>
+
+    <!-- 查看器 -->
+    <string name="viewer_title">%1$s · %2$d / %3$d</string>
+    <string name="viewer_diagram">图表</string>
+    <string name="viewer_picture">图片</string>
+    <string name="viewer_save">保存</string>
+    <string name="viewer_share">分享</string>
+    <string name="viewer_fit">适应屏幕</string>
+    <string name="viewer_zoom_in">放大</string>
+    <string name="viewer_zoom_out">缩小</string>
+    <string name="viewer_thumb">图片 %1$d</string>
+    <string name="viewer_loading">绘制中…</string>
+    <string name="viewer_failed">无法显示此图片。应用不会获取网络图片，全程离线工作。</string>
+
+    <!-- 导出图片 -->
+    <string name="export_title">导出图片</string>
+    <string name="export_include">包含</string>
+    <string name="export_select_none">全不选</string>
+    <string name="export_select_all">全选</string>
+    <string name="export_diagrams_as">图表格式</string>
+    <string name="export_png">PNG</string>
+    <string name="export_svg">SVG</string>
+    <string name="export_both">两者</string>
+    <string name="export_scale">%1$d×</string>
+    <string name="export_pictures_note">图片保持原有格式和尺寸。</string>
+    <string name="export_save_as">保存为</string>
+    <string name="export_separate">单独文件 · 默认</string>
+    <string name="export_separate_hint">下载/Markdownfox/%1$s/，按顺序编号</string>
+    <string name="export_zip">单个 ZIP 文件</string>
+    <string name="export_zip_hint">%1$s-images.zip · 由你选择保存位置（会记住）</string>
+    <string name="export_share">改为分享</string>
+    <string name="msg_images_exported">已保存至 下载/Markdownfox/%1$s</string>
+    <string name="msg_images_failed">无法导出图片</string>
+    <string name="msg_nothing_to_export">此文件中没有图表或图片</string>
+    <string name="msg_pdf_failed">无法准备 PDF。请打开预览，然后重试 ⋮ → 导出… → PDF。</string>
+    <string name="msg_export_stopped">导出已停止：打开了其他文件。未保存任何内容。</string>
+
+    <!-- 显示 -->
+    <string name="display_preview_theme">预览主题</string>
+    <string name="display_edit_theme">编辑主题…</string>
+    <string name="display_text_size_file">文字大小 · 此文件</string>
+    <string name="display_code_size_sp">代码 · %1$s sp</string>
+    <string name="display_preview_size_px">预览 · %1$s px</string>
+    <string name="display_reset_default">重置为默认值（设置）</string>
+    <string name="wrap_fluid">自适应</string>
+    <string name="wrap_a4">A4 页面</string>
+
+    <!-- 主题编辑器 -->
+    <string name="theme_chip_sample">Aa</string>
+    <string name="theme_import">导入</string>
+    <string name="theme_export">导出</string>
+    <string name="theme_based_on">自定义 · 基于 %1$s</string>
+    <string name="theme_details">关闭</string>
+    <string name="theme_ok">确定</string>
+    <string name="theme_save_failed">无法保存主题，其他内容未更改。</string>
+    <string name="theme_tab_type">字体</string>
+    <string name="theme_tab_colours">颜色</string>
+    <string name="theme_tab_spacing">间距</string>
+    <string name="theme_tab_json">JSON</string>
+    <string name="theme_font_body">正文字体</string>
+    <string name="theme_font_heading">标题字体</string>
+    <string name="theme_font_code">代码字体（预览内）</string>
+    <string name="theme_same_as_body">与正文相同</string>
+    <string name="theme_css">高级 CSS</string>
+    <string name="theme_css_detail">在主题之后附加的规则</string>
+    <string name="theme_css_empty">空</string>
+    <string name="theme_css_set">已设置</string>
+    <string name="theme_contrast">对比度</string>
+    <string name="theme_fix_contrast">修复</string>
+    <string name="theme_base_size">基础字号</string>
+    <string name="theme_px">%1$d px</string>
+    <string name="theme_heading_scale">标题缩放</string>
+    <string name="theme_line_height">行高</string>
+    <string name="theme_colour_bg">背景</string>
+    <string name="theme_colour_text">正文</string>
+    <string name="theme_colour_heading">标题</string>
+    <string name="theme_colour_link">链接</string>
+    <string name="theme_colour_code">代码</string>
+    <string name="theme_colour_code_bg">代码背景</string>
+    <string name="theme_colour_muted">次要文字</string>
+    <string name="theme_colour_border">边框</string>
+    <string name="theme_code_colours">代码配色</string>
+    <string name="theme_colour_code_comment">注释</string>
+    <string name="theme_colour_code_keyword">关键字</string>
+    <string name="theme_colour_code_string">字符串</string>
+    <string name="theme_colour_code_number">数字</string>
+    <string name="theme_colour_code_title">函数名</string>
+    <string name="theme_colour_code_attr">属性和变量</string>
+    <string name="theme_colour_code_built_in">内置类型和标签</string>
+    <string name="theme_colour_code_meta">注解</string>
+    <string name="theme_colour_code_deletion">删除的行</string>
+    <string name="theme_step_down">减小 %1$s</string>
+    <string name="theme_step_up">增大 %1$s</string>
+    <string name="theme_duplicate">创建副本</string>
+    <string name="theme_use">使用此主题</string>
+    <string name="theme_sample_heading">标题</string>
+    <string name="theme_sample_body">正文文字，以及</string>
+    <string name="theme_sample_link">一个链接</string>
+    <string name="theme_sample_code">let x = 1</string>
+
+    <!-- 字体选择器 -->
+    <string name="font_title">选择字体</string>
+    <string name="font_for">%1$s · %2$s 主题</string>
+    <string name="font_search">搜索 Google 字体</string>
+    <string name="font_all">全部</string>
+    <string name="font_serif">衬线</string>
+    <string name="font_sans">无衬线</string>
+    <string name="font_mono">等宽</string>
+    <string name="font_display">展示</string>
+    <string name="font_handwriting">手写</string>
+    <string name="font_on_phone">本机字体</string>
+    <string name="font_google">Google 字体</string>
+    <string name="font_built_in">内置</string>
+    <string name="font_downloaded">Google 字体 · 保存在本机</string>
+    <string name="font_imported">已导入</string>
+    <string name="font_current">使用中</string>
+    <string name="font_get">获取</string>
+    <string name="font_ok">确定</string>
+    <string name="font_download_note">联网下载一次后保存在本机，可离线使用。这是 Markdownfox 唯一会下载的内容。</string>
+    <string name="font_import">或导入 .ttf / .otf</string>
+</resources>

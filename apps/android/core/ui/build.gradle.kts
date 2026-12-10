@@ -10,7 +10,7 @@ plugins {
 val captureScreenshots = providers.gradleProperty("ssmarkdown.screenshots").orNull?.toBoolean() == true
 
 android {
-    namespace = "com.scorchsoft.ssmarkdown.core.ui"
+    namespace = "com.markdownfox.app.core.ui"
     buildFeatures { compose = true }
     testOptions {
         unitTests {

@@ -44,11 +44,11 @@ val uploadSigning =
 val captureScreenshots = providers.gradleProperty("ssmarkdown.screenshots").orNull?.toBoolean() == true
 
 android {
-    namespace = "com.scorchsoft.ssmarkdown"
+    namespace = "com.markdownfox.app"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.scorchsoft.ssmarkdown"
+        applicationId = "com.markdownfox.app"
         // Android 10: scoped storage and the Storage Access Framework as we
         // need them, with no legacy storage permissions.
         minSdk = 29
@@ -58,14 +58,15 @@ android {
         versionName = "0.2.13"
         // AndroidJUnitRunner that also installs LeakCanary's watcher, so the
         // instrumented tests fail on a leaked Activity, View or ViewModel.
-        testInstrumentationRunner = "com.scorchsoft.ssmarkdown.LeakCheckRunner"
+        testInstrumentationRunner = "com.markdownfox.app.LeakCheckRunner"
     }
 
     androidResources {
-        // The app ships English only, so drop the ~85 locales AndroidX
-        // libraries bring with them: resources.arsc 380 KB -> 60 KB. Remove
-        // this when the app is translated.
+        // Only English and Simplified Chinese ship, so drop the ~85 locales
+        // AndroidX libraries bring with them. Keep both here or the zh-rCN
+        // resources get stripped from the APK.
         localeFilters += "en"
+        localeFilters += "zh"
     }
 
     signingConfigs {

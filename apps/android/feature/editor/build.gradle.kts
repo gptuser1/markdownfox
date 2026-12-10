@@ -21,7 +21,7 @@ ssmarkdownCoverage {
 val captureScreenshots = providers.gradleProperty("ssmarkdown.screenshots").orNull?.toBoolean() == true
 
 android {
-    namespace = "com.scorchsoft.ssmarkdown.feature.editor"
+    namespace = "com.markdownfox.app.feature.editor"
     buildFeatures { compose = true }
     testOptions {
         // The view's accessibility strings (hint, heading actions) must resolve under Robolectric.

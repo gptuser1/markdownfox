@@ -1,0 +1,118 @@
+package com.markdownfox.app.power
+
+import android.content.ClipboardManager
+import android.content.Context
+import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.longClick
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performTouchInput
+import androidx.test.core.app.ApplicationProvider
+import com.markdownfox.app.editor.EditorEvent
+import com.markdownfox.app.editor.EditorOverlay
+import com.markdownfox.app.fixtures.EditorFixture
+import com.markdownfox.app.fixtures.LiveEditor
+import com.markdownfox.app.fixtures.TapCounter
+import com.markdownfox.app.platform.PlatformActions
+import com.markdownfox.app.ui.Themed
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.test.UnconfinedTestDispatcher
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Rule
+import org.junit.Test
+import org.junit.rules.TemporaryFolder
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+
+/**
+ * J10, "Copy one section into a chat or email" (docs/quality-bar.md):
+ * long-press the heading → Copy section, and the clipboard holds exactly
+ * that section's Markdown: from its heading up to the next heading of the
+ * same or a higher level, code fences and all, nothing of its neighbours.
+ *
+ * Driven end to end through the real view model and the real screen: tap
+ * the title, then a real long-press on the heading row in the Navigator.
+ * (A long-press on a heading in Preview selects its text since 2026-11-04,
+ * Andrew: the selection's own menu copies it; it opens no sheet.)
+ *
+ * Then a real click on "Copy section" in the sheet. The resulting event
+ * goes to [PlatformActions.copy], the call the app's effects host makes
+ * for it, and the test reads the system clipboard back.
+ */
+@OptIn(ExperimentalCoroutinesApi::class)
+@RunWith(RobolectricTestRunner::class)
+@Config(qualifiers = "w412dp-h915dp-420dpi")
+class CopySectionJourneyTest {
+    @get:Rule val rule = createComposeRule()
+
+    @get:Rule val temp = TemporaryFolder()
+
+    private val context = ApplicationProvider.getApplicationContext<Context>()
+
+    private fun editor(): EditorFixture {
+        val f = EditorFixture(temp.root, UnconfinedTestDispatcher())
+        f.vm.openDocument(f.file("guide.md", DOCUMENT))
+        rule.setContent { Themed(dark = false) { LiveEditor(f) } }
+        rule.waitForIdle()
+        return f
+    }
+
+    /** Taps "Copy section" in the open section menu and returns what the clipboard then holds. */
+    private fun copySection(
+        f: EditorFixture,
+        taps: TapCounter,
+    ): String {
+        val menu = f.vm.uiState.value.overlay
+        assertTrue("the long-press did not open the section menu: $menu", menu is EditorOverlay.SectionMenu)
+        assertEquals("Installing", (menu as EditorOverlay.SectionMenu).heading)
+        taps.tap("Copy section as Markdown")
+        assertNull("Copy section left the sheet up", f.vm.uiState.value.overlay)
+        val copied = f.events.filterIsInstance<EditorEvent.CopyText>().single()
+        // What the effects host does with it (nav/EditorEffectsHost.kt).
+        PlatformActions(context, Dispatchers.Unconfined).copy(copied.text)
+        val clip =
+            context.getSystemService(ClipboardManager::class.java).primaryClip ?: error("nothing on the clipboard")
+        return clip.getItemAt(0).text.toString()
+    }
+
+    @Test
+    fun `long-press a heading in the Navigator, Copy section, and the clipboard holds exactly that section`() {
+        val f = editor()
+        val taps = TapCounter(rule)
+        taps.tap("guide.md")
+        rule
+            .onAllNodes(hasText("Installing") and hasClickAction())[0]
+            .performTouchInput { longClick() }
+        rule.waitForIdle()
+
+        assertEquals(COPIED, copySection(f, taps))
+        // Three taps, as J10 budgets them: the title, the long-press and Copy section.
+        assertEquals(3, taps.taps + 1)
+    }
+
+    private companion object {
+        /**
+         * A section whose body holds a deeper heading, a fenced block with
+         * a `#` line (not a heading) and straight quotes, between two
+         * neighbours that must not leak in.
+         */
+        const val SECTION =
+            "## Installing\n\n" +
+                "Run \"setup\" first.\n\n" +
+                "### On Linux\n\n" +
+                "```sh\n# not a heading\n./install --quiet\n```\n\n"
+
+        const val DOCUMENT =
+            "# Guide\n\nIntro paragraph.\n\n" +
+                SECTION +
+                "## Using\n\nOpen a file.\n"
+
+        /** The section's lines, joined: the blank line before "## Using" is in it, its line break is not. */
+        val COPIED = SECTION.removeSuffix("\n")
+    }
+}

@@ -7,7 +7,7 @@ plugins {
 }
 
 android {
-    namespace = "com.scorchsoft.ssmarkdown.feature.preview"
+    namespace = "com.markdownfox.app.feature.preview"
     buildFeatures { compose = true }
     testOptions {
         // The "Paste as plain text" item's string must resolve under Robolectric.

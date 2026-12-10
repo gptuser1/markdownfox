@@ -13,11 +13,11 @@ plugins {
 }
 
 android {
-    namespace = "com.scorchsoft.ssmarkdown.bench"
+    namespace = "com.markdownfox.app.bench"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.scorchsoft.ssmarkdown.bench"
+        applicationId = "com.markdownfox.app.bench"
         // Same floor as the app, so the numbers are for the phones we support.
         minSdk = 29
         targetSdk = 36

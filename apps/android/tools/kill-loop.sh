@@ -10,7 +10,7 @@
 set -euo pipefail
 
 iterations="${1:-50}"
-app=com.scorchsoft.ssmarkdown
+app=com.markdownfox.app
 # The app's own runner (app/build.gradle.kts testInstrumentationRunner). With
 # the wrong name `am instrument` prints INSTRUMENTATION_FAILED and runs
 # nothing, which the checks below now refuse to read as a pass.

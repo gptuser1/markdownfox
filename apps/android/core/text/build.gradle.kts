@@ -29,6 +29,6 @@ tasks.register<JavaExec>("benchmark") {
     group = "verification"
     description = "Times load, edits and line lookups at 1, 20 and 100 MB. Not part of check."
     classpath = benchmark.runtimeClasspath
-    mainClass.set("com.scorchsoft.ssmarkdown.text.benchmark.TextBenchmarkKt")
+    mainClass.set("com.markdownfox.app.text.benchmark.TextBenchmarkKt")
     maxHeapSize = "2g"
 }

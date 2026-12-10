@@ -10,7 +10,7 @@
 # installed (CI installs them first, for the kill loop).
 set -euo pipefail
 
-app=com.scorchsoft.ssmarkdown
+app=com.markdownfox.app
 runner="$app.test/$app.LeakCheckRunner"
 test_class="$app.BackgroundKillTest"
 

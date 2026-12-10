@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="preview_paste_plain">粘贴为纯文本</string>
+    <string name="preview_copy_markdown">复制 Markdown</string>
+    <string name="preview_copy_formatted">复制格式化文本</string>
+</resources>

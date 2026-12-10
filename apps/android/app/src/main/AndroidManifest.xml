@@ -8,7 +8,7 @@
     <!-- Backup is off until it is designed: drafts are private text, and an
          unreviewed cloud copy of them is not our call. -->
     <application
-        android:name=".SSMarkdownApplication"
+        android:name=".MarkdownfoxApplication"
         android:allowBackup="false"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"

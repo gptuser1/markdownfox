@@ -16,7 +16,7 @@ plugins {
 }
 
 android {
-    namespace = "com.scorchsoft.ssmarkdown.benchmark"
+    namespace = "com.markdownfox.app.benchmark"
     compileSdk = 36
 
     defaultConfig {

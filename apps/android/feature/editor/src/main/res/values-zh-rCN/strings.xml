@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="editor_a11y_hint">开始输入…</string>
+    <string name="editor_a11y_next_heading">下一个标题</string>
+    <string name="editor_a11y_previous_heading">上一个标题</string>
+    <string name="editor_paste_plain">粘贴为纯文本</string>
+    <string name="editor_copy_formatted">复制格式化文本</string>
+</resources>
