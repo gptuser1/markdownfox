@@ -7,7 +7,6 @@ import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.SemanticsNodeInteraction
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.getBoundsInRoot
-import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
@@ -209,12 +208,12 @@ class ChromeReviewTwoTest {
         val title =
             rule
                 .onNode(
-                    hasClickAction() and hasText("server-log-export.md", substring = true),
+                    hasText("server-log-export.md", substring = true),
                 ).getBoundsInRoot()
         assertTrue("the chip sits inside the title's tap area", bounds.left >= title.right)
         chip.performClick()
         assertTrue(EditorAction.BigFileChipTapped in actions)
-        assertFalse(EditorAction.TitleTapped in actions)
+        assertFalse(EditorAction.NavigatorTapped in actions)
     }
 
     @Test

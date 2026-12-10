@@ -1,12 +1,10 @@
 package com.markdownfox.app.editor
 
 import androidx.activity.compose.BackHandler
-import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.AnimationVector1D
+import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.tween
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
-import androidx.compose.animation.slideInHorizontally
-import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectTapGestures
@@ -28,6 +26,7 @@ import androidx.compose.foundation.layout.imeAnimationTarget
 import androidx.compose.foundation.layout.isImeVisible
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.statusBarsPadding
@@ -42,6 +41,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
@@ -51,6 +51,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.paneTitle
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import com.markdownfox.app.R
 import com.markdownfox.app.core.ui.SS
@@ -78,6 +79,7 @@ import com.markdownfox.app.ui.strip.FormattingStrip
 import com.markdownfox.app.ui.strip.StripLayout
 import com.markdownfox.app.ui.strip.StripMode
 import com.markdownfox.app.ui.strip.StripRows
+import kotlin.math.roundToInt
 
 /** The folder panel docks from this width (ux-spec "Layouts"). */
 private val DockedWidth = 840.dp
@@ -125,10 +127,23 @@ fun EditorScreen(
         val layout = ScreenLayout(landscape, docked, imeVisible, largeFont, stripRows, wide = maxWidth > maxHeight)
         val drawerOpen = !docked && state.folderDrawer
         val behindDrawer = if (drawerOpen) Modifier.clearAndSetSemantics {} else Modifier
+        // One progress for the whole drawer movement: the panel slides in on it and the
+        // editor behind is pushed along with it (SquircleCE's drawer, ux-spec "Drawer").
+        val drawerSlide = remember { Animatable(0f) }
+        LaunchedEffect(state.folderDrawer, docked) {
+            val target = if (state.folderDrawer && !docked) 1f else 0f
+            drawerSlide.animateTo(target, tween(DRAWER_MILLIS, easing = FastOutSlowInEasing))
+        }
+        val density = LocalDensity.current
+        val drawerPx = with(density) { minOf(DrawerWidth.toPx(), maxWidth.toPx()) }
         Row(
             Modifier
                 .fillMaxSize()
                 .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal))
+                // Read in the layout phase, so a moving drawer re-places the editor without
+                // recomposing it. The push is a fraction of the drawer's width: depth, not a
+                // second screen sliding away.
+                .offset { IntOffset((drawerPx * DRAWER_PUSH * drawerSlide.value).roundToInt(), 0) }
                 .then(behindDrawer),
         ) {
             if (docked && !state.folder.panelCollapsed) {
@@ -141,7 +156,7 @@ fun EditorScreen(
             }
             EditorColumn(state, onAction, layout, codePane, previewPane, previewState, splitTyping, Modifier.weight(1f))
         }
-        if (!docked) Drawer(state, onAction)
+        if (!docked) Drawer(state, onAction, drawerSlide, drawerPx)
     }
     EditorOverlays(state, display, onAction, themeControls)
 }
@@ -308,55 +323,62 @@ private fun Footer(
 private fun Drawer(
     state: EditorUiState,
     onAction: (EditorAction) -> Unit,
+    slide: Animatable<Float, AnimationVector1D>,
+    panelPx: Float,
 ) {
+    // Stays composed for the close animation, then goes away; while the drawer is shut
+    // nothing of it is in the tree. Keyed on the flag so the check sees the new state.
+    val open = state.folderDrawer
+    val present by remember(open) { derivedStateOf { open || slide.value > 0f } }
+    if (!present) return
     val folder = state.folder
     val emptyTitle = stringResource(R.string.folder_empty_title)
     val close = { onAction(EditorAction.Folder(FolderAction.CloseDrawer)) }
     val closeLabel = stringResource(R.string.close_folder_drawer)
-    // It used to appear whole on the first frame; now the panel slides in from
-    // the left and the scrim fades, so opening and closing read as one movement.
-    AnimatedVisibility(
-        visible = state.folderDrawer,
-        enter =
-            slideInHorizontally(tween(DRAWER_SLIDE_MILLIS)) { -it } +
-                fadeIn(tween(DRAWER_FADE_MILLIS)),
-        exit =
-            slideOutHorizontally(tween(DRAWER_SLIDE_MILLIS)) { -it } +
-                fadeOut(tween(DRAWER_FADE_MILLIS)),
-    ) {
-        Box(Modifier.fillMaxSize()) {
-            Box(
-                Modifier
-                    .fillMaxSize()
-                    .background(Color.Black.copy(alpha = SCRIM_ALPHA))
-                    .clickable(
-                        interactionSource = remember { MutableInteractionSource() },
-                        indication = null,
-                        onClickLabel = closeLabel,
-                        onClick = close,
-                    ).semantics { contentDescription = closeLabel },
-            )
-            // The panel swallows taps on its empty areas, so only the scrim closes the
-            // drawer; a gesture detector does that without making the panel a button.
-            val panel =
-                Modifier
-                    .width(DrawerWidth)
-                    .pointerInput(Unit) { detectTapGestures { } }
-                    .semantics { paneTitle = folder?.name ?: emptyTitle }
-                    .statusBarsPadding()
-                    .navigationBarsPadding()
-            if (folder != null) {
-                FolderPanel(folder, { onAction(EditorAction.Folder(it)) }, panel)
+    Box(Modifier.fillMaxSize()) {
+        // The scrim deepens as the panel comes in, so the two move as one. Drawn on the
+        // draw phase: a moving drawer repaints this, it never recomposes the panel.
+        val scrim =
+            if (state.folderDrawer) {
+                Modifier.clickable(
+                    interactionSource = remember { MutableInteractionSource() },
+                    indication = null,
+                    onClickLabel = closeLabel,
+                    onClick = close,
+                ).semantics { contentDescription = closeLabel }
             } else {
-                FolderEmptyPanel(panel, onOpen = { onAction(EditorAction.Folder(FolderAction.OpenAnotherFolder)) })
+                Modifier
             }
+        Box(
+            Modifier
+                .fillMaxSize()
+                .drawBehind { drawRect(Color.Black, alpha = SCRIM_ALPHA * slide.value) }
+                .then(scrim),
+        )
+        // The panel swallows taps on its empty areas, so only the scrim closes the
+        // drawer; a gesture detector does that without making the panel a button.
+        val panel =
+            Modifier
+                .width(DrawerWidth)
+                .offset { IntOffset((-panelPx * (1f - slide.value)).roundToInt(), 0) }
+                .pointerInput(Unit) { detectTapGestures { } }
+                .semantics { paneTitle = folder?.name ?: emptyTitle }
+                .statusBarsPadding()
+                .navigationBarsPadding()
+        if (folder != null) {
+            FolderPanel(folder, { onAction(EditorAction.Folder(it)) }, panel)
+        } else {
+            FolderEmptyPanel(panel, onOpen = { onAction(EditorAction.Folder(FolderAction.OpenAnotherFolder)) })
         }
     }
 }
 
 private const val SCRIM_ALPHA = 0.32f
-private const val DRAWER_SLIDE_MILLIS = 220
-private const val DRAWER_FADE_MILLIS = 160
+
+/** How far the editor is pushed aside while the drawer is open, as a share of its width. */
+private const val DRAWER_PUSH = 0.2f
+
+private const val DRAWER_MILLIS = 280
 
 /** From this width the Navigator is a popover under the title, not a sheet across the pane. */
 private val NavigatorPopoverFrom = 600.dp

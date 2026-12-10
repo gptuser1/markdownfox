@@ -24,10 +24,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.role
-import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
@@ -52,7 +49,8 @@ private val BadgeShape = RoundedCornerShape(4.dp)
 private val FullBreadcrumbWidth = 360.dp
 
 /**
- * The name, the red dot and the status line or breadcrumb. Tapping opens the Navigator.
+ * The name, the red dot and the status line or breadcrumb. Nothing is tapped here:
+ * the Navigator opens from the header's magnifier, so the title is pure text.
  *
  * @param compact one line instead of two, for a large font in a bar with
  *   little height (UX-7): "name ● · Couldn't save". The status is kept
@@ -66,10 +64,6 @@ fun TitleBlock(
     compact: Boolean = false,
 ) {
     val title = state.title.ifEmpty { stringResource(R.string.untitled) }
-    val navigatorOpen = state.navigator != null
-    val navigatorState =
-        stringResource(if (navigatorOpen) R.string.navigator_expanded else R.string.navigator_collapsed)
-    val clickLabel = stringResource(if (navigatorOpen) R.string.close_navigator else R.string.open_navigator)
     Row(modifier, verticalAlignment = Alignment.CenterVertically) {
         BoxWithConstraints(
             contentAlignment = Alignment.CenterStart,
@@ -77,12 +71,7 @@ fun TitleBlock(
                 Modifier
                     .weight(1f)
                     .heightIn(min = SS.dimens.pillHitArea)
-                    // The title toggles the Navigator: it stays above the sheet, so the control
-                    // that opened it closes it, and TalkBack hears which way it is.
-                    .semantics { stateDescription = navigatorState }
-                    .clickable(onClickLabel = clickLabel, role = Role.Button) {
-                        onAction(EditorAction.TitleTapped)
-                    }.padding(horizontal = SS.dimens.grid * 2, vertical = SS.dimens.grid),
+                    .padding(horizontal = SS.dimens.grid * 2, vertical = SS.dimens.grid),
         ) {
             val wide = maxWidth >= FullBreadcrumbWidth
             // The status says "Unsaved" itself in these states, in either header, so the dot stays silent (UX-30).

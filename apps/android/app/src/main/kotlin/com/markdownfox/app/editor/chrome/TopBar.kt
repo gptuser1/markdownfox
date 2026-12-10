@@ -124,8 +124,9 @@ fun RowScope.TopBarActions(
     onAction: (EditorAction) -> Unit,
     copyInMenu: Boolean,
 ) {
-    // View controls lead the action cluster: the mode chooser and the edit
-    // toggle sit to the left of Save, so Save / Copy / ⋮ keep their order.
+    // View controls lead the action cluster: the magnifier, the mode chooser and
+    // the edit toggle sit to the left of Save, so Save / Copy / ⋮ keep their order.
+    NavigatorButton(state, onAction)
     ModeButton(state, onAction, iconOnly = false)
     EditButton(state, onAction)
     // Save sits before Copy. The slot keeps a fixed width so neither moves
@@ -136,10 +137,10 @@ fun RowScope.TopBarActions(
         button = state.save.button,
         onTap = { onAction(EditorAction.SaveTapped) },
         onLongPress = { onAction(EditorAction.SaveLongPressed) },
-        // The Row measures Save before Copy, ⋮, the two view buttons and the
+        // The Row measures Save before Copy, ⋮, the three view buttons and the
         // weighted title, so Save's room still includes them: leave them their
         // 48 dp each and the title its minimum.
-        reserve = TitleMinWidth + SS.dimens.iconButton * (if (copyInMenu) 3 else 4),
+        reserve = TitleMinWidth + SS.dimens.iconButton * (if (copyInMenu) 4 else 5),
     )
     if (!copyInMenu) {
         Box {
