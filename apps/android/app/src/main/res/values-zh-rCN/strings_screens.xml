@@ -164,10 +164,10 @@
     <!-- 关于 -->
     <string name="about_title">关于</string>
     <string name="about_version">版本 %1$s</string>
-    <string name="about_made_by">由 Scorchsoft 制作</string>
+    <string name="about_made_by">由 Markdownfox 制作</string>
     <string name="about_licence">依据 Apache License 2.0 授权</string>
     <string name="about_source">GitHub 上的源代码</string>
-    <string name="about_source_link" translatable="false">github.com/scorchsoft/ss-markdown</string>
+    <string name="about_source_link" translatable="false">github.com/gptuser1/markdownfox</string>
     <string name="about_disclaimer">按原样提供，不作任何担保。重要内容请自行备份。</string>
     <string name="about_licences">开源许可</string>
     <string name="licences_title">开源许可</string>

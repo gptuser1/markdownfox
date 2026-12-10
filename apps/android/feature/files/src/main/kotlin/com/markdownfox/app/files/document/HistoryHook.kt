@@ -54,7 +54,7 @@ interface HistoryHook {
         fingerprint: BaseFingerprint,
     )
 
-    /** "Changed outside SS Markdown": the disk version, recorded before it replaces or rebases anything. */
+    /** "Changed outside Markdownfox": the disk version, recorded before it replaces or rebases anything. */
     fun onChangedOutside(
         uri: DocumentUri,
         text: Snapshot,

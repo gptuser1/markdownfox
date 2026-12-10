@@ -1,163 +1,163 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <plurals name="folder_files">
-        <item quantity="one">%1$d file</item>
-        <item quantity="other">%1$d files</item>
+        <item quantity="one">%1$d 个文件</item>
+        <item quantity="other">%1$d 个文件</item>
     </plurals>
     <plurals name="folder_unsaved_files">
-        <item quantity="one">%1$d unsaved file</item>
-        <item quantity="other">%1$d unsaved files</item>
+        <item quantity="one">%1$d 个未保存文件</item>
+        <item quantity="other">%1$d 个未保存文件</item>
     </plurals>
     <plurals name="saved_files">
-        <item quantity="one">Saved %1$d file</item>
-        <item quantity="other">Saved %1$d files</item>
+        <item quantity="one">已保存 %1$d 个文件</item>
+        <item quantity="other">已保存 %1$d 个文件</item>
     </plurals>
     <plurals name="time_minutes_ago">
-        <item quantity="one">%1$d min ago</item>
-        <item quantity="other">%1$d min ago</item>
+        <item quantity="one">%1$d 分钟前</item>
+        <item quantity="other">%1$d 分钟前</item>
     </plurals>
     <plurals name="time_hours_ago">
-        <item quantity="one">%1$d h ago</item>
-        <item quantity="other">%1$d h ago</item>
+        <item quantity="one">%1$d 小时前</item>
+        <item quantity="other">%1$d 小时前</item>
     </plurals>
     <plurals name="time_days_ago">
-        <item quantity="one">yesterday</item>
-        <item quantity="other">%1$d days ago</item>
+        <item quantity="one">昨天</item>
+        <item quantity="other">%1$d 天前</item>
     </plurals>
     <plurals name="conflict_mine_changes">
-        <item quantity="one">%1$d change</item>
-        <item quantity="other">%1$d changes</item>
+        <item quantity="one">%1$d 处改动</item>
+        <item quantity="other">%1$d 处改动</item>
     </plurals>
     <plurals name="conflict_merge_summary">
-        <item quantity="one">%1$d merge cleanly, %2$d overlap</item>
-        <item quantity="other">%1$d merge cleanly, %2$d overlaps</item>
+        <item quantity="one">%1$d 处直接合并，%2$d 处冲突</item>
+        <item quantity="other">%1$d 处直接合并，%2$d 处冲突</item>
     </plurals>
     <plurals name="conflict_merge_hint">
-        <item quantity="one">You\'ll review the %1$d overlap before anything is saved</item>
-        <item quantity="other">You\'ll review the %1$d overlaps before anything is saved</item>
+        <item quantity="one">保存前请查看这 %1$d 处冲突</item>
+        <item quantity="other">保存前请查看这 %1$d 处冲突</item>
     </plurals>
     <plurals name="merge_summary">
-        <item quantity="one">%1$d changes merged · %2$d overlap to decide</item>
-        <item quantity="other">%1$d changes merged · %2$d overlaps to decide</item>
+        <item quantity="one">%1$d 处改动已合并，%2$d 处冲突待定</item>
+        <item quantity="other">%1$d 处改动已合并，%2$d 处冲突待定</item>
     </plurals>
     <plurals name="merge_done_left">
-        <item quantity="one">Done (%1$d left)</item>
-        <item quantity="other">Done (%1$d left)</item>
+        <item quantity="one">完成（剩 %1$d 处）</item>
+        <item quantity="other">完成（剩 %1$d 处）</item>
     </plurals>
     <plurals name="compare_differences">
-        <item quantity="one">%1$d difference</item>
-        <item quantity="other">%1$d differences</item>
+        <item quantity="one">%1$d 处差异</item>
+        <item quantity="other">%1$d 处差异</item>
     </plurals>
     <plurals name="nav_outline_count">
-        <item quantity="one">Outline · %1$d</item>
-        <item quantity="other">Outline · %1$d</item>
+        <item quantity="one">大纲 · %1$d</item>
+        <item quantity="other">大纲 · %1$d</item>
     </plurals>
     <plurals name="conflict_theirs_lines">
-        <item quantity="one">+%1$d −%2$d line vs. what you started from</item>
-        <item quantity="other">+%1$d −%2$d lines vs. what you started from</item>
+        <item quantity="one">比你原来的多 +%1$d −%2$d 行</item>
+        <item quantity="other">比你原来的多 +%1$d −%2$d 行</item>
     </plurals>
     <plurals name="compare_unchanged">
-        <item quantity="one">⋯ %1$d unchanged line</item>
-        <item quantity="other">⋯ %1$d unchanged lines</item>
+        <item quantity="one">⋯ %1$d 行未改动</item>
+        <item quantity="other">⋯ %1$d 行未改动</item>
     </plurals>
     <plurals name="section_lines">
-        <item quantity="one">Section · %1$d line</item>
-        <item quantity="other">Section · %1$d lines</item>
+        <item quantity="one">第 %1$d 行</item>
+        <item quantity="other">共 %1$d 行</item>
     </plurals>
     <plurals name="section_lines_up_to">
-        <item quantity="one">Section · %1$d line · up to “%2$s”</item>
-        <item quantity="other">Section · %1$d lines · up to “%2$s”</item>
+        <item quantity="one">第 %1$d 行 · 直到“%2$s”</item>
+        <item quantity="other">共 %1$d 行 · 直到“%2$s”</item>
     </plurals>
     <plurals name="storage_not_opened_detail">
-        <item quantity="one">%1$d file · frees %2$s</item>
-        <item quantity="other">%1$d files · frees %2$s</item>
+        <item quantity="one">%1$d 个文件 · 可释放 %2$s</item>
+        <item quantity="other">%1$d 个文件 · 可释放 %2$s</item>
     </plurals>
     <plurals name="storage_file_detail">
-        <item quantity="one">%1$s · %2$d version · opened %3$s</item>
-        <item quantity="other">%1$s · %2$d versions · opened %3$s</item>
+        <item quantity="one">%1$s · %2$d 个版本 · 打开于 %3$s</item>
+        <item quantity="other">%1$s · %2$d 个版本 · 打开于 %3$s</item>
     </plurals>
     <plurals name="storage_file_detail_pins">
-        <item quantity="one">%1$s · %2$d version · %3$d pinned · opened %4$s</item>
-        <item quantity="other">%1$s · %2$d versions · %3$d pinned · opened %4$s</item>
+        <item quantity="one">%1$s · %2$d 个版本 · %3$d 个固定 · 打开于 %4$s</item>
+        <item quantity="other">%1$s · %2$d 个版本 · %3$d 个固定 · 打开于 %4$s</item>
     </plurals>
     <plurals name="storage_days">
-        <item quantity="one">%1$d day</item>
-        <item quantity="other">%1$d days</item>
+        <item quantity="one">%1$d 天</item>
+        <item quantity="other">%1$d 天</item>
     </plurals>
     <plurals name="storage_months">
-        <item quantity="one">%1$d month</item>
-        <item quantity="other">%1$d months</item>
+        <item quantity="one">%1$d 个月</item>
+        <item quantity="other">%1$d 个月</item>
     </plurals>
     <plurals name="cleanup_row">
-        <item quantity="one">%1$s · %2$s %3$d version of %4$s</item>
-        <item quantity="other">%1$s · %2$s %3$d versions of %4$s</item>
+        <item quantity="one">%1$s · %2$s 共 %3$d 个版本的 %4$s</item>
+        <item quantity="other">%1$s · %2$s 共 %3$d 个版本的 %4$s</item>
     </plurals>
     <plurals name="confirm_title_files">
-        <item quantity="one">Clear history of %1$d file?</item>
-        <item quantity="other">Clear history of %1$d files?</item>
+        <item quantity="one">清除 %1$d 个文件的历史？</item>
+        <item quantity="other">清除 %1$d 个文件的历史？</item>
     </plurals>
     <plurals name="confirm_title_versions">
-        <item quantity="one">Clear %1$d version?</item>
-        <item quantity="other">Clear %1$d versions?</item>
+        <item quantity="one">清除 %1$d 个版本？</item>
+        <item quantity="other">清除 %1$d 个版本？</item>
     </plurals>
     <plurals name="confirm_body">
-        <item quantity="one">This permanently deletes %1$d saved version (%2$s) of %3$d files.</item>
-        <item quantity="other">This permanently deletes %1$d saved versions (%2$s) of %3$d files.</item>
+        <item quantity="one">这将永久删除 %3$d 个文件中 %1$d 个已保存版本（%2$s）。</item>
+        <item quantity="other">这将永久删除 %3$d 个文件中 %1$d 个已保存版本（%2$s）。</item>
     </plurals>
     <plurals name="confirm_title_set_aside">
-        <item quantity="one">Clear %1$d set of set-aside edits?</item>
-        <item quantity="other">Clear %1$d sets of set-aside edits?</item>
+        <item quantity="one">清除 %1$d 组暂存的编辑？</item>
+        <item quantity="other">清除 %1$d 组暂存的编辑？</item>
     </plurals>
     <plurals name="confirm_body_set_aside">
-        <item quantity="one">This permanently deletes %1$d set of edits that couldn\'t be applied to their file (%2$s).</item>
-        <item quantity="other">This permanently deletes %1$d sets of edits that couldn\'t be applied to their file (%2$s).</item>
+        <item quantity="one">这将永久删除 %1$d 组无法应用回文件的编辑（%2$s）。</item>
+        <item quantity="other">这将永久删除 %1$d 组无法应用回文件的编辑（%2$s）。</item>
     </plurals>
     <plurals name="cleared_set_aside_result">
-        <item quantity="one">Cleared %1$d set of set-aside edits · freed %2$s</item>
-        <item quantity="other">Cleared %1$d sets of set-aside edits · freed %2$s</item>
+        <item quantity="one">已清除 %1$d 组暂存编辑 · 释放 %2$s</item>
+        <item quantity="other">已清除 %1$d 组暂存编辑 · 释放 %2$s</item>
     </plurals>
     <plurals name="cleared_result">
-        <item quantity="one">Cleared %1$d version · freed %2$s</item>
-        <item quantity="other">Cleared %1$d versions · freed %2$s</item>
+        <item quantity="one">已清除 %1$d 个版本 · 释放 %2$s</item>
+        <item quantity="other">已清除 %1$d 个版本 · 释放 %2$s</item>
     </plurals>
     <plurals name="imported_result">
-        <item quantity="one">Imported %1$d version</item>
-        <item quantity="other">Imported %1$d versions</item>
+        <item quantity="one">已导入 %1$d 个版本</item>
+        <item quantity="other">已导入 %1$d 个版本</item>
     </plurals>
     <plurals name="history_summary">
-        <item quantity="one">%1$s · %2$d version · %3$s</item>
-        <item quantity="other">%1$s · %2$d versions · %3$s</item>
+        <item quantity="one">%1$s · %2$d 个版本 · %3$s</item>
+        <item quantity="other">%1$s · %2$d 个版本 · %3$s</item>
     </plurals>
     <plurals name="history_lines">
-        <item quantity="one">+%1$d −%2$d line</item>
-        <item quantity="other">+%1$d −%2$d lines</item>
+        <item quantity="one">+%1$d −%2$d 行</item>
+        <item quantity="other">+%1$d −%2$d 行</item>
     </plurals>
     <plurals name="history_collapsed">
-        <item quantity="one">Hourly · %1$d version</item>
-        <item quantity="other">Hourly · %1$d versions</item>
+        <item quantity="one">每小时 · %1$d 个版本</item>
+        <item quantity="other">每小时 · %1$d 个版本</item>
     </plurals>
     <plurals name="share_from">
-        <item quantity="one">From %1$s · %2$d character</item>
-        <item quantity="other">From %1$s · %2$d characters</item>
+        <item quantity="one">来自 %1$s · %2$d 个字符</item>
+        <item quantity="other">来自 %1$s · %2$d 个字符</item>
     </plurals>
     <plurals name="share_characters">
-        <item quantity="one">%1$d character</item>
-        <item quantity="other">%1$d characters</item>
+        <item quantity="one">%1$d 个字符</item>
+        <item quantity="other">%1$d 个字符</item>
     </plurals>
     <plurals name="history_import_choice">
-        <item quantity="one">%1$s · %2$d version</item>
-        <item quantity="other">%1$s · %2$d versions</item>
+        <item quantity="one">%1$s · %2$d 个版本</item>
+        <item quantity="other">%1$s · %2$d 个版本</item>
     </plurals>
     <plurals name="export_found">
-        <item quantity="one">%1$d found in this file · %2$d diagrams, %3$d pictures</item>
-        <item quantity="other">%1$d found in this file · %2$d diagrams, %3$d pictures</item>
+        <item quantity="one">本文件中有 %1$d 个 · %2$d 张图 · %3$d 张图片</item>
+        <item quantity="other">本文件中有 %1$d 个 · %2$d 张图 · %3$d 张图片</item>
     </plurals>
     <plurals name="export_go">
-        <item quantity="one">Export %1$d image</item>
-        <item quantity="other">Export %1$d images</item>
+        <item quantity="one">导出 %1$d 张图片</item>
+        <item quantity="other">导出 %1$d 张图片</item>
     </plurals>
     <plurals name="font_google_detail">
-        <item quantity="one">%1$s · %2$d style · %3$d KB</item>
-        <item quantity="other">%1$s · %2$d styles · %3$d KB</item>
+        <item quantity="one">%1$s · %2$d 种样式 · %3$d KB</item>
+        <item quantity="other">%1$s · %2$d 种样式 · %3$d KB</item>
     </plurals>
 </resources>

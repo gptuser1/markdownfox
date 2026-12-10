@@ -9,7 +9,7 @@ import androidx.compose.ui.graphics.Color
  * these through [SS.colors], never raw hexes, so a screen is theme-correct
  * by construction.
  *
- * Surfaces are neutral. Scorchsoft red is [needsYou] and means exactly
+ * Surfaces are neutral. The brand red is [needsYou] and means exactly
  * that: unsaved, Save, Save all, errors. It is never decoration, so there
  * is deliberately no "primary" or "accent" role to reach for instead.
  */
