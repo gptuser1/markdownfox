@@ -9,12 +9,9 @@ object FolderReducer {
         action: FolderAction,
     ): FolderUiState =
         when (action) {
-            FolderAction.OpenDrawer -> {
-                state.copy(drawerOpen = true)
-            }
-
+            // The drawer is the editor's (it opens with no folder too); only the filter resets here.
             FolderAction.CloseDrawer -> {
-                state.copy(drawerOpen = false, filter = "")
+                state.copy(filter = "")
             }
 
             FolderAction.TogglePanel -> {
@@ -23,10 +20,6 @@ object FolderReducer {
 
             is FolderAction.Filter -> {
                 state.copy(filter = action.text)
-            }
-
-            is FolderAction.OpenFile -> {
-                state.copy(drawerOpen = false)
             }
 
             is FolderAction.RowMenu -> {

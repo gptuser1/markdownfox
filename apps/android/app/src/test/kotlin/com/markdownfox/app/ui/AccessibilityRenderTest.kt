@@ -106,7 +106,7 @@ class AccessibilityRenderTest {
     @Test
     fun `UX-6 an unsaved file in the drawer reads Unsaved, not black circle`() {
         val rows = listOf(FolderEntryRow("a", "roadmap.md", 0, false, dirty = true, current = true))
-        editor(Samples.unsaved.copy(folder = FolderUiState("docs", "t", rows, 1, 1, drawerOpen = true)))
+        editor(Samples.unsaved.copy(folder = FolderUiState("docs", "t", rows, 1, 1), folderDrawer = true))
         val row = rule.onNodeWithText("roadmap.md")
         row.assertContentDescriptionContains("Unsaved")
         assertEquals(0, rule.onAllNodesWithText("●").fetchSemanticsNodes().size)
@@ -130,7 +130,7 @@ class AccessibilityRenderTest {
     @Test
     fun `UX-13 the folder drawer is a titled pane with a labelled scrim, and hides the editor`() {
         val rows = listOf(FolderEntryRow("a", "roadmap.md", 0, false))
-        editor(Samples.saved.copy(folder = FolderUiState("product-docs", "t", rows, 1, drawerOpen = true)))
+        editor(Samples.saved.copy(folder = FolderUiState("product-docs", "t", rows, 1), folderDrawer = true))
         rule.onNode(hasPaneTitle("product-docs")).assertExists()
         // TalkBack's double-tap is the click action; a finger at the scrim's centre would land on the panel.
         rule.onNodeWithContentDescription("Close the file list").performSemanticsAction(SemanticsActions.OnClick)

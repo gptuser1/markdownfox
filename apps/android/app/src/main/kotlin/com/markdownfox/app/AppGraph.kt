@@ -215,6 +215,7 @@ class AppGraph(
                 diskReader = diskReader,
                 folders = folderSource,
                 permissions = { uri, write -> permissions.take(DocumentUri(uri), write) },
+                folderGrantHeld = { tree -> permissions.held().keys.any { it.value == tree } },
                 clock = clock,
                 lastExitWasSwipe = exitReasons::lastExitWasUserSwipe,
                 scope = mainScope,

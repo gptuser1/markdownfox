@@ -60,9 +60,9 @@ class EditorReducerTest {
 
     @Test
     fun `back closes the folder drawer before asking`() {
-        val drawer = dirty.copy(folder = FolderUiState("docs", "tree", drawerOpen = true))
+        val drawer = dirty.copy(folder = FolderUiState("docs", "tree"), folderDrawer = true)
         val after = reduce(drawer, EditorAction.BackPressed)
-        assertEquals(false, after.folder?.drawerOpen)
+        assertEquals(false, after.folderDrawer)
         assertNull(after.overlay)
     }
 

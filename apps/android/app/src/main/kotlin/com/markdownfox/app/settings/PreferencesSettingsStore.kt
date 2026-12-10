@@ -55,6 +55,7 @@ internal object SettingsJson {
             .put("autosave", JSONObject(s.autosaveOverrides))
             .put("recent", JSONArray(s.recentFiles.map(::encodeRecent)))
             .put("lastFile", s.lastFile)
+            .put("lastFolder", s.lastFolder)
             .put("share", encodeShare(s.share))
             .put("previewTheme", s.previewThemeId)
             .put("previewWrap", s.previewWrap.name)
@@ -83,6 +84,8 @@ internal object SettingsJson {
             autosaveOverrides = o.optJSONObject("autosave")?.let(::decodeOverrides).orEmpty(),
             recentFiles = o.optJSONArray("recent")?.let(::decodeRecents).orEmpty(),
             lastFile = o.optString("lastFile").takeIf { it.isNotEmpty() && o.has("lastFile") && !o.isNull("lastFile") },
+            lastFolder =
+                o.optString("lastFolder").takeIf { it.isNotEmpty() && o.has("lastFolder") && !o.isNull("lastFolder") },
             share = o.optJSONObject("share")?.let(::decodeShare) ?: d.share,
             previewThemeId = o.optString("previewTheme").ifEmpty { d.previewThemeId },
             // Before No wrap existed this was a boolean, "pageMode"; it still reads.

@@ -360,6 +360,8 @@
     <string name="folder_close">Close folder</string>
     <string name="folder_show_all">Show all files</string>
     <string name="folder_list_failed">Couldn\'t read this folder.</string>
+    <string name="folder_empty_title">Folder</string>
+    <string name="folder_empty_body">No folder is open. Open one and its files are listed here.</string>
     <string name="file_rename">Rename</string>
     <string name="file_duplicate">Duplicate</string>
     <string name="file_delete">Delete</string>

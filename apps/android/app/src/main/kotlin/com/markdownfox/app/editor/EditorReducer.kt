@@ -1,6 +1,7 @@
 package com.markdownfox.app.editor
 
 import com.markdownfox.app.find.FindReducer
+import com.markdownfox.app.folder.FolderAction
 import com.markdownfox.app.folder.FolderReducer
 import com.markdownfox.app.navigator.NavigatorReducer
 import com.markdownfox.app.ui.strip.StripKey
@@ -141,7 +142,20 @@ object EditorReducer {
             }
 
             is EditorAction.Folder -> {
-                state.copy(folder = state.folder?.let { FolderReducer.reduce(it, action.action) })
+                when (action.action) {
+                    FolderAction.OpenDrawer -> state.copy(folderDrawer = true)
+                    FolderAction.CloseDrawer ->
+                        state.copy(
+                            folderDrawer = false,
+                            folder = state.folder?.let { FolderReducer.reduce(it, action.action) },
+                        )
+                    is FolderAction.OpenFile ->
+                        state.copy(
+                            folderDrawer = false,
+                            folder = state.folder?.let { FolderReducer.reduce(it, action.action) },
+                        )
+                    else -> state.copy(folder = state.folder?.let { FolderReducer.reduce(it, action.action) })
+                }
             }
 
             else -> {
@@ -160,7 +174,7 @@ object EditorReducer {
             state.overlay != null -> state.copy(overlay = null)
             state.navigator != null -> state.copy(navigator = null)
             state.find != null -> state.copy(find = null)
-            state.folder?.drawerOpen == true -> state.copy(folder = state.folder.copy(drawerOpen = false))
+            state.folderDrawer -> state.copy(folderDrawer = false)
             state.isDirty -> state.copy(overlay = EditorOverlay.DirtyPrompt(PendingLeave.Exit))
             else -> state
         }
@@ -170,7 +184,7 @@ object EditorReducer {
         state.overlay == null &&
             state.navigator == null &&
             state.find == null &&
-            state.folder?.drawerOpen != true &&
+            !state.folderDrawer &&
             !state.isDirty
 
     private fun failureDetails(state: EditorUiState): EditorUiState {

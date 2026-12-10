@@ -26,6 +26,7 @@ import kotlinx.coroutines.Dispatchers
  * everything under test can be swapped out).
  *
  * @property permissions persists a picked URI's grant: `(uri, write) -> held`.
+ * @property folderGrantHeld whether a folder's persisted grant is still held (launch restore).
  * @property lastExitWasSwipe true when the previous process was swiped from Recents.
  * @property scope the main-thread scope the store and its callers live on.
  * @property io where blocking file-system calls run.
@@ -47,6 +48,8 @@ data class EditorDependencies(
     val diskReader: DiskReader,
     val folders: FolderSource,
     val permissions: (String, Boolean) -> Boolean,
+    /** Whether [treeUri]'s persisted grant still stands, so launch can reopen its folder. */
+    val folderGrantHeld: (String) -> Boolean = { true },
     val clock: () -> Long,
     val lastExitWasSwipe: () -> Boolean = { false },
     val scope: CoroutineScope,

@@ -120,6 +120,8 @@ class EditorViewModel(
         deps.scope.launch {
             val recovered = recovery.recoverOnLaunch()
             val settings = deps.settings.settings.value
+            // Folder mode comes back with the process, so ≡ and its list are there on a fresh launch.
+            restoreLastFolder(settings.lastFolder)
             when {
                 request != null -> {
                     openRequested(request)
@@ -143,6 +145,20 @@ class EditorViewModel(
             // Undo history kept for documents open when the process died is kept only for the ones
             // reopened (ADR 0016). Launched after the opens above, so it waits behind them.
             deps.scope.launch { deps.store.releaseUnclaimedHistory() }
+        }
+    }
+
+    /**
+     * Reopens the folder the user had open last launch. A grant that has
+     * gone (the user removed it in Files, or the provider forgot it) is
+     * dropped, so ≡ never promises a list it cannot show.
+     */
+    private fun restoreLastFolder(treeUri: String?) {
+        if (treeUri == null) return
+        if (deps.folderGrantHeld(treeUri)) {
+            folder.restore(treeUri)
+        } else {
+            deps.settings.update { it.copy(lastFolder = null) }
         }
     }
 

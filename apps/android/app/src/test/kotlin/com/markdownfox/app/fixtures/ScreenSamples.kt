@@ -43,7 +43,7 @@ object ScreenSamples {
     val longName =
         Samples.unsaved.copy(title = "quarterly-planning-and-roadmap-notes.md", folder = folder)
 
-    val drawer = longName.copy(folder = folder.copy(drawerOpen = true))
+    val drawer = longName.copy(folder = folder, folderDrawer = true)
 
     val navigator =
         Samples.section.copy(

@@ -126,22 +126,22 @@ class ChromeCountTest {
         assertNoDialog()
     }
 
-    // At rest: two bars, seven controls, in every mode.
+    // At rest: two bars, eight controls, in every mode.
 
     @Test
-    fun `at rest in Code there are two bars and seven controls`() {
+    fun `at rest in Code there are two bars and eight controls`() {
         show(Samples.saved)
         assertRest(REST)
     }
 
     @Test
-    fun `at rest in Split there are two bars and seven controls`() {
+    fun `at rest in Split there are two bars and eight controls`() {
         show(Samples.saved.copy(mode = ViewMode.Split))
         assertRest(REST)
     }
 
     @Test
-    fun `at rest in Preview there are two bars and seven controls`() {
+    fun `at rest in Preview there are two bars and eight controls`() {
         show(Samples.saved.copy(mode = ViewMode.Preview))
         assertRest(REST)
     }
@@ -149,7 +149,7 @@ class ChromeCountTest {
     @Test
     fun `unsaved changes the Save control, never adds one`() {
         show(Samples.unsaved)
-        assertRest(listOf(TITLE, "Save", COPY, MORE, CODE, SPLIT, PREVIEW))
+        assertRest(listOf(OPEN_FOLDER, TITLE, "Save", COPY, MORE, CODE, SPLIT, PREVIEW))
     }
 
     // Typing: the strip replaces the mode bar; still two bars.
@@ -161,14 +161,14 @@ class ChromeCountTest {
         raiseKeyboard()
         val controls = controls()
         val labels = controls.map { it.label }
-        assertEquals(listOf(TITLE, "Save", COPY, MORE), labels.take(4))
+        assertEquals(listOf(OPEN_FOLDER, TITLE, "Save", COPY, MORE), labels.take(5))
         assertTrue("Bold" in labels && "Undo" in labels)
         assertFalse("the mode bar stays with the keyboard up", SPLIT in labels || PREVIEW in labels)
         assertEquals("bars while typing", 2, bars(controls))
         assertNoDialog()
     }
 
-    // Folder mode: ≡ appears; Save all only while something is unsaved.
+    // Folder mode: ≡ is always there; Save all only while something is unsaved.
 
     private fun folder(dirty: Boolean) =
         FolderUiState(
@@ -193,13 +193,13 @@ class ChromeCountTest {
 
     @Test
     fun `the drawer offers Save all only while a file is unsaved`() {
-        show(Samples.unsaved.copy(folder = folder(dirty = true).copy(drawerOpen = true)))
+        show(Samples.unsaved.copy(folder = folder(dirty = true), folderDrawer = true))
         assertTrue(SAVE_ALL in labels())
     }
 
     @Test
     fun `a clean folder's drawer has no Save all`() {
-        show(Samples.saved.copy(folder = folder(dirty = false).copy(drawerOpen = true)))
+        show(Samples.saved.copy(folder = folder(dirty = false), folderDrawer = true))
         assertFalse(SAVE_ALL in labels())
     }
 
@@ -245,13 +245,13 @@ class ChromeCountTest {
     @Test
     fun `read-only shows the same seven controls, Save as in Save's place`() {
         show(Samples.readOnlyClean)
-        assertRest(listOf(TITLE, SAVE_AS, COPY, MORE, CODE, SPLIT, PREVIEW))
+        assertRest(listOf(OPEN_FOLDER, TITLE, SAVE_AS, COPY, MORE, CODE, SPLIT, PREVIEW))
     }
 
     @Test
     fun `read-only with edits is still seven controls`() {
         show(Samples.readOnly)
-        assertRest(listOf(TITLE, SAVE_AS, COPY, MORE, CODE, SPLIT, PREVIEW))
+        assertRest(listOf(OPEN_FOLDER, TITLE, SAVE_AS, COPY, MORE, CODE, SPLIT, PREVIEW))
     }
 
     // The folder header at 360 dp and 2× font: the title keeps priority.
@@ -283,6 +283,6 @@ class ChromeCountTest {
         const val SAVE_ALL = "Save all"
         const val SAVE_AS = "Save as"
         const val RESET_ZOOM = "Reset zoom"
-        val REST = listOf(TITLE, ALL_SAVED, COPY, MORE, CODE, SPLIT, PREVIEW)
+        val REST = listOf(OPEN_FOLDER, TITLE, ALL_SAVED, COPY, MORE, CODE, SPLIT, PREVIEW)
     }
 }

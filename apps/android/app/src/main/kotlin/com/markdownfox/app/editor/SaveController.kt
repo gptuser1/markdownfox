@@ -352,7 +352,8 @@ class SaveController(
             }
 
             PendingLeave.CloseFolder -> {
-                host.update { it.copy(folder = null) }
+                host.deps.settings.update { it.copy(lastFolder = null) }
+                host.update { it.copy(folder = null, folderDrawer = false) }
             }
         }
     }

@@ -1,6 +1,12 @@
 package com.markdownfox.app.editor
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectTapGestures
@@ -63,6 +69,7 @@ import com.markdownfox.app.editor.sheets.ThemeControlsPlaceholder
 import com.markdownfox.app.editor.sheets.TooLargeMessage
 import com.markdownfox.app.find.FindBar
 import com.markdownfox.app.folder.FolderAction
+import com.markdownfox.app.folder.FolderEmptyPanel
 import com.markdownfox.app.folder.FolderPanel
 import com.markdownfox.app.navigator.NavigatorSheet
 import com.markdownfox.app.settings.Appearance
@@ -116,7 +123,7 @@ fun EditorScreen(
         val landscape = maxWidth > maxHeight && maxHeight < LandscapeMaxHeight
         val docked = maxWidth >= DockedWidth && state.folder != null
         val layout = ScreenLayout(landscape, docked, imeVisible, largeFont, stripRows, wide = maxWidth > maxHeight)
-        val drawerOpen = !docked && state.folder?.drawerOpen == true
+        val drawerOpen = !docked && state.folderDrawer
         val behindDrawer = if (drawerOpen) Modifier.clearAndSetSemantics {} else Modifier
         Row(
             Modifier
@@ -230,9 +237,11 @@ private fun Header(
 ) {
     val folder = state.folder
     // UX2-4: docked, the ≡ collapses and restores the panel, so it is never stuck open.
+    // Everywhere else ≡ is always there: with no folder it opens the drawer's empty
+    // state, which is where "Open folder" lives.
     val folderButton =
         when {
-            folder == null -> null
+            folder == null -> FolderButton.OpenDrawer
             !layout.docked -> FolderButton.OpenDrawer
             folder.panelCollapsed -> FolderButton.ShowPanel
             else -> FolderButton.HidePanel
@@ -293,42 +302,61 @@ private fun Footer(
  * pane titled with the folder's name (UX-13); the scrim is a "Close the
  * file list" button, and the editor behind is hidden from accessibility
  * while the drawer is open, so swiping cannot wander out of the drawer.
+ * With no folder open it is the way in: a titled pane with "Open folder".
  */
 @Composable
 private fun Drawer(
     state: EditorUiState,
     onAction: (EditorAction) -> Unit,
 ) {
-    val folder = state.folder ?: return
-    if (!folder.drawerOpen) return
+    val folder = state.folder
+    val emptyTitle = stringResource(R.string.folder_empty_title)
     val close = { onAction(EditorAction.Folder(FolderAction.CloseDrawer)) }
     val closeLabel = stringResource(R.string.close_folder_drawer)
-    Box(Modifier.fillMaxSize()) {
-        Box(
-            Modifier
-                .fillMaxSize()
-                .background(Color.Black.copy(alpha = SCRIM_ALPHA))
-                .clickable(
-                    interactionSource = remember { MutableInteractionSource() },
-                    indication = null,
-                    onClickLabel = closeLabel,
-                    onClick = close,
-                ).semantics { contentDescription = closeLabel },
-        )
-        // The panel swallows taps on its empty areas, so only the scrim closes the
-        // drawer; a gesture detector does that without making the panel a button.
-        val panel =
-            Modifier
-                .width(DrawerWidth)
-                .pointerInput(Unit) { detectTapGestures { } }
-                .semantics { paneTitle = folder.name }
-                .statusBarsPadding()
-                .navigationBarsPadding()
-        FolderPanel(folder, { onAction(EditorAction.Folder(it)) }, panel)
+    // It used to appear whole on the first frame; now the panel slides in from
+    // the left and the scrim fades, so opening and closing read as one movement.
+    AnimatedVisibility(
+        visible = state.folderDrawer,
+        enter =
+            slideInHorizontally(tween(DRAWER_SLIDE_MILLIS)) { -it } +
+                fadeIn(tween(DRAWER_FADE_MILLIS)),
+        exit =
+            slideOutHorizontally(tween(DRAWER_SLIDE_MILLIS)) { -it } +
+                fadeOut(tween(DRAWER_FADE_MILLIS)),
+    ) {
+        Box(Modifier.fillMaxSize()) {
+            Box(
+                Modifier
+                    .fillMaxSize()
+                    .background(Color.Black.copy(alpha = SCRIM_ALPHA))
+                    .clickable(
+                        interactionSource = remember { MutableInteractionSource() },
+                        indication = null,
+                        onClickLabel = closeLabel,
+                        onClick = close,
+                    ).semantics { contentDescription = closeLabel },
+            )
+            // The panel swallows taps on its empty areas, so only the scrim closes the
+            // drawer; a gesture detector does that without making the panel a button.
+            val panel =
+                Modifier
+                    .width(DrawerWidth)
+                    .pointerInput(Unit) { detectTapGestures { } }
+                    .semantics { paneTitle = folder?.name ?: emptyTitle }
+                    .statusBarsPadding()
+                    .navigationBarsPadding()
+            if (folder != null) {
+                FolderPanel(folder, { onAction(EditorAction.Folder(it)) }, panel)
+            } else {
+                FolderEmptyPanel(panel, onOpen = { onAction(EditorAction.Folder(FolderAction.OpenAnotherFolder)) })
+            }
+        }
     }
 }
 
 private const val SCRIM_ALPHA = 0.32f
+private const val DRAWER_SLIDE_MILLIS = 220
+private const val DRAWER_FADE_MILLIS = 160
 
 /** From this width the Navigator is a popover under the title, not a sheet across the pane. */
 private val NavigatorPopoverFrom = 600.dp
