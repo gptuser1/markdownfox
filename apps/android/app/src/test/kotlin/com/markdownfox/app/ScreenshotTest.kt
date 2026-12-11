@@ -196,15 +196,11 @@ open class ScreenshotTest(
 
     @Test
     @Config(qualifiers = "w840dp-h1200dp-320dpi")
-    fun width840() = editor("width-840-docked", ScreenSamples.docked)
+    fun width840() = editor("width-840-tablet", ScreenSamples.tablet)
 
     @Test
     @Config(qualifiers = "w840dp-h1200dp-320dpi")
-    fun width840Collapsed() =
-        editor(
-            "width-840-collapsed",
-            ScreenSamples.docked.copy(folder = ScreenSamples.folder.copy(panelCollapsed = true)),
-        )
+    fun width840Drawer() = editor("width-840-drawer", ScreenSamples.tablet.copy(folderDrawer = true))
 
     @Test
     @Config(qualifiers = "w1280dp-h800dp-land-240dpi")

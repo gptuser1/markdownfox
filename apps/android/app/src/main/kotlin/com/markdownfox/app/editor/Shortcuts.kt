@@ -21,7 +21,7 @@ object Shortcuts {
         return when (keyCode) {
             KeyEvent.KEYCODE_S -> if (shift) EditorAction.ChooseMenuItem(MenuItem.SaveAs) else EditorAction.SaveTapped
             KeyEvent.KEYCODE_F -> EditorAction.Find(FindAction.Open)
-            KeyEvent.KEYCODE_K, KeyEvent.KEYCODE_P -> EditorAction.TitleTapped
+            KeyEvent.KEYCODE_K, KeyEvent.KEYCODE_P -> EditorAction.NavigatorTapped
             KeyEvent.KEYCODE_MOVE_HOME -> EditorAction.Navigator(NavigatorAction.TopOfDocument)
             else -> null
         }

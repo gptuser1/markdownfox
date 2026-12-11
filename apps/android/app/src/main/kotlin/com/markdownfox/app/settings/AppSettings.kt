@@ -33,6 +33,7 @@ enum class Appearance { System, Light, Dark }
  * @property autosaveOverrides "Autosave this file" choices, by document URI; absent means "use the default".
  * @property recentFiles most recent first; Navigator → Files and Share → Append to.
  * @property lastFile the document reopened on launch, if any.
+ * @property lastFolder the folder whose file list comes back on launch, if its grant still stands.
  * @property previewThemeId the preview theme (Display → Preview theme): a built-in or custom theme's id.
  * @property previewWrap Display → Preview wrapping: Fluid, the A4 page, or No wrap.
  * @property export Export images' remembered choices.
@@ -60,6 +61,8 @@ data class AppSettings(
     val autosaveOverrides: Map<String, Boolean> = emptyMap(),
     val recentFiles: List<RecentFile> = emptyList(),
     val lastFile: String? = null,
+    /** The folder mode reopened on launch (its tree grant, if still held), or null. */
+    val lastFolder: String? = null,
     val share: ShareDefaults = ShareDefaults(),
     val previewThemeId: String = "clean",
     val previewWrap: PreviewWrap = PreviewWrap.Fluid,

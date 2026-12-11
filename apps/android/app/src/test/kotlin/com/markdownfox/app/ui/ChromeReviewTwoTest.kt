@@ -7,7 +7,6 @@ import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.SemanticsNodeInteraction
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.getBoundsInRoot
-import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
@@ -168,33 +167,27 @@ class ChromeReviewTwoTest {
         for (label in listOf("Discard edits", "Compare", "Got it")) assertWhole(label)
     }
 
-    // UX2-4: the docked folder panel can be hidden and brought back.
+    // UX2-4: the folder is one drawer at every width; a tablet opens it from ≡.
 
     @Test
     @Config(qualifiers = "w900dp-h1200dp-320dpi")
-    fun `UX2-4 the docked panel has a Hide folder button that toggles it`() {
+    fun `UX2-4 a tablet's folder opens as a drawer from the menu button`() {
         val folder = FolderUiState("product-docs", "t", listOf(FolderEntryRow("a", "notes.md", 0, false)), 1)
         editor(Samples.saved.copy(folder = folder))
-        rule.onNodeWithText("product-docs").assertIsDisplayed()
-        rule.onNodeWithContentDescription("Hide folder").performClick()
-        assertTrue(EditorAction.Folder(FolderAction.TogglePanel) in actions)
+        // The panel is not docked beside the text: it stays shut until ≡ is tapped.
+        assertTrue(rule.onAllNodesWithText("product-docs").fetchSemanticsNodes().isEmpty())
+        rule.onNodeWithContentDescription("Open folder").performClick()
+        assertTrue(EditorAction.Folder(FolderAction.OpenDrawer) in actions)
     }
 
     @Test
     @Config(qualifiers = "w900dp-h1200dp-320dpi")
-    fun `UX2-4 a collapsed panel leaves a Show folder button and the text full width`() {
-        val folder =
-            FolderUiState(
-                "product-docs",
-                "t",
-                listOf(FolderEntryRow("a", "notes.md", 0, false)),
-                1,
-                panelCollapsed = true,
-            )
-        editor(Samples.saved.copy(folder = folder))
-        assertTrue(rule.onAllNodesWithText("product-docs").fetchSemanticsNodes().isEmpty())
-        rule.onNodeWithContentDescription("Show folder").performClick()
-        assertTrue(EditorAction.Folder(FolderAction.TogglePanel) in actions)
+    fun `UX2-4 an open drawer shows the tree and closes from its scrim`() {
+        val folder = FolderUiState("product-docs", "t", listOf(FolderEntryRow("a", "notes.md", 0, false)), 1)
+        editor(Samples.saved.copy(folder = folder, folderDrawer = true))
+        rule.onNodeWithText("product-docs").assertIsDisplayed()
+        rule.onNodeWithContentDescription("Close the file list").performClick()
+        assertTrue(EditorAction.Folder(FolderAction.CloseDrawer) in actions)
     }
 
     // UX2-5: the Big-file chip is a full target outside the title's tap.
@@ -206,15 +199,17 @@ class ChromeReviewTwoTest {
         val bounds = chip.getBoundsInRoot()
         assertTrue("chip is ${bounds.width} wide", bounds.width >= 48.dp)
         assertTrue("chip is ${bounds.height} tall", bounds.height >= 48.dp)
+        // The text node, not the merged title button, so the chip's edge meets the text's.
         val title =
             rule
                 .onNode(
-                    hasClickAction() and hasText("server-log-export.md", substring = true),
+                    hasText("server-log-export.md", substring = true),
+                    useUnmergedTree = true,
                 ).getBoundsInRoot()
         assertTrue("the chip sits inside the title's tap area", bounds.left >= title.right)
         chip.performClick()
         assertTrue(EditorAction.BigFileChipTapped in actions)
-        assertFalse(EditorAction.TitleTapped in actions)
+        assertFalse(EditorAction.NavigatorTapped in actions)
     }
 
     @Test

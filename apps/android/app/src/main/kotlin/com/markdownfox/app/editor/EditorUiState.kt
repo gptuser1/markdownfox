@@ -57,6 +57,8 @@ data class EditorUiState(
     val find: FindUiState? = null,
     val navigator: NavigatorUiState? = null,
     val folder: FolderUiState? = null,
+    /** The file-list drawer on phones. Lives here, not in [folder], so it opens with no folder too. */
+    val folderDrawer: Boolean = false,
     val message: UserMessage? = null,
     val bigFile: Boolean = false,
     val tooLarge: TooLargeInfo? = null,

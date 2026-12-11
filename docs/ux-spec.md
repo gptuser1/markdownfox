@@ -11,9 +11,8 @@ mockups agreed with Andrew win, and this file gets updated.
   - "Unsaved"
   - "Saved · 2 min ago"
   - "Draft · kept on this phone"
-- Tapping the title opens the **Navigator** (see below). When a folder
-  is open, a `≡` button sits at the left and opens the folder drawer (it
-  is docked on tablets).
+- Tapping the title opens the **Navigator** (see below). A `≡` button
+  always sits at the left and opens the folder drawer, at every width.
   - On a phone in folder mode the header reads: `≡` (48 dp) at the left,
     then the title, then Copy and Save. The title keeps a minimum width
     of about 120 dp and truncates with an ellipsis before it can push
@@ -960,13 +959,12 @@ theme's base size at 100%.
 |---|---|---|
 | < 600 dp wide (phone portrait) | Top / bottom, draggable divider | Modal drawer |
 | ≥ 600 dp wide (phone landscape, small tablet) | Follows the window's shape (below) | Modal drawer |
-| ≥ 840 dp wide (tablet, unfolded) | Follows the window's shape (below) | Docked, collapsible panel |
+| ≥ 840 dp wide (tablet, unfolded) | Follows the window's shape (below) | Modal drawer |
 
 **Split follows the window's shape.** A window wider than it is tall
 (square counts as wide) splits side by side; a taller one stacks Code
 over Preview. Side by side also needs a page at least 600 dp wide, so a
-small split-screen window and a page narrowed by the docked folder panel
-stack. So a 600 × 960 dp tablet in portrait stacks, and the same tablet in
+small split-screen window stacks. So a 600 × 960 dp tablet in portrait stacks, and the same tablet in
 landscape splits side by side. The shape is the window's, not the page's:
 the keyboard shortens the page but never turns the panes round.
 
@@ -1055,8 +1053,10 @@ set in Settings.
 - A "n files unsaved · Save all" row exists only while n > 0.
 - Several dirty buffers are held in memory, with no tabs. The drawer and
   the Navigator are the switchers.
-- Docked (≥ 840 dp), the header's ≡ hides the panel ("Hide folder") and
-  brings it back ("Show folder"), so the text can take the full width.
+- The drawer is the same at every width: it slides in over the text, and
+  the page moves a fifth of its width aside so the layering reads. Tapping
+  the scrim or Back closes it; ≡ opens it, with no folder too (that drawer
+  is where "Open folder" lives).
 
 ## Editing in Preview
 

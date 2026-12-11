@@ -15,13 +15,9 @@
     <!-- 顶栏 -->
     <string name="open_navigator">打开导航器：大纲与文件</string>
     <string name="close_navigator">关闭导航器</string>
-    <string name="navigator_expanded">导航器，已展开</string>
-    <string name="navigator_collapsed">导航器，已折叠</string>
     <string name="copy_all">全部复制</string>
     <string name="more">更多</string>
     <string name="open_folder_drawer">打开文件夹</string>
-    <string name="hide_folder_panel">隐藏文件夹</string>
-    <string name="show_folder_panel">显示文件夹</string>
     <string name="close_folder_drawer">关闭文件列表</string>
     <string name="unsaved_dot">未保存</string>
     <string name="save">保存</string>
@@ -342,6 +338,8 @@
     <string name="folder_close">关闭文件夹</string>
     <string name="folder_show_all">显示所有文件</string>
     <string name="folder_list_failed">无法读取此文件夹。</string>
+    <string name="folder_empty_title">文件夹</string>
+    <string name="folder_empty_body">还没有打开文件夹。打开一个文件夹，这里就会列出其中的文件。</string>
     <string name="file_rename">重命名</string>
     <string name="file_duplicate">创建副本</string>
     <string name="file_delete">删除</string>

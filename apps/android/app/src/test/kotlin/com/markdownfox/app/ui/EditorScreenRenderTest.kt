@@ -193,7 +193,8 @@ class EditorScreenRenderTest(
             )
         render(
             Samples.unsaved.copy(
-                folder = FolderUiState("product-docs", "t", rows, fileCount = 2, unsavedCount = 1, drawerOpen = true),
+                folder = FolderUiState("product-docs", "t", rows, fileCount = 2, unsavedCount = 1),
+                folderDrawer = true,
             ),
         )
         rule.onNodeWithText("Save all").performClick()

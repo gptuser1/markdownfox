@@ -30,13 +30,26 @@ class FolderController(
     fun onFolderPicked(treeUri: String?) {
         if (treeUri == null) return
         deps.permissions(treeUri, true)
+        deps.settings.update { it.copy(lastFolder = treeUri) }
         host.update {
             it.copy(
-                folder = FolderUiState(FolderNames.nameOf(treeUri), treeUri, loading = true, drawerOpen = true),
+                folder = FolderUiState(FolderNames.nameOf(treeUri), treeUri, loading = true),
+                folderDrawer = true,
             )
         }
         load()
         // A new folder grant may hold the open file: its pictures are looked up afresh.
+        host.pictures.onFolderRefreshed()
+    }
+
+    /**
+     * Brings back the folder the user had open last launch, when its grant
+     * still stands. The drawer stays shut: the list is there, behind ≡.
+     */
+    fun restore(treeUri: String) {
+        if (host.state.folder?.treeUri == treeUri) return
+        host.update { it.copy(folder = FolderUiState(FolderNames.nameOf(treeUri), treeUri, loading = true)) }
+        load()
         host.pictures.onFolderRefreshed()
     }
 
@@ -146,7 +159,7 @@ class FolderController(
             host.update {
                 it.copy(
                     banner = EditorBanner.SaveAllResult(saved, skipped),
-                    folder = it.folder?.copy(drawerOpen = false),
+                    folderDrawer = false,
                 )
             }
             if (skipped.isEmpty()) host.emit(EditorEvent.Tick) else host.emit(EditorEvent.ErrorTick)
@@ -233,8 +246,14 @@ class FolderController(
         if (deps.store.dirtyDocuments.any { !it.uri.isDraft }) {
             host.update { it.copy(overlay = EditorOverlay.DirtyPrompt(PendingLeave.CloseFolder)) }
         } else {
-            host.update { it.copy(folder = null) }
+            closeNow()
         }
+    }
+
+    /** Closes the folder for good: the next launch starts without it. */
+    fun closeNow() {
+        deps.settings.update { it.copy(lastFolder = null) }
+        host.update { it.copy(folder = null, folderDrawer = false) }
     }
 
     private fun fileOp(

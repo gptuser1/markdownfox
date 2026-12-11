@@ -122,15 +122,13 @@ fun inkSwitchColors() =
     )
 
 /**
- * The top bar's mode button: one icon (the current mode's), which opens [ModeChooser].
- * Shared by the portrait header and the landscape bar. [iconOnly] is kept so both
- * call sites can pass their font-scale decision; the icon never changes size.
+ * The top bar's mode button: one icon (the current mode's), which opens
+ * [ModeChooser]. Shared by the portrait header and the landscape bar.
  */
 @Composable
 fun ModeButton(
     state: EditorUiState,
     onAction: (EditorAction) -> Unit,
-    @Suppress("UNUSED_PARAMETER") iconOnly: Boolean,
 ) {
     Box {
         IconButton(

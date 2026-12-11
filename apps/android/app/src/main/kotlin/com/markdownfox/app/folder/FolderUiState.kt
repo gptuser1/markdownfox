@@ -44,12 +44,11 @@ sealed interface FileAction {
 }
 
 /**
- * The open folder: the drawer on phones, the docked panel at ≥ 840 dp.
+ * The open folder, shown in the drawer at every window size.
  *
  * @property treeUri the persisted tree grant.
  * @property fileCount files listed, for "Documents · 14 files".
  * @property filter the "Find a file" field.
- * @property drawerOpen the modal drawer on phones; ignored when docked.
  */
 @Immutable
 data class FolderUiState(
@@ -60,8 +59,6 @@ data class FolderUiState(
     val unsavedCount: Int = 0,
     val filter: String = "",
     val showAllFiles: Boolean = false,
-    val drawerOpen: Boolean = false,
-    val panelCollapsed: Boolean = false,
     val action: FileAction? = null,
     val loading: Boolean = false,
     val listFailed: Boolean = false,

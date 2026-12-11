@@ -42,9 +42,9 @@ private val IndentPerDepth = 16.dp
 private val SaveAllShape = RoundedCornerShape(20.dp)
 
 /**
- * The folder tree: the modal drawer on phones and the docked panel at
- * ≥ 840 dp (ux-spec "Layouts"). "n unsaved files · Save all" exists only
- * while n > 0; Save all is red because it needs you.
+ * The folder tree: the drawer's content at every window size (ux-spec
+ * "Layouts"). "n unsaved files · Save all" exists only while n > 0; Save
+ * all is red because it needs you.
  */
 @Composable
 fun FolderPanel(
@@ -251,5 +251,36 @@ private fun FooterButton(
 ) {
     TextButton(onClick = onClick, modifier = Modifier.fillMaxWidth().heightIn(min = SS.dimens.row)) {
         Text(stringResource(label), style = SS.type.body, color = SS.colors.ink, modifier = Modifier.fillMaxWidth())
+    }
+}
+
+/**
+ * The drawer with no folder open: the way in, not a blank pane. The scrim
+ * around it still closes it; this pane offers Open folder.
+ */
+@Composable
+fun FolderEmptyPanel(
+    modifier: Modifier = Modifier,
+    onOpen: () -> Unit,
+) {
+    Column(modifier.fillMaxHeight().background(SS.colors.chrome).padding(horizontal = 24.dp, vertical = 20.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Icon(AppIcons.folder, contentDescription = null, tint = SS.colors.ink)
+            Text(
+                stringResource(R.string.folder_empty_title),
+                style = SS.type.bodyStrong,
+                color = SS.colors.ink,
+                modifier = Modifier.padding(start = 8.dp),
+            )
+        }
+        Text(
+            stringResource(R.string.folder_empty_body),
+            style = SS.type.meta,
+            color = SS.colors.inkMuted,
+            modifier = Modifier.padding(top = 8.dp),
+        )
+        TextButton(onClick = onOpen, modifier = Modifier.padding(top = 8.dp)) {
+            Text(stringResource(R.string.menu_open_folder), style = SS.type.body, color = SS.colors.ink)
+        }
     }
 }

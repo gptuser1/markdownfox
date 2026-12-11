@@ -1,12 +1,10 @@
 package com.markdownfox.app.folder
 
-/** What the folder drawer (or docked panel) can do. */
+/** What the folder drawer can do. */
 sealed interface FolderAction {
     data object OpenDrawer : FolderAction
 
     data object CloseDrawer : FolderAction
-
-    data object TogglePanel : FolderAction
 
     data class Filter(
         val text: String,

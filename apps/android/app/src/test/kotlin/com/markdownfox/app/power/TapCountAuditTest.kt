@@ -102,7 +102,7 @@ class TapCountAuditTest {
     fun `folder mode is one tap after the menu`() {
         val (f, taps) = editor()
         taps.tap(MORE)
-        taps.tap("Open folder…")
+        taps.tap("Open folder")
         assertTrue(EditorEvent.PickFolder in f.events)
         assertEquals(1, taps.afterMenu())
     }
@@ -127,8 +127,15 @@ class TapCountAuditTest {
                 EditorFor(state) { action ->
                     actions += action
                     val folder = state.folder
-                    if (action is EditorAction.Folder && folder != null) {
-                        state = state.copy(folder = FolderReducer.reduce(folder, action.action))
+                    if (action is EditorAction.Folder) {
+                        state =
+                            if (action.action == FolderAction.OpenDrawer) {
+                                state.copy(folderDrawer = true)
+                            } else if (folder != null) {
+                                state.copy(folder = FolderReducer.reduce(folder, action.action))
+                            } else {
+                                state
+                            }
                     }
                 }
             }
