@@ -63,7 +63,7 @@ object Samples {
         )
     val zoomed = saved.copy(codeZoom = 120)
 
-    /** A read-only file without edits: outline "Save as…" (SaveAsReadOnly). */
+    /** A read-only file without edits: outline "Save as" (SaveAsReadOnly). */
     val readOnlyClean =
         saved.copy(
             title = "invoice-notes.md",

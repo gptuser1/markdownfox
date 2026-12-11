@@ -65,7 +65,7 @@ class EditorScreenRenderTest(
         render(Samples.draft)
         rule.onNodeWithText("Untitled").assertIsDisplayed()
         rule.onNodeWithText("Draft · kept on this phone").assertIsDisplayed()
-        rule.onNodeWithContentDescription("Save as…").assertIsDisplayed()
+        rule.onNodeWithContentDescription("Save as").assertIsDisplayed()
     }
 
     @Test
@@ -135,7 +135,7 @@ class EditorScreenRenderTest(
         rule.onNodeWithText("Merge my edits into the new file").assertIsDisplayed()
         rule.onNodeWithText("Compare").assertExists()
         rule.onNodeWithText("Keep the file's version").assertExists()
-        rule.onNodeWithText("Use my version instead…").assertExists()
+        rule.onNodeWithText("Use my version").assertExists()
     }
 
     @Test

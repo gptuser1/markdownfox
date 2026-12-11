@@ -180,7 +180,7 @@ class TapCountAuditTest {
     fun `the menu offers Save all only while a folder file is unsaved`() {
         val (_, taps) = editor()
         taps.tap(MORE)
-        rule.onNodeWithText("Save as…").assertIsDisplayed()
+        rule.onNodeWithText("Save as").assertIsDisplayed()
         assertEquals(0, rule.onAllNodes(hasText("Save all", substring = true)).fetchSemanticsNodes().size)
     }
 

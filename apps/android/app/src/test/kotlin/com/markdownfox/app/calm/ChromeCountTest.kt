@@ -240,7 +240,7 @@ class ChromeCountTest {
         assertEquals(1, labels().count { it.startsWith(RESET_ZOOM) })
     }
 
-    // Read-only: the same seven controls; Save becomes Save as…
+    // Read-only: the same seven controls; Save becomes Save as
 
     @Test
     fun `read-only shows the same seven controls, Save as in Save's place`() {
@@ -281,7 +281,7 @@ class ChromeCountTest {
         const val PREVIEW = "Preview"
         const val OPEN_FOLDER = "Open folder"
         const val SAVE_ALL = "Save all"
-        const val SAVE_AS = "Save as…"
+        const val SAVE_AS = "Save as"
         const val RESET_ZOOM = "Reset zoom"
         val REST = listOf(TITLE, ALL_SAVED, COPY, MORE, CODE, SPLIT, PREVIEW)
     }

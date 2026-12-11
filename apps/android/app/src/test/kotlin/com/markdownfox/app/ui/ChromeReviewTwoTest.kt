@@ -103,22 +103,22 @@ class ChromeReviewTwoTest {
     @Test
     fun `UX2-1 at double font a draft's pill reads Save as in full`() {
         editor(Samples.draft, fontScale = 2f)
-        assertWhole("Save as…")
-        rule.onNodeWithContentDescription("Save as…").assertIsDisplayed()
+        assertWhole("Save as")
+        rule.onNodeWithContentDescription("Save as").assertIsDisplayed()
         assertFalse("a Save-as pill reads Save", "Save" in visibleTexts())
     }
 
     @Test
     fun `UX2-1 at double font a read-only file with edits reads Save as, never Save`() {
         editor(Samples.readOnly, fontScale = 2f)
-        assertWhole("Save as…")
+        assertWhole("Save as")
         assertFalse("a Save-as pill reads Save", "Save" in visibleTexts())
     }
 
     @Test
     fun `UX2-1 at double font a read-only file without edits reads Save as`() {
         editor(Samples.readOnlyClean, fontScale = 2f)
-        assertWhole("Save as…")
+        assertWhole("Save as")
     }
 
     @Test
@@ -139,11 +139,11 @@ class ChromeReviewTwoTest {
     fun `UX2-1 on a 360 dp phone in folder mode at double font Save as still says Save as`() {
         val folder = FolderUiState("product-docs", "t", listOf(FolderEntryRow("a", "notes.md", 0, false)), 1)
         editor(Samples.readOnly.copy(folder = folder), fontScale = 2f)
-        val full = rule.onAllNodesWithText("Save as…").fetchSemanticsNodes()
-        val short = rule.onAllNodesWithText("As…").fetchSemanticsNodes()
+        val full = rule.onAllNodesWithText("Save as").fetchSemanticsNodes()
+        val short = rule.onAllNodesWithText("As").fetchSemanticsNodes()
         assertTrue("neither Save as… nor the glyph's As… is shown", full.size + short.size == 1)
         assertFalse("a Save-as pill reads Save", "Save" in visibleTexts())
-        rule.onNodeWithContentDescription("Save as…").assertIsDisplayed()
+        rule.onNodeWithContentDescription("Save as").assertIsDisplayed()
     }
 
     // UX2-2: the banner says what failed and why, and survives 2×.
