@@ -203,3 +203,27 @@ fun EditButton(
         )
     }
 }
+
+/**
+ * The top bar's magnifier: opens the Navigator (outline, files and its search
+ * field), and closes it again while it is open. The title is plain text, so
+ * this is the only way in.
+ */
+@Composable
+fun NavigatorButton(
+    state: EditorUiState,
+    onAction: (EditorAction) -> Unit,
+) {
+    val open = state.navigator != null
+    IconButton(
+        onClick = { onAction(EditorAction.NavigatorTapped) },
+        modifier = Modifier.testTag("navigator-button"),
+    ) {
+        Icon(
+            AppIcons.search,
+            contentDescription =
+                stringResource(if (open) R.string.close_navigator else R.string.open_navigator),
+            tint = SS.colors.ink,
+        )
+    }
+}

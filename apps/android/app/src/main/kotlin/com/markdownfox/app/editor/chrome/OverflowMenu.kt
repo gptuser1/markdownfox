@@ -43,13 +43,10 @@ import com.markdownfox.app.ui.AppIcons
 
 /** The ⋮ menu's groups, in the spec's order; a divider separates each group. */
 private fun menuGroups(
-    copyInMenu: Boolean,
     saveAll: Boolean,
     showPictures: Boolean,
 ): List<List<MenuItem>> =
     listOfNotNull(
-        // Copy is a header action that moved in here at a large font: it comes first, not last (UX-29).
-        if (copyInMenu) listOf(MenuItem.Copy) else null,
         // Save all appears only while it applies, like the ≡ panel's row (rubric #2).
         listOfNotNull(
             MenuItem.New,
@@ -65,13 +62,9 @@ private fun menuGroups(
             MenuItem.ShowPictures.takeIf { showPictures },
             MenuItem.VersionHistory,
         ),
-        // With Copy in here already (it opens the same chooser), Copy as… would be a twin row.
-        listOfNotNull(
-            // Export… holds PDF, HTML, plain text and images (Andrew, 2026-11-04: one row, less menu).
-            MenuItem.Export,
-            MenuItem.Share,
-            MenuItem.CopyAs.takeUnless { copyInMenu },
-        ),
+        // Export… holds PDF, HTML, plain text and images (Andrew, 2026-11-04: one row, less menu).
+        // Copy as… is the only copy entry: the header has no Copy button.
+        listOf(MenuItem.Export, MenuItem.Share, MenuItem.CopyAs),
         listOf(MenuItem.Display, MenuItem.Settings),
     )
 
@@ -81,8 +74,7 @@ private fun menuGroups(
  * Insert image… · (Show pictures beside this file…) · Version history │
  * Export PDF · Export images… · Share · Copy as… │ View · Settings. The
  * "Aa" View icon opens the View sheet (wrapping, A4 page, theme, size) and
- * closes the menu; the View row is its twin. Above 1.5× font scale, Copy
- * moves in here too, under the icon row. Show pictures appears only while
+ * closes the menu; the View row is its twin. Show pictures appears only while
  * [picturesNeedFolder]. Save all (N) shows only in folder mode while
  * [unsavedCount] files are unsaved; the ≡ panel keeps its own row.
  * Keyboard shortcuts ("Ctrl F") show only with a hardware keyboard
@@ -97,7 +89,6 @@ private fun menuGroups(
 @Composable
 fun OverflowMenu(
     expanded: Boolean,
-    copyInMenu: Boolean,
     onChoose: (MenuItem) -> Unit,
     onDismiss: () -> Unit,
     unsavedCount: Int = 0,
@@ -116,7 +107,7 @@ fun OverflowMenu(
         HistoryRow(history)
         HorizontalDivider(thickness = SS.dimens.hairline, color = SS.colors.border)
         ScrollingRows(maxHeight = rowsMaxHeight) {
-            menuGroups(copyInMenu, saveAll = unsavedCount > 0, showPictures = picturesNeedFolder).forEachIndexed {
+            menuGroups(saveAll = unsavedCount > 0, showPictures = picturesNeedFolder).forEachIndexed {
                 index,
                 group,
                 ->

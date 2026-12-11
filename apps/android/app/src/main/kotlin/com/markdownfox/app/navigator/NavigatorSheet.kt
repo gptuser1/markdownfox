@@ -21,12 +21,8 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.focus.FocusRequester
-import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -49,8 +45,9 @@ private val IndentPerLevel = 14.dp
 /**
  * The Navigator, opened **below the header** so the title, the unsaved
  * dot and Save stay visible (ux-spec "Navigator"). The search field
- * autofocuses; an empty query shows the Outline and Files tabs, a typed
- * one shows the quick switcher's groups.
+ * waits for a tap: opening the Navigator never raises the keyboard, so
+ * the outline is there to browse first. An empty query shows the Outline
+ * and Files tabs, a typed one shows the quick switcher's groups.
  *
  * The sheet fills the height [modifier] gives it and its list scrolls
  * inside: a short outline leaves the sheet's own background below it,
@@ -64,13 +61,11 @@ fun NavigatorSheet(
     onAction: (NavigatorAction) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val focus = remember { FocusRequester() }
-    LaunchedEffect(Unit) { focus.requestFocus() }
     val pane = stringResource(R.string.nav_pane_title)
     // A pane title, so TalkBack announces the sheet as it opens (UX-13).
     Column(modifier.fillMaxWidth().background(SS.colors.chrome).semantics { paneTitle = pane }) {
         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(start = 12.dp, end = 4.dp)) {
-            SearchField(state, onAction, Modifier.weight(1f).padding(vertical = 12.dp).focusRequester(focus))
+            SearchField(state, onAction, Modifier.weight(1f).padding(vertical = 12.dp))
             // The visible way out (a 48 dp IconButton); Back and the title are its twins.
             IconButton(onClick = { onAction(NavigatorAction.Close) }, modifier = Modifier.size(SS.dimens.pillHitArea)) {
                 Icon(AppIcons.close, stringResource(R.string.close_navigator), tint = SS.colors.inkMuted)

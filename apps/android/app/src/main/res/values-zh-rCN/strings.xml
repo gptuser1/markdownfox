@@ -15,7 +15,6 @@
     <!-- 顶栏 -->
     <string name="open_navigator">打开导航器：大纲与文件</string>
     <string name="close_navigator">关闭导航器</string>
-    <string name="copy_all">全部复制</string>
     <string name="more">更多</string>
     <string name="open_folder_drawer">打开文件夹</string>
     <string name="close_folder_drawer">关闭文件列表</string>
@@ -85,8 +84,6 @@
     <string name="copy_markdown_hint">原样复制源文件</string>
     <string name="copy_formatted">复制格式化文本</string>
     <string name="copy_formatted_hint">适用于 Gmail、Google 文档、Word…</string>
-    <string name="copy_again_markdown">再次复制 Markdown</string>
-    <string name="copy_again_formatted">再次复制格式化文本</string>
     <string name="menu_display">视图</string>
     <string name="menu_display_hint">换行 · A4 页面 · 主题 · 字号</string>
     <string name="view_options">视图选项</string>

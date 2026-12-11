@@ -4,7 +4,6 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.junit4.createComposeRule
-import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -48,7 +47,7 @@ class EditorScreenRenderTest(
         rule.onNodeWithText("release-notes.md").assertIsDisplayed()
         rule.onNodeWithText("Saved · 2 min ago").assertIsDisplayed()
         rule.onNodeWithContentDescription("All saved").assertIsDisplayed()
-        rule.onNodeWithContentDescription("Copy all").assertIsDisplayed()
+        rule.onNodeWithContentDescription("More").assertIsDisplayed()
         rule.onNodeWithText("Code").assertIsSelected()
     }
 
@@ -69,13 +68,13 @@ class EditorScreenRenderTest(
     }
 
     @Test
-    fun `Save sits before Copy and the clean tick sits right beside it, with no hole`() {
+    fun `Save's slot ends where the menu button begins, with no hole`() {
         render(Samples.saved)
         val save = rule.onNodeWithContentDescription("All saved").getUnclippedBoundsInRoot()
-        val copy = rule.onNodeWithContentDescription("Copy all").getUnclippedBoundsInRoot()
-        // Save's slot ends where Copy's 48 dp target begins: Copy never moves,
+        val more = rule.onNodeWithContentDescription("More").getUnclippedBoundsInRoot()
+        // Save's slot ends where ⋮'s 48 dp target begins: ⋮ never moves,
         // and the right-aligned tick is one ordinary icon gap from it.
-        assertEquals(save.right.value, copy.left.value, 0.5f)
+        assertEquals(save.right.value, more.left.value, 0.5f)
     }
 
     @Test
@@ -203,10 +202,10 @@ class EditorScreenRenderTest(
     }
 
     @Test
-    fun `at twice the font size Copy moves into the menu and Save stays`() {
+    fun `at twice the font size Save and the menu stay in the header`() {
         render(Samples.unsaved, fontScale = 2f)
-        assertEquals(0, rule.onAllNodesWithContentDescription("Copy all").fetchSemanticsNodes().size)
         rule.onNodeWithContentDescription("Save").assertIsDisplayed()
+        rule.onNodeWithContentDescription("More").assertIsDisplayed()
         rule.onNodeWithContentDescription("Split").assertExists()
     }
 

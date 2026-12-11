@@ -677,9 +677,11 @@ separate Recent menu.
   field; Back closes it; tapping the title again closes it (the title
   stays visible above the sheet, and TalkBack reads "Navigator,
   expanded" or "collapsed"). One icon, no extra bar.
-- The search field **autofocuses with the keyboard up**. The sheet sits
-  above the keyboard, so the outline stays visible under the field. Back
-  or a swipe down closes the keyboard and shows the full outline.
+- The search field **takes no focus on its own**: opening the Navigator
+  leaves the keyboard down and the outline in view; a tap on the field
+  raises it, so the reader decides when to type. While it is up the sheet
+  sits above the keyboard, and Back or a swipe down closes the keyboard
+  and shows the full outline.
 - Matching is **word-start and contiguous only** ("sav" matches "Save
   flow" and "savings-plan.md", never "re*s*e*a*rch-o*v*erview"). Results
   are ranked headings, then recent files, then folder files. The Ctrl K

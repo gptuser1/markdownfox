@@ -29,9 +29,8 @@ import org.robolectric.annotation.Config
 
 /**
  * The Copy chooser (ux-spec "Top bar"): two rows, the last-used first, each
- * a 48 dp+ target that TalkBack reads by its title and purpose; long-press
- * Copy is named for what it repeats; ⋮ offers "Copy as…"; the section menu
- * offers the same two choices in the same order.
+ * a 48 dp+ target that TalkBack reads by its title and purpose; ⋮ offers
+ * "Copy as…"; the section menu offers the same two choices in the same order.
  */
 @RunWith(RobolectricTestRunner::class)
 @Config(qualifiers = "w412dp-h915dp-420dpi")
@@ -80,22 +79,9 @@ class CopyChooserTest {
     }
 
     @Test
-    fun `Copy opens the chooser, and its long-press is named for the choice it repeats`() {
-        show(Samples.saved.copy(copyFormat = CopyFormat.Formatted))
-        rule.onNodeWithContentDescription("Copy all").performClick()
-        assertEquals(EditorAction.CopyTapped, actions.last())
-        val longClick =
-            rule
-                .onNodeWithContentDescription("Copy all")
-                .fetchSemanticsNode()
-                .config[SemanticsActions.OnLongClick]
-        assertEquals("Copy formatted text again", longClick.label)
-    }
-
-    @Test
     fun `the menu offers Copy as…`() {
         show(Samples.saved.copy(overlay = EditorOverlay.Menu))
-        rule.onNodeWithText("Copy as…").performClick()
+        rule.onNodeWithText("Copy as").performClick()
         assertEquals(EditorAction.ChooseMenuItem(MenuItem.CopyAs), actions.last())
         assertEquals(0, rule.onAllNodesWithText("Copy as rich text").fetchSemanticsNodes().size)
     }

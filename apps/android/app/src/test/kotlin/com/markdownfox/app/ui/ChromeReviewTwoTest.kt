@@ -199,12 +199,10 @@ class ChromeReviewTwoTest {
         val bounds = chip.getBoundsInRoot()
         assertTrue("chip is ${bounds.width} wide", bounds.width >= 48.dp)
         assertTrue("chip is ${bounds.height} tall", bounds.height >= 48.dp)
-        // The text node, not the merged title button, so the chip's edge meets the text's.
         val title =
             rule
                 .onNode(
                     hasText("server-log-export.md", substring = true),
-                    useUnmergedTree = true,
                 ).getBoundsInRoot()
         assertTrue("the chip sits inside the title's tap area", bounds.left >= title.right)
         chip.performClick()

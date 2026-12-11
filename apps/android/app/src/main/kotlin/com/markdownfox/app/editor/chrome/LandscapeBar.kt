@@ -21,7 +21,7 @@ private val LandscapeBarHeight = 48.dp
 
 /**
  * Phone landscape: the header carries everything in one 48 dp bar
- * (≡ · title · mode · edit · Save · Copy · ⋮), with no bottom bar,
+ * (≡ · title · search · mode · edit · Save · ⋮), with no bottom bar,
  * so ~250 dp of text remains even with a 3-button nav bar (ux-spec
  * "System bars and insets"). Above [LANDSCAPE_COMPACT_FONT_SCALE] the
  * title folds to one line and the bar may grow, so the name, the dot and
@@ -31,7 +31,6 @@ private val LandscapeBarHeight = 48.dp
 fun LandscapeBar(
     state: EditorUiState,
     onAction: (EditorAction) -> Unit,
-    copyInMenu: Boolean,
     modifier: Modifier = Modifier,
 ) {
     Column(modifier.background(SS.colors.chrome).statusBarsPadding()) {
@@ -46,7 +45,7 @@ fun LandscapeBar(
                 Modifier.weight(1f).widthIn(min = TitleMinWidth),
                 compact = LocalDensity.current.fontScale > LANDSCAPE_COMPACT_FONT_SCALE,
             )
-            TopBarActions(state, onAction, copyInMenu)
+            TopBarActions(state, onAction)
         }
         ReadingLine(state.readingFraction)
     }

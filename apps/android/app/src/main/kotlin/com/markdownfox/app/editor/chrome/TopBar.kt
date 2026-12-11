@@ -1,8 +1,6 @@
 package com.markdownfox.app.editor.chrome
 
-import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
-import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -11,7 +9,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material3.Icon
@@ -21,9 +18,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.markdownfox.app.R
 import com.markdownfox.app.core.ui.SS
@@ -31,7 +25,6 @@ import com.markdownfox.app.editor.EditorAction
 import com.markdownfox.app.editor.EditorOverlay
 import com.markdownfox.app.editor.EditorUiState
 import com.markdownfox.app.folder.FolderAction
-import com.markdownfox.app.settings.CopyFormat
 import com.markdownfox.app.ui.AppIcons
 
 /** The title's minimum width; Save leaves it this much before taking more (UX2-1). */
@@ -45,22 +38,19 @@ const val PORTRAIT_COMPACT_FONT_SCALE = 1.5f
 const val LANDSCAPE_COMPACT_FONT_SCALE = 1.3f
 
 /**
- * The 56 dp header (docs/ux-spec.md, "Top bar"): ≡ · title · mode · edit
- * · Save · Copy · ⋮, with the reading-position line as its bottom hairline.
+ * The 56 dp header (docs/ux-spec.md, "Top bar"): ≡ · title · search · mode
+ * · edit · Save · ⋮, with the reading-position line as its bottom hairline.
  * The title keeps 120 dp and truncates before it can push the actions out.
  *
  * It paints the status-bar strip above itself in the chrome colour (UX-27)
  * and grows taller with the font rather than letting its two lines bleed
  * out (UX-7); above [PORTRAIT_COMPACT_FONT_SCALE] the two lines fold into
  * one ([TitleBlock]).
- *
- * @param copyInMenu above 1.5× font scale Copy moves into ⋮; Save never moves.
  */
 @Composable
 fun TopBar(
     state: EditorUiState,
     onAction: (EditorAction) -> Unit,
-    copyInMenu: Boolean,
     modifier: Modifier = Modifier,
 ) {
     Column(modifier.background(SS.colors.chrome).statusBarsPadding()) {
@@ -79,7 +69,7 @@ fun TopBar(
                 Modifier.weight(1f).widthIn(min = TitleMinWidth),
                 compact = LocalDensity.current.fontScale > PORTRAIT_COMPACT_FONT_SCALE,
             )
-            TopBarActions(state, onAction, copyInMenu)
+            TopBarActions(state, onAction)
         }
         ReadingLine(state.readingFraction)
     }
@@ -97,44 +87,35 @@ fun FolderButtonView(onAction: (EditorAction) -> Unit) {
     }
 }
 
-/** Save, Copy and ⋮: shared by the portrait header and the landscape bar. */
+/** Search, the view controls, Save and ⋮: shared by both bars. */
 @Composable
 fun RowScope.TopBarActions(
     state: EditorUiState,
     onAction: (EditorAction) -> Unit,
-    copyInMenu: Boolean,
 ) {
-    // View controls lead the action cluster: the mode chooser and the edit
-    // toggle sit to the left of Save, so Save / Copy / ⋮ keep their order. The
-    // magnifier is gone: a tap on the title opens the Navigator.
+    // The magnifier leads, then the two view controls, then Save and ⋮. Copy
+    // lives in ⋮ ("Copy as…"), so the header spends no 48 dp on it.
+    NavigatorButton(state, onAction)
     ModeButton(state, onAction)
     EditButton(state, onAction)
-    // Save sits before Copy. The slot keeps a fixed width so neither moves
-    // between states, and its content is right-aligned against Copy, so the
-    // slack falls on the title side, where it reads as title space. With
-    // Copy first, the clean tick sat alone with a 60 dp hole beside it.
+    // Save sits before ⋮. The slot keeps a fixed width so neither moves
+    // between states, and its content is right-aligned against ⋮, so the
+    // slack falls on the title side, where it reads as title space.
     SaveSlot(
         button = state.save.button,
         onTap = { onAction(EditorAction.SaveTapped) },
         onLongPress = { onAction(EditorAction.SaveLongPressed) },
-        // The Row measures Save before Copy, ⋮, the two view buttons and the
+        // The Row measures Save before ⋮, the three view buttons and the
         // weighted title, so Save's room still includes them: leave them their
         // 48 dp each and the title its minimum.
-        reserve = TitleMinWidth + SS.dimens.iconButton * (if (copyInMenu) 3 else 4),
+        reserve = TitleMinWidth + SS.dimens.iconButton * 4,
     )
-    if (!copyInMenu) {
-        Box {
-            CopyButton(state.copyFormat, onAction)
-            CopyChooser(state, onAction)
-        }
-    }
     Box {
         IconButton(onClick = { onAction(EditorAction.OpenMenu) }) {
             Icon(AppIcons.more, stringResource(R.string.more), tint = SS.colors.ink)
         }
         OverflowMenu(
             expanded = state.overlay == EditorOverlay.Menu,
-            copyInMenu = copyInMenu,
             onChoose = { onAction(EditorAction.ChooseMenuItem(it)) },
             onDismiss = { onAction(EditorAction.DismissOverlay) },
             unsavedCount = state.folder?.unsavedCount ?: 0,
@@ -151,42 +132,8 @@ fun RowScope.TopBarActions(
         )
         SaveMenu(state, onAction)
         ExportChooser(state, onAction)
-        // With Copy moved into ⋮, its chooser opens from ⋮.
-        if (copyInMenu) CopyChooser(state, onAction)
-    }
-}
-
-@OptIn(ExperimentalFoundationApi::class)
-@Composable
-private fun CopyButton(
-    last: CopyFormat,
-    onAction: (EditorAction) -> Unit,
-) {
-    val label = stringResource(R.string.copy_all)
-    val again =
-        stringResource(
-            if (last ==
-                CopyFormat.Formatted
-            ) {
-                R.string.copy_again_formatted
-            } else {
-                R.string.copy_again_markdown
-            },
-        )
-    Box(
-        contentAlignment = Alignment.Center,
-        modifier =
-            Modifier
-                .size(SS.dimens.iconButton)
-                .combinedClickable(
-                    role = Role.Button,
-                    onClickLabel = label,
-                    onLongClickLabel = again,
-                    onLongClick = { onAction(EditorAction.CopyLongPressed) },
-                    onClick = { onAction(EditorAction.CopyTapped) },
-                ).semantics { contentDescription = label },
-    ) {
-        Icon(AppIcons.copy, contentDescription = null, tint = SS.colors.ink)
+        // "Copy as…" in ⋮ opens this chooser.
+        CopyChooser(state, onAction)
     }
 }
 

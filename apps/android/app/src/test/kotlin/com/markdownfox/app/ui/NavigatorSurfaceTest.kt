@@ -10,13 +10,12 @@ import androidx.compose.ui.test.assertWidthIsEqualTo
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
-import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.unit.dp
 import com.markdownfox.app.editor.EditorAction
-import com.markdownfox.app.editor.chrome.TITLE_TAP_TAG
 import com.markdownfox.app.fixtures.EditorFixture
 import com.markdownfox.app.fixtures.Samples
 import com.markdownfox.app.navigator.NavigatorAction
@@ -122,12 +121,12 @@ class NavigatorSurfaceTest {
             val state by f.vm.uiState.collectAsState()
             Themed(dark = false) { EditorFor(state, f.vm::onAction) }
         }
-        rule.onNodeWithTag(TITLE_TAP_TAG).performClick()
+        rule.onNodeWithTag("navigator-button").performClick()
         rule.waitForIdle()
         assertNotNull("the first tap opens it", f.vm.uiState.value.navigator)
         rule.onNode(navigator).assertExists()
 
-        rule.onNodeWithTag(TITLE_TAP_TAG).performClick()
+        rule.onNodeWithTag("navigator-button").performClick()
         rule.waitForIdle()
         assertNull("the second tap closes it", f.vm.uiState.value.navigator)
         rule.onNode(navigator).assertDoesNotExist()
