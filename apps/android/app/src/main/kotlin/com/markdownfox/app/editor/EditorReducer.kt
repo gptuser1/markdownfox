@@ -27,8 +27,21 @@ object EditorReducer {
     ): EditorUiState =
         when (action) {
             is EditorAction.SelectMode -> {
-                // A mode switch ends Split's typing state.
-                state.copy(mode = action.mode, typingPane = null)
+                // A mode switch ends Split's typing state and closes the mode chooser.
+                state.copy(mode = action.mode, typingPane = null, overlay = null)
+            }
+
+            EditorAction.OpenModeMenu -> {
+                state.copy(overlay = EditorOverlay.ModeMenu)
+            }
+
+            EditorAction.ToggleEditing -> {
+                // Switching to read-only ends Split's typing state and the page's caret.
+                state.copy(
+                    editing = !state.editing,
+                    typingPane = null,
+                    preview = if (state.editing) state.preview.copy(editing = false) else state.preview,
+                )
             }
 
             EditorAction.OpenMenu -> {

@@ -9,6 +9,9 @@
     <string name="mode_code">Code</string>
     <string name="mode_split">Split</string>
     <string name="mode_preview">Preview</string>
+    <string name="view_mode">Change view mode</string>
+    <string name="edit_on">Editing on, tap to browse</string>
+    <string name="edit_off">Browse mode, tap to edit</string>
 
     <!-- Top bar -->
     <string name="open_navigator">Open Navigator: outline and files</string>

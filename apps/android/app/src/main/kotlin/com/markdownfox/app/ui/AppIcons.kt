@@ -45,6 +45,9 @@ object AppIcons {
     val search by lazy { icon("M11 4a7 7 0 1 0 0 14a7 7 0 1 0 0-14z", "M20 20l-4-4") }
     val reset by lazy { icon("M4 12a8 8 0 1 0 2.3-5.7", "M4 4v4h4") }
 
+    /** Edit toggle: a pencil, shown while editing is on (tap for read-only). */
+    val edit by lazy { icon("M4 20h4L19 9l-4-4L4 16v4z", "M14 6l4 4") }
+
     /** Save as…: a page with a plus, for the large-font Save-as pill (UX2-1). */
     val saveAs by lazy {
         icon("M7 3h7l5 5v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z", "M12 11v6", "M9 14h6")

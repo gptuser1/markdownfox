@@ -60,6 +60,12 @@ sealed interface EditorAction {
         val mode: ViewMode,
     ) : EditorAction
 
+    /** The top bar's mode button: opens the three-option view chooser. */
+    data object OpenModeMenu : EditorAction
+
+    /** The top bar's edit toggle. Editing is off by default; switching it off leaves read-only. */
+    data object ToggleEditing : EditorAction
+
     /** The header's Copy: opens the chooser, last-used choice first. */
     data object CopyTapped : EditorAction
 

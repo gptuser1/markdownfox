@@ -130,7 +130,7 @@ fun ViewMode.viewHighlight(): Pane? =
     }
 
 @Composable
-private fun modeLabel(mode: ViewMode): String =
+internal fun modeLabel(mode: ViewMode): String =
     stringResource(
         when (mode) {
             ViewMode.Code -> R.string.mode_code
@@ -139,7 +139,7 @@ private fun modeLabel(mode: ViewMode): String =
         },
     )
 
-private fun modeIcon(mode: ViewMode) =
+internal fun modeIcon(mode: ViewMode) =
     when (mode) {
         ViewMode.Code -> AppIcons.code
         ViewMode.Split -> AppIcons.split

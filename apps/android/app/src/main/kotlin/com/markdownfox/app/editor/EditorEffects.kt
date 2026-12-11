@@ -61,6 +61,23 @@ internal object EditorEffects {
                 vm.emit(EditorEvent.HideKeyboard)
             }
 
+            EditorAction.OpenModeMenu -> {
+                // The chooser opens over the top bar; commit the composing word and drop the keyboard
+                // so the menu is not jostled by an IME slide.
+                vm.active?.surface?.flushComposing()
+                vm.emit(EditorEvent.HideKeyboard)
+            }
+
+            EditorAction.ToggleEditing -> {
+                if (before.editing) {
+                    // Leaving edit mode: commit the word in flight, close the page's editor and
+                    // drop the keyboard. The view is read-only from here until editing turns on.
+                    vm.active?.surface?.flushComposing()
+                    if (before.preview.editing) vm.preview.endEditing()
+                    vm.emit(EditorEvent.HideKeyboard)
+                }
+            }
+
             is EditorAction.MenuHistory -> {
                 vm.active?.surface?.let { if (action.redo) it.redo() else it.undo() }
                 vm.refresh()

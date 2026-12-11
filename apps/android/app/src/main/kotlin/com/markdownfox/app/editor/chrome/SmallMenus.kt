@@ -1,10 +1,13 @@
 package com.markdownfox.app.editor.chrome
 
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.size
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
@@ -19,6 +22,7 @@ import com.markdownfox.app.editor.EditorAction
 import com.markdownfox.app.editor.EditorOverlay
 import com.markdownfox.app.editor.EditorUiState
 import com.markdownfox.app.editor.MenuItem
+import com.markdownfox.app.editor.ViewMode
 import com.markdownfox.app.settings.CopyFormat
 import com.markdownfox.app.ui.AppIcons
 
@@ -116,3 +120,88 @@ fun inkSwitchColors() =
         uncheckedTrackColor = SS.colors.segmentTrack,
         uncheckedBorderColor = SS.colors.border,
     )
+
+/**
+ * The top bar's mode button: one icon (the current mode's), which opens [ModeChooser].
+ * Shared by the portrait header and the landscape bar. [iconOnly] is kept so both
+ * call sites can pass their font-scale decision; the icon never changes size.
+ */
+@Composable
+fun ModeButton(
+    state: EditorUiState,
+    onAction: (EditorAction) -> Unit,
+    @Suppress("UNUSED_PARAMETER") iconOnly: Boolean,
+) {
+    Box {
+        IconButton(
+            onClick = { onAction(EditorAction.OpenModeMenu) },
+            modifier = Modifier.testTag("mode-button"),
+        ) {
+            Icon(
+                modeIcon(state.mode),
+                contentDescription = stringResource(R.string.view_mode),
+                tint = SS.colors.ink,
+            )
+        }
+        ModeChooser(state, onAction)
+    }
+}
+
+/** The mode chooser: Code / Split / Preview, each keeping its original glyph. */
+@Composable
+fun ModeChooser(
+    state: EditorUiState,
+    onAction: (EditorAction) -> Unit,
+) {
+    val chooser = state.overlay as? EditorOverlay.ModeMenu
+    val modes = if (state.isMarkdown) ViewMode.entries else listOf(ViewMode.Code)
+    DropdownMenu(
+        expanded = chooser != null,
+        onDismissRequest = { onAction(EditorAction.DismissOverlay) },
+        containerColor = SS.colors.chrome,
+    ) {
+        modes.forEach { mode ->
+            DropdownMenuItem(
+                text = {
+                    Text(
+                        modeLabel(mode),
+                        style = if (mode == state.mode) SS.type.bodyStrong else SS.type.body,
+                        color = SS.colors.ink,
+                    )
+                },
+                leadingIcon = {
+                    Icon(
+                        modeIcon(mode),
+                        contentDescription = null,
+                        tint = if (mode == state.mode) SS.colors.ink else SS.colors.inkMuted,
+                        modifier = Modifier.size(SS.dimens.iconButton / 2),
+                    )
+                },
+                onClick = { onAction(EditorAction.SelectMode(mode)) },
+                modifier = Modifier.testTag("mode-${mode.name.lowercase()}"),
+            )
+        }
+    }
+}
+
+/**
+ * The top bar's edit toggle: the icon *is* the state — pencil while editing,
+ * eye in read-only mode. Both bars share it.
+ */
+@Composable
+fun EditButton(
+    state: EditorUiState,
+    onAction: (EditorAction) -> Unit,
+) {
+    IconButton(
+        onClick = { onAction(EditorAction.ToggleEditing) },
+        modifier = Modifier.testTag("edit-toggle"),
+    ) {
+        Icon(
+            if (state.editing) AppIcons.edit else AppIcons.preview,
+            contentDescription =
+                stringResource(if (state.editing) R.string.edit_on else R.string.edit_off),
+            tint = if (state.editing) SS.colors.ink else SS.colors.inkMuted,
+        )
+    }
+}

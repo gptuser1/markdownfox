@@ -8,6 +8,9 @@
     <string name="mode_code">代码</string>
     <string name="mode_split">分屏</string>
     <string name="mode_preview">预览</string>
+    <string name="view_mode">切换视图模式</string>
+    <string name="edit_on">编辑已开启，点按切换为浏览</string>
+    <string name="edit_off">浏览模式，点按切换为编辑</string>
 
     <!-- 顶栏 -->
     <string name="open_navigator">打开导航器：大纲与文件</string>

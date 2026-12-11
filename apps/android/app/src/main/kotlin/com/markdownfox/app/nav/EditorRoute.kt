@@ -68,7 +68,8 @@ internal fun EditorRoute(
             // screen on every frame of a fling (PERF-13).
             anchorLine = vm.anchorLine::value,
             zoomPercent = state.previewZoom,
-            tapToEdit = settings.tapToEditPreview,
+            // Editing off is read-only: no tap-to-edit keyboard on the page either.
+            tapToEdit = settings.tapToEditPreview && state.editing,
             onAnchorLineChanged = { vm.onPaneTopLine(Pane.Preview, it) },
             onZoomChanged = {
                 percent,
@@ -158,6 +159,7 @@ internal fun codePaneFor(
             background,
             modifier,
             lineNumbers = showsLineNumbers(settings.lineNumbers, state.mode),
+            editable = state.editing,
             codeTheme = codeTheme,
         )
     }
