@@ -40,7 +40,7 @@ class TinySplitWindowTest {
         // A window this shape gets the landscape bar, where the modes are icons named for TalkBack.
         val splitMode = hasText("Split") or hasContentDescription("Split")
         assertTrue(rule.onAllNodes(splitMode).fetchSemanticsNodes().isNotEmpty())
-        rule.onNodeWithContentDescription("Copy all").assertExists()
+        rule.onNodeWithContentDescription("More").assertExists()
     }
 
     @Test

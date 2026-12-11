@@ -85,9 +85,6 @@ private val DrawerWidth = 320.dp
 /** A window this short is a phone on its side: one 48 dp bar, no bottom bar. */
 private val LandscapeMaxHeight = 480.dp
 
-/** Above this font scale the switcher goes icon-only and Copy moves into ⋮. */
-private const val LARGE_FONT_SCALE = 1.5f
-
 /**
  * The editor screen: a pure `(state, onAction)` composable, so it renders
  * under Robolectric in every state. The panes are slots: [codePane] is the
@@ -116,10 +113,9 @@ fun EditorScreen(
     val imeVisible = WindowInsets.isImeVisible
     LaunchedEffect(imeVisible) { onAction(EditorAction.ImeVisibilityChanged(imeVisible)) }
     BackHandler(enabled = !EditorReducer.backLeaves(state)) { onAction(EditorAction.BackPressed) }
-    val largeFont = LocalDensity.current.fontScale > LARGE_FONT_SCALE
     BoxWithConstraints(modifier.fillMaxSize().background(SS.colors.bg)) {
         val landscape = maxWidth > maxHeight && maxHeight < LandscapeMaxHeight
-        val layout = ScreenLayout(landscape, imeVisible, largeFont, stripRows, wide = maxWidth > maxHeight)
+        val layout = ScreenLayout(landscape, imeVisible, stripRows, wide = maxWidth > maxHeight)
         val behindDrawer = if (state.folderDrawer) Modifier.clearAndSetSemantics {} else Modifier
         // One progress for the whole drawer movement: the panel slides in over the
         // editor on it, and the editor behind is pushed along with it (SquircleCE's
@@ -155,7 +151,6 @@ fun EditorScreen(
 private data class ScreenLayout(
     val landscape: Boolean,
     val imeVisible: Boolean,
-    val largeFont: Boolean,
     /** Settings → Formatting bar, before the fallback. */
     val stripRows: StripRows = StripRows.One,
     /** Wider than tall: any landscape window, which always gets a one-row strip. */
@@ -245,9 +240,9 @@ private fun Header(
             Box(Modifier.background(SS.colors.chrome).statusBarsPadding())
 
         // Both bars paint the status-bar strip in the chrome colour themselves (UX-27).
-        layout.landscape -> LandscapeBar(state, onAction, layout.largeFont)
+        layout.landscape -> LandscapeBar(state, onAction)
 
-        else -> TopBar(state, onAction, layout.largeFont)
+        else -> TopBar(state, onAction)
     }
 }
 

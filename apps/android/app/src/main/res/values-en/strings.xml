@@ -16,9 +16,6 @@
     <!-- Top bar -->
     <string name="open_navigator">Open Navigator: outline and files</string>
     <string name="close_navigator">Close navigator</string>
-    <string name="navigator_expanded">Navigator, expanded</string>
-    <string name="navigator_collapsed">Navigator, collapsed</string>
-    <string name="copy_all">Copy all</string>
     <string name="more">More</string>
     <string name="open_folder_drawer">Open folder</string>
     <!-- UX2-4: the same ≡ collapses and restores the docked folder panel on tablets. -->
@@ -93,8 +90,6 @@
     <string name="copy_markdown_hint">The source, exactly as written</string>
     <string name="copy_formatted">Copy formatted text</string>
     <string name="copy_formatted_hint">For Gmail, Google Docs, Word…</string>
-    <string name="copy_again_markdown">Copy Markdown again</string>
-    <string name="copy_again_formatted">Copy formatted text again</string>
     <string name="menu_display">View</string>
     <string name="menu_display_hint">Wrap · A4 page · theme · size</string>
     <!-- The ⋮ menu's top-row icon: opens the View sheet. -->

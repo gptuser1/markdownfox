@@ -76,13 +76,14 @@ class HappyPathTest {
             assertCalm(f, "Switching to $mode")
         }
 
-        taps.tap("Copy all")
+        taps.tap("More")
+        taps.tap("Copy as")
         taps.tap("Copy Markdown")
         assertTrue(f.events.any { it is EditorEvent.CopyText })
         assertCalm(f, "Copying")
 
-        // Save and three mode switches: one tap each. Copy is two (Copy, then the choice, last used
-        // first); long-press Copy repeats the last choice in one.
-        assertEquals(6, taps.taps)
+        // Save and three mode switches: one tap each. Copy is three (⋮, Copy as…, then the choice,
+        // last used first).
+        assertEquals(7, taps.taps)
     }
 }

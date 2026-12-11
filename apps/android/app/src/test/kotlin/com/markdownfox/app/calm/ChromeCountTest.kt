@@ -154,7 +154,7 @@ class ChromeCountTest {
     @Test
     fun `unsaved changes the Save control, never adds one`() {
         show(Samples.unsaved)
-        assertRest(listOf(OPEN_FOLDER, TITLE, VIEW_MODE, EDIT_OFF, "Save", COPY, MORE))
+        assertRest(listOf(OPEN_FOLDER, TITLE, NAVIGATOR, VIEW_MODE, EDIT_OFF, "Save", MORE))
     }
 
     // Editing: the strip joins the header; the header keeps its order.
@@ -164,7 +164,7 @@ class ChromeCountTest {
         show(Samples.unsaved.copy(editing = true))
         val controls = controls()
         val labels = controls.map { it.label }
-        assertEquals(listOf(OPEN_FOLDER, TITLE, VIEW_MODE, EDIT_ON, "Save", COPY, MORE), labels.take(7))
+        assertEquals(listOf(OPEN_FOLDER, TITLE, NAVIGATOR, VIEW_MODE, EDIT_ON, "Save", MORE), labels.take(7))
         assertTrue("Bold" in labels && "Undo" in labels)
         assertFalse("the mode bar is gone", SPLIT in labels || PREVIEW in labels)
         assertEquals("bars while typing", 2, bars(controls))
@@ -185,13 +185,13 @@ class ChromeCountTest {
     @Test
     fun `folder mode adds only the folder button`() {
         show(Samples.saved.copy(folder = folder(dirty = false)))
-        assertRest(listOf(OPEN_FOLDER, TITLE, VIEW_MODE, EDIT_OFF, ALL_SAVED, COPY, MORE))
+        assertRest(listOf(OPEN_FOLDER, TITLE, NAVIGATOR, VIEW_MODE, EDIT_OFF, ALL_SAVED, MORE))
     }
 
     @Test
     fun `folder mode with unsaved files adds no Save all to the bars`() {
         show(Samples.unsaved.copy(folder = folder(dirty = true)))
-        assertRest(listOf(OPEN_FOLDER, TITLE, VIEW_MODE, EDIT_OFF, "Save", COPY, MORE))
+        assertRest(listOf(OPEN_FOLDER, TITLE, NAVIGATOR, VIEW_MODE, EDIT_OFF, "Save", MORE))
     }
 
     @Test
@@ -248,13 +248,13 @@ class ChromeCountTest {
     @Test
     fun `read-only shows the same controls, Save as in Save's place`() {
         show(Samples.readOnlyClean)
-        assertRest(listOf(OPEN_FOLDER, TITLE, VIEW_MODE, EDIT_OFF, SAVE_AS, COPY, MORE))
+        assertRest(listOf(OPEN_FOLDER, TITLE, NAVIGATOR, VIEW_MODE, EDIT_OFF, SAVE_AS, MORE))
     }
 
     @Test
     fun `read-only with edits is still the same controls`() {
         show(Samples.readOnly)
-        assertRest(listOf(OPEN_FOLDER, TITLE, VIEW_MODE, EDIT_OFF, SAVE_AS, COPY, MORE))
+        assertRest(listOf(OPEN_FOLDER, TITLE, NAVIGATOR, VIEW_MODE, EDIT_OFF, SAVE_AS, MORE))
     }
 
     // The folder header at 360 dp and 2× font. The header carries the folder,
@@ -284,18 +284,18 @@ class ChromeCountTest {
         const val KEYBOARD_PX = 900
         const val ROW_GAP_DP = 24
         const val TITLE = "Title"
-        const val COPY = "Copy all"
         const val ALL_SAVED = "All saved"
         const val MORE = "More"
         const val SPLIT = "Split"
         const val PREVIEW = "Preview"
         const val OPEN_FOLDER = "Open folder"
+        const val NAVIGATOR = "Open Navigator: outline and files"
         const val VIEW_MODE = "Change view mode"
         const val EDIT_OFF = "Browse mode, tap to edit"
         const val EDIT_ON = "Editing on, tap to browse"
         const val SAVE_ALL = "Save all"
         const val SAVE_AS = "Save as"
         const val RESET_ZOOM = "Reset zoom"
-        val REST = listOf(OPEN_FOLDER, TITLE, VIEW_MODE, EDIT_OFF, ALL_SAVED, COPY, MORE)
+        val REST = listOf(OPEN_FOLDER, TITLE, NAVIGATOR, VIEW_MODE, EDIT_OFF, ALL_SAVED, MORE)
     }
 }

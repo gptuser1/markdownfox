@@ -116,7 +116,8 @@ sealed interface EditorAction {
     /** "Tidy" on the prompt: the plan is applied as one undo step, after a History checkpoint. */
     data object TidyConfirmed : EditorAction
 
-    data object TitleTapped : EditorAction
+    /** The header's magnifier: opens the Navigator, or closes it if it is open (UX "Navigator"). */
+    data object NavigatorTapped : EditorAction
 
     data class ResetZoom(
         val pane: Pane,
