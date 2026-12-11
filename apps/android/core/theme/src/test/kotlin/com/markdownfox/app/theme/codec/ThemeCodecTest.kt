@@ -153,7 +153,7 @@ class ThemeCodecTest {
     @Test
     fun `a newer file is refused rather than half-read`() {
         assertEquals(
-            listOf("line 1, “version” is 2; this theme needs a newer SS Markdown"),
+            listOf("line 1, “version” is 2; this theme needs a newer Markdownfox"),
             problems("""{"version": 2, "name": "Future"}"""),
         )
         val current = ThemeCodec.decode("""{"version": ${Theme.SCHEMA_VERSION}, "name": "Now"}""")

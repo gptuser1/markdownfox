@@ -138,8 +138,8 @@ class OtherScreensRenderTest(
     fun about() {
         var openedSource = 0
         rule.setContent { Themed(dark) { AboutScreen("0.1.0", { openedSource++ }, {}, {}) } }
-        rule.onNodeWithText("Made by Scorchsoft").assertIsDisplayed()
-        rule.onNodeWithText("github.com/scorchsoft/ss-markdown").assertIsDisplayed()
+        rule.onNodeWithText("Made by the original authors").assertIsDisplayed()
+        rule.onNodeWithText("github.com/gptuser1/markdownfox").assertIsDisplayed()
         rule.onNodeWithText("Source code on GitHub").performClick()
         assertEquals(1, openedSource)
         rule

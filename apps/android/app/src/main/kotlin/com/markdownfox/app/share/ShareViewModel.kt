@@ -25,7 +25,7 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
 /**
- * Share into SS Markdown (ux-spec "Share into SS Markdown"; J9). Appending
+ * Share into Markdownfox (ux-spec "Share into Markdownfox"; J9). Appending
  * runs through the normal save pipeline: fingerprint check, backup,
  * verify and a history entry. If the target is open with unsaved edits,
  * the text is added to that buffer instead and left unsaved, so it can

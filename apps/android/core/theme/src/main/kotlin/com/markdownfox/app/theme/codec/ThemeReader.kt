@@ -50,7 +50,7 @@ internal class ThemeReader {
         if (version != Math.rint(version) || version < 1) {
             findings.problem(member, "must be a whole number from 1")
         } else if (version > Theme.SCHEMA_VERSION) {
-            findings.problem(member, "is ${plainNumber(version)}; this theme needs a newer SS Markdown")
+            findings.problem(member, "is ${plainNumber(version)}; this theme needs a newer Markdownfox")
         }
     }
 

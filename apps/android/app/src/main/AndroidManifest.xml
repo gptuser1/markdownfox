@@ -66,7 +66,7 @@
             </intent-filter>
         </activity>
 
-        <!-- Share into SS Markdown (J9): a small sheet over the sending app. -->
+        <!-- Share into Markdownfox (J9): a small sheet over the sending app. -->
         <activity
             android:name=".share.ShareActivity"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|navigation|density|uiMode|fontScale"

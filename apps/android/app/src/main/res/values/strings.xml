@@ -1,380 +1,361 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Every user-facing string. Copy follows the signed-off mockups
-     (docs/ux-spec.md). Plurals live in plurals.xml. -->
+<!-- 所有用户可见文案。文案以 docs/ux-spec.md 确认的原型为准。复数形式见同名 plurals。 -->
 <resources>
-    <string name="app_name">SS Markdown</string>
-    <string name="untitled">Untitled</string>
+    <string name="app_name">Markdownfox</string>
+    <string name="untitled">未命名</string>
 
-    <!-- View modes -->
-    <string name="mode_code">Code</string>
-    <string name="mode_split">Split</string>
-    <string name="mode_preview">Preview</string>
+    <!-- 视图模式 -->
+    <string name="mode_code">代码</string>
+    <string name="mode_split">分屏</string>
+    <string name="mode_preview">预览</string>
 
-    <!-- Top bar -->
-    <string name="open_navigator">Open Navigator: outline and files</string>
-    <string name="close_navigator">Close navigator</string>
-    <string name="navigator_expanded">Navigator, expanded</string>
-    <string name="navigator_collapsed">Navigator, collapsed</string>
-    <string name="copy_all">Copy all</string>
-    <string name="more">More</string>
-    <string name="open_folder_drawer">Open folder</string>
-    <!-- UX2-4: the same ≡ collapses and restores the docked folder panel on tablets. -->
-    <string name="hide_folder_panel">Hide folder</string>
-    <string name="show_folder_panel">Show folder</string>
-    <string name="close_folder_drawer">Close the file list</string>
-    <string name="unsaved_dot">Unsaved</string>
-    <string name="save">Save</string>
-    <string name="save_as">Save as…</string>
-    <!-- UX2-1: beside the Save-as glyph, when "Save as…" cannot fit at a very large font. Never "Save". -->
-    <string name="save_as_short">As…</string>
-    <string name="saving">Saving</string>
-    <string name="retry">Retry</string>
-    <string name="all_saved">All saved</string>
+    <!-- 顶栏 -->
+    <string name="open_navigator">打开导航器：大纲与文件</string>
+    <string name="close_navigator">关闭导航器</string>
+    <string name="navigator_expanded">导航器，已展开</string>
+    <string name="navigator_collapsed">导航器，已折叠</string>
+    <string name="copy_all">全部复制</string>
+    <string name="more">更多</string>
+    <string name="open_folder_drawer">打开文件夹</string>
+    <string name="hide_folder_panel">隐藏文件夹</string>
+    <string name="show_folder_panel">显示文件夹</string>
+    <string name="close_folder_drawer">关闭文件列表</string>
+    <string name="unsaved_dot">未保存</string>
+    <string name="save">保存</string>
+    <string name="save_as">另存为…</string>
+    <string name="save_as_short">另存…</string>
+    <string name="saving">正在保存</string>
+    <string name="retry">重试</string>
+    <string name="all_saved">已全部保存</string>
     <string name="breadcrumb_separator">" › "</string>
 
-    <!-- Status line -->
-    <string name="status_saved">Saved · %1$s</string>
-    <string name="status_autosaved">Autosaved · %1$s</string>
-    <string name="status_opened">Opened · %1$s</string>
-    <string name="status_unsaved">Unsaved</string>
-    <string name="status_saving">Saving…</string>
-    <string name="status_draft">Draft · kept on this phone</string>
-    <string name="status_unsaved_read_only">Unsaved · read-only</string>
-    <string name="status_unsaved_read_only_from">Unsaved · read-only, from %1$s</string>
-    <!-- UX2-14: beside the READ-ONLY badge, which already says read-only. -->
-    <string name="status_unsaved_from">Unsaved · from %1$s</string>
-    <string name="status_read_only">Read-only</string>
-    <string name="status_read_only_from">from %1$s</string>
-    <string name="status_failed">Couldn\'t save · %1$s</string>
-    <string name="status_autosave_paused">Autosave paused · %1$s</string>
-    <string name="badge_read_only">READ-ONLY</string>
-    <string name="big_file_mode">Big-file mode</string>
-    <string name="big_file_chip">Big file</string>
-    <string name="time_just_now">just now</string>
+    <!-- 状态栏 -->
+    <string name="status_saved">已保存 · %1$s</string>
+    <string name="status_autosaved">已自动保存 · %1$s</string>
+    <string name="status_opened">已打开 · %1$s</string>
+    <string name="status_unsaved">未保存</string>
+    <string name="status_saving">保存中…</string>
+    <string name="status_draft">草稿 · 保存在本机</string>
+    <string name="status_unsaved_read_only">未保存 · 只读</string>
+    <string name="status_unsaved_read_only_from">未保存 · 只读，来自 %1$s</string>
+    <string name="status_unsaved_from">未保存 · 来自 %1$s</string>
+    <string name="status_read_only">只读</string>
+    <string name="status_read_only_from">来自 %1$s</string>
+    <string name="status_failed">保存失败 · %1$s</string>
+    <string name="status_autosave_paused">自动保存已暂停 · %1$s</string>
+    <string name="badge_read_only">只读</string>
+    <string name="big_file_mode">大文件模式</string>
+    <string name="big_file_chip">大文件</string>
+    <string name="time_just_now">刚刚</string>
 
-    <!-- Save problems -->
-    <string name="problem_storage_full">storage full</string>
-    <string name="problem_permission">permission lost</string>
-    <string name="problem_missing">file moved or deleted</string>
-    <string name="problem_verify">the check after writing failed</string>
-    <string name="problem_backup">couldn\'t make a backup first</string>
-    <string name="problem_provider">the storage app reported an error</string>
-    <string name="problem_timed_out">the storage app took too long</string>
-    <string name="problem_changed">changed in another app</string>
-    <string name="problem_read_only">read-only</string>
+    <!-- 保存问题 -->
+    <string name="problem_storage_full">存储空间已满</string>
+    <string name="problem_permission">权限已丢失</string>
+    <string name="problem_missing">文件已移动或删除</string>
+    <string name="problem_verify">写入后的校验失败</string>
+    <string name="problem_backup">无法先创建备份</string>
+    <string name="problem_provider">存储应用报告错误</string>
+    <string name="problem_timed_out">存储应用响应超时</string>
+    <string name="problem_changed">已在其他应用中更改</string>
+    <string name="problem_read_only">只读</string>
 
-    <!-- Menu -->
-    <string name="menu_new">New</string>
-    <string name="menu_open_file">Open file…</string>
-    <string name="menu_open_folder">Open folder…</string>
-    <string name="menu_save_as">Save as…</string>
-    <!-- Folder mode only, while files are unsaved; %1$d is how many. -->
-    <string name="menu_save_all">Save all (%1$d)</string>
-    <string name="menu_find_replace">Find &amp; replace</string>
+    <!-- 菜单 -->
+    <string name="menu_new">新建</string>
+    <string name="menu_open_file">打开文件…</string>
+    <string name="menu_open_folder">打开文件夹…</string>
+    <string name="menu_save_as">另存为…</string>
+    <string name="menu_save_all">全部保存 (%1$d)</string>
+    <string name="menu_find_replace">查找和替换</string>
     <string name="menu_find_hint">Ctrl F</string>
-    <string name="menu_version_history">Version history</string>
-    <string name="menu_export">Export…</string>
+    <string name="menu_version_history">版本历史</string>
+    <string name="menu_export">导出…</string>
     <string name="export_pdf">PDF</string>
-    <string name="export_pdf_hint">Print, or save as a PDF</string>
+    <string name="export_pdf_hint">打印，或保存为 PDF</string>
     <string name="export_html">HTML</string>
-    <string name="export_html_hint">One web page, pictures included</string>
-    <string name="export_text">Plain text</string>
-    <string name="export_text_hint">No Markdown symbols, as for an email</string>
-    <string name="export_images">Images…</string>
-    <string name="export_images_hint">Diagrams, maths and pictures: ZIP or files</string>
-    <string name="msg_export_failed">Couldn\'t prepare the export. Open Preview, then try Export again.</string>
-    <string name="menu_export_images">Export images…</string>
-    <string name="menu_export_images_hint">ZIP or files</string>
-    <string name="menu_share">Share</string>
-    <string name="menu_copy_as">Copy as…</string>
-    <!-- The Copy chooser (ux-spec "Top bar"): the last-used choice is listed first. -->
-    <string name="copy_markdown">Copy Markdown</string>
-    <string name="copy_markdown_hint">The source, exactly as written</string>
-    <string name="copy_formatted">Copy formatted text</string>
-    <string name="copy_formatted_hint">For Gmail, Google Docs, Word…</string>
-    <string name="copy_again_markdown">Copy Markdown again</string>
-    <string name="copy_again_formatted">Copy formatted text again</string>
-    <string name="menu_display">View</string>
-    <string name="menu_display_hint">Wrap · A4 page · theme · size</string>
-    <!-- The ⋮ menu's top-row icon: opens the View sheet. -->
-    <string name="view_options">View options</string>
-    <!-- Long-click label on a mode segment (Code, Split, Preview). -->
-    <string name="view_options_for">View options for %1$s</string>
-    <string name="menu_settings">Settings</string>
-    <string name="menu_copy">Copy</string>
-    <string name="save_menu_autosave_file">Autosave this file</string>
+    <string name="export_html_hint">单个网页，含图片</string>
+    <string name="export_text">纯文本</string>
+    <string name="export_text_hint">去除 Markdown 符号，适合邮件使用</string>
+    <string name="export_images">图片…</string>
+    <string name="export_images_hint">图表、公式和图片：ZIP 或文件</string>
+    <string name="msg_export_failed">无法准备导出。请打开预览，然后重试导出。</string>
+    <string name="menu_export_images">导出图片…</string>
+    <string name="menu_export_images_hint">ZIP 或文件</string>
+    <string name="menu_share">分享</string>
+    <string name="menu_copy_as">复制为…</string>
+    <string name="copy_markdown">复制 Markdown</string>
+    <string name="copy_markdown_hint">原样复制源文件</string>
+    <string name="copy_formatted">复制格式化文本</string>
+    <string name="copy_formatted_hint">适用于 Gmail、Google 文档、Word…</string>
+    <string name="copy_again_markdown">再次复制 Markdown</string>
+    <string name="copy_again_formatted">再次复制格式化文本</string>
+    <string name="menu_display">视图</string>
+    <string name="menu_display_hint">换行 · A4 页面 · 主题 · 字号</string>
+    <string name="view_options">视图选项</string>
+    <string name="view_options_for">%1$s 的视图选项</string>
+    <string name="menu_settings">设置</string>
+    <string name="menu_copy">复制</string>
+    <string name="save_menu_autosave_file">为此文件开启自动保存</string>
 
-    <!-- Zoom -->
+    <!-- 缩放 -->
     <string name="zoom_chip">%1$d%%</string>
-    <string name="zoom_chip_reset">Reset zoom, now %1$d%%</string>
-    <string name="zoom_pinching">Pinching · %1$d%%</string>
+    <string name="zoom_chip_reset">重置缩放，当前 %1$d%%</string>
+    <string name="zoom_pinching">捏合缩放中 · %1$d%%</string>
 
-    <!-- Banners -->
-    <string name="recovered_title">Your unsaved edits are back</string>
-    <string name="recovered_body">The app closed unexpectedly at %1$s. Everything you typed up to then has been restored. The file on disk hasn\'t been touched.</string>
-    <string name="recovered_body_swipe">SS Markdown was closed before you saved, at %1$s. Everything you typed up to then has been restored. The file on disk hasn\'t been touched.</string>
-    <string name="recovered_got_it">Got it</string>
-    <string name="recovered_compare">Compare</string>
-    <string name="recovered_discard">Discard edits</string>
-    <string name="kept_title">Edits from last time couldn\'t be restored</string>
-    <string name="kept_discard">Discard them</string>
-    <string name="recovery_stopped_title">Recovery copies have stopped</string>
-    <string name="recovery_stopped_body">Your text is safe on screen, but if the app is closed now, recent typing could be lost. Save now, or Save as… somewhere else.</string>
-    <string name="changed_outside_banner">%1$s changed in another app. Nothing is overwritten.</string>
-    <string name="review">Review</string>
-    <!-- UX2-2: what failed and why, in the banner itself, so it survives any font size. -->
-    <string name="save_failed_banner_title">Couldn\'t save %1$s · %2$s</string>
-    <string name="save_failed_banner">Your text is safe on this phone.</string>
-    <string name="details">Details</string>
-    <string name="file_missing_banner">%1$s was moved or deleted.</string>
-    <string name="recreate">Recreate</string>
-    <string name="save_all_skipped">Skipped %1$s: %2$s</string>
-    <string name="dismiss">Dismiss</string>
-    <string name="open_failed_title">Couldn\'t open that file</string>
-    <string name="open_failed_missing">It was moved or deleted, or the app that stored it is gone. Nothing was changed.</string>
-    <string name="open_failed_permission">SS Markdown no longer has permission to read it. Open it again to give access. Nothing was changed.</string>
-    <string name="open_failed_timed_out">Its storage took too long to answer. Nothing was changed; try again when it\'s reachable.</string>
-    <string name="open_failed_unreadable">The app that stores it couldn\'t read it. Nothing was changed.</string>
-    <string name="open_failed_pick">Open a file…</string>
-    <string name="open_failed_retry">Try again</string>
-    <string name="encoding_unsupported_title">This file is %1$s, which SS Markdown can\'t save</string>
-    <string name="encoding_invalid_title">This file isn\'t valid %1$s text</string>
-    <string name="encoding_read_only_body">It\'s open read-only, so the file stays exactly as it is. Save as… keeps an editable UTF-8 copy.</string>
+    <!-- 横幅 -->
+    <string name="recovered_title">未保存的编辑已恢复</string>
+    <string name="recovered_body">应用在 %1$s 意外关闭。此前输入的内容已全部恢复，磁盘上的文件未被改动。</string>
+    <string name="recovered_body_swipe">Markdownfox 在 %1$s 于保存前关闭。此前输入的内容已全部恢复，磁盘上的文件未被改动。</string>
+    <string name="recovered_got_it">知道了</string>
+    <string name="recovered_compare">比较</string>
+    <string name="recovered_discard">放弃编辑</string>
+    <string name="kept_title">上次的编辑无法恢复</string>
+    <string name="kept_discard">放弃</string>
+    <string name="recovery_stopped_title">恢复副本已停止</string>
+    <string name="recovery_stopped_body">文本在屏幕上仍是安全的，但若此刻关闭应用，最近输入的内容可能丢失。请立即保存，或另存到其他位置。</string>
+    <string name="changed_outside_banner">%1$s 已在其他应用中更改，不会覆盖任何内容。</string>
+    <string name="review">查看</string>
+    <string name="save_failed_banner_title">无法保存 %1$s · %2$s</string>
+    <string name="save_failed_banner">文本已安全保存在本机。</string>
+    <string name="details">详情</string>
+    <string name="file_missing_banner">%1$s 已移动或删除。</string>
+    <string name="recreate">重新创建</string>
+    <string name="save_all_skipped">已跳过 %1$s：%2$s</string>
+    <string name="dismiss">关闭</string>
+    <string name="open_failed_title">无法打开该文件</string>
+    <string name="open_failed_missing">文件已移动或删除，或保存它的应用已不存在。未做任何更改。</string>
+    <string name="open_failed_permission">Markdownfox 已失去读取权限。请重新打开以授予访问权限。未做任何更改。</string>
+    <string name="open_failed_timed_out">存储响应超时。未做任何更改，可访问时请重试。</string>
+    <string name="open_failed_unreadable">保存该文件的应用无法读取它。未做任何更改。</string>
+    <string name="open_failed_pick">打开文件…</string>
+    <string name="open_failed_retry">重试</string>
+    <string name="encoding_unsupported_title">该文件为 %1$s 编码，Markdownfox 无法保存</string>
+    <string name="encoding_invalid_title">该文件不是有效的 %1$s 文本</string>
+    <string name="encoding_read_only_body">文件以只读方式打开，保持原样不变。使用「另存为」可保留可编辑的 UTF-8 副本。</string>
 
-    <!-- Messages -->
-    <string name="msg_saved_to">Saved to %1$s</string>
-    <string name="msg_all_saved">All saved</string>
-    <string name="msg_copied">Markdown copied</string>
-    <string name="msg_copied_formatted">Formatted text copied</string>
-    <string name="msg_copied_formatted_shortened">Formatted text copied, shortened to fit the clipboard</string>
-    <string name="msg_formatted_failed">Couldn\'t prepare formatted text, so the Markdown was copied</string>
-    <string name="msg_copy_too_large">Too large to copy. Share as file instead.</string>
-    <string name="msg_paste_too_large">Too large to paste on this phone. Nothing was changed.</string>
-    <string name="msg_edits_discarded">Edits discarded · kept in History</string>
-    <string name="msg_edits_discarded_no_history">Edits discarded · History is off, so only Undo brings them back</string>
-    <string name="msg_draft_deleted">Draft deleted</string>
-    <string name="msg_section_copied">Section copied as Markdown</string>
-    <string name="msg_section_copied_formatted">Section copied as formatted text</string>
-    <string name="msg_tidied">Tidied. Undo in ⋮ puts it back.</string>
-    <string name="tidy_button">Tidy Markdown</string>
-    <string name="tidy_title">Tidy this file?</string>
-    <string name="tidy_how">Tidy evens out how the Markdown is written without changing what the document says or how it looks. It removes extra blank lines and spaces at the ends of lines, puts a blank line around headings and code blocks, numbers numbered lists in order, and ends the file with one line break. Lines broken with two spaces stay broken.</string>
-    <string name="tidy_never">It never changes code blocks, tables, HTML or front matter, and it never guesses at broken Markdown: “#heading” or “**bold” stay as you wrote them.</string>
-    <string name="tidy_in_this_file">In this file it would fix:</string>
-    <string name="tidy_nothing">This file is already tidy.</string>
-    <string name="tidy_undo">Undo puts it back, and Version history keeps the file as it was.</string>
-    <string name="tidy_settings">How lists are numbered, and whether extra blank lines go, are in Settings → Tidy.</string>
-    <string name="tidy_confirm">Tidy</string>
-    <string name="tidy_final_newline">The line break at the end of the file</string>
-    <string name="tidy_unclosed_fence">A code block left open at the end (closed)</string>
+    <!-- 消息 -->
+    <string name="msg_saved_to">已保存至 %1$s</string>
+    <string name="msg_all_saved">已全部保存</string>
+    <string name="msg_copied">已复制 Markdown</string>
+    <string name="msg_copied_formatted">已复制格式化文本</string>
+    <string name="msg_copied_formatted_shortened">已复制格式化文本，并缩短以适配剪贴板</string>
+    <string name="msg_formatted_failed">无法准备格式化文本，已复制 Markdown</string>
+    <string name="msg_copy_too_large">内容过大无法复制，请改为以文件分享。</string>
+    <string name="msg_paste_too_large">内容过大，无法在本机粘贴。未做任何更改。</string>
+    <string name="msg_edits_discarded">编辑已放弃 · 保留在历史中</string>
+    <string name="msg_edits_discarded_no_history">编辑已放弃 · 历史已关闭，只能通过撤销恢复</string>
+    <string name="msg_draft_deleted">草稿已删除</string>
+    <string name="msg_section_copied">章节已复制为 Markdown</string>
+    <string name="msg_section_copied_formatted">章节已复制为格式化文本</string>
+    <string name="msg_tidied">已整理。可在 ⋮ 中撤销恢复。</string>
+    <string name="tidy_button">整理 Markdown</string>
+    <string name="tidy_title">整理此文件？</string>
+    <string name="tidy_how">整理会统一 Markdown 的书写方式，但不改变文档内容和外观。它会移除多余的空行和行尾空格，在标题和代码块周围补空行，按顺序编号有序列表，并在文件末尾保留一个换行。用两个空格换的行保持换行。</string>
+    <string name="tidy_never">它从不改动代码块、表格、HTML 或前置元数据，也不猜测损坏的 Markdown：“#标题”和“**粗体”保持原样。</string>
+    <string name="tidy_in_this_file">在此文件中将修正：</string>
+    <string name="tidy_nothing">该文件已经很整洁。</string>
+    <string name="tidy_undo">撤销可恢复，版本历史也会保留文件原样。</string>
+    <string name="tidy_settings">列表编号方式和是否移除多余空行，可在「设置 → 整理」中配置。</string>
+    <string name="tidy_confirm">整理</string>
+    <string name="tidy_final_newline">文件末尾的换行</string>
+    <string name="tidy_unclosed_fence">末尾未闭合的代码块（已闭合）</string>
     <plurals name="tidy_extra_blank_lines">
-        <item quantity="one">Extra blank lines in %d place</item>
-        <item quantity="other">Extra blank lines in %d places</item>
+        <item quantity="other">%d 处多余空行</item>
     </plurals>
     <plurals name="tidy_trailing_spaces">
-        <item quantity="one">Spaces at the end of %d line</item>
-        <item quantity="other">Spaces at the end of %d lines</item>
+        <item quantity="other">%d 行的行尾空格</item>
     </plurals>
     <plurals name="tidy_around_heading">
-        <item quantity="one">%d missing blank line by a heading</item>
-        <item quantity="other">%d missing blank lines by headings</item>
+        <item quantity="other">标题旁缺少 %d 处空行</item>
     </plurals>
     <plurals name="tidy_around_fence">
-        <item quantity="one">%d missing blank line by a code block</item>
-        <item quantity="other">%d missing blank lines by code blocks</item>
+        <item quantity="other">代码块旁缺少 %d 处空行</item>
     </plurals>
     <plurals name="tidy_heading_spacing">
-        <item quantity="one">Extra spaces after the # of %d heading</item>
-        <item quantity="other">Extra spaces after the # of %d headings</item>
+        <item quantity="other">%d 个标题的 # 后有多余空格</item>
     </plurals>
     <plurals name="tidy_list_numbering">
-        <item quantity="one">%d list number out of order</item>
-        <item quantity="other">%d list numbers out of order</item>
+        <item quantity="other">%d 处列表编号顺序错误</item>
     </plurals>
-    <string name="msg_replaced_all">Replaced %1$s</string>
-    <string name="msg_restored">Restored · your previous text is in History</string>
-    <string name="msg_renamed">Renamed</string>
-    <string name="msg_save_before_rename">Save your changes first, then rename</string>
-    <string name="msg_deleted">Deleted · its history is kept</string>
-    <string name="msg_duplicated">Duplicated</string>
-    <string name="msg_failed">That didn\'t work. Nothing was changed.</string>
-    <string name="msg_preview_pending">This arrives with the preview module.</string>
-    <string name="msg_autosave_file_on">Autosave on for this file</string>
-    <string name="msg_autosave_file_off">Autosave off for this file</string>
-    <string name="undo">Undo</string>
-    <string name="redo">Redo</string>
+    <string name="msg_replaced_all">已替换 %1$s</string>
+    <string name="msg_restored">已恢复 · 原文本保留在历史中</string>
+    <string name="msg_renamed">已重命名</string>
+    <string name="msg_save_before_rename">请先保存更改，再重命名</string>
+    <string name="msg_deleted">已删除 · 历史记录保留</string>
+    <string name="msg_duplicated">已复制</string>
+    <string name="msg_failed">操作失败。未做任何更改。</string>
+    <string name="msg_preview_pending">此功能随预览模块一起提供。</string>
+    <string name="msg_autosave_file_on">已为此文件开启自动保存</string>
+    <string name="msg_autosave_file_off">已为此文件关闭自动保存</string>
+    <string name="undo">撤销</string>
+    <string name="redo">重做</string>
 
-    <!-- Dirty prompt -->
-    <string name="leave_title">Save changes to %1$s?</string>
-    <string name="leave_save">Save</string>
-    <string name="leave_discard">Don\'t save</string>
-    <string name="leave_keep">Keep editing</string>
-    <string name="leave_note">“Don\'t save” keeps a copy in History, so it can be undone.</string>
-    <string name="table_delete_confirm_title">Delete this table?</string>
-    <string name="table_delete_confirm_body">The whole table goes, every row and its text. Undo brings it back.</string>
-    <string name="leave_draft_title">This draft isn\'t saved to a file yet</string>
-    <string name="leave_draft_save_as">Save as…</string>
-    <string name="leave_draft_keep">Keep as draft</string>
-    <string name="leave_draft_delete">Delete draft</string>
-    <string name="leave_draft_note">A kept draft stays on this phone, under Drafts in the Navigator. “Delete draft” can be undone straight after.</string>
-    <string name="leave_note_history_off">History is off, so “Don\'t save” can\'t be undone.</string>
+    <!-- 离开提示 -->
+    <string name="leave_title">保存对 %1$s 的更改？</string>
+    <string name="leave_save">保存</string>
+    <string name="leave_discard">不保存</string>
+    <string name="leave_keep">继续编辑</string>
+    <string name="leave_note">「不保存」会在历史中保留副本，因此仍可撤销。</string>
+    <string name="table_delete_confirm_title">删除此表格？</string>
+    <string name="table_delete_confirm_body">整个表格及其所有行和内容都会被删除。撤销可恢复。</string>
+    <string name="leave_draft_title">此草稿尚未保存到文件</string>
+    <string name="leave_draft_save_as">另存为…</string>
+    <string name="leave_draft_keep">保留为草稿</string>
+    <string name="leave_draft_delete">删除草稿</string>
+    <string name="leave_draft_note">保留的草稿会留在本机，位于导航器的「草稿」中。「删除草稿」可立即撤销。</string>
+    <string name="leave_note_history_off">历史已关闭，因此「不保存」无法撤销。</string>
 
-    <!-- Conflict sheet -->
-    <string name="conflict_title">%1$s changed since your unsaved edits</string>
-    <string name="conflict_body">Another app saved it. You have unsaved edits here. Nothing has been overwritten — both are kept.</string>
-    <string name="conflict_theirs">The file now</string>
-    <string name="conflict_mine">Your edits</string>
-    <string name="conflict_merge">Merge my edits into the new file</string>
-    <string name="conflict_merge_clean">Your edits merge cleanly</string>
-    <!-- UX2-15: Compare is one scrolling diff on every width today, so the label promises no columns. -->
-    <string name="conflict_compare">Compare</string>
-    <string name="conflict_keep_theirs">Keep the file\'s version</string>
-    <string name="conflict_keep_theirs_hint">Your edits stay in History, restorable any time</string>
-    <string name="conflict_keep_theirs_hint_history_off">History is off, so your edits will be gone</string>
-    <string name="conflict_use_mine">Use my version instead…</string>
-    <string name="conflict_no_base">The copy your edits started from was lost, so Merge isn\'t available. Compare to choose.</string>
-    <string name="use_mine_title">Use your version?</string>
-    <string name="use_mine_body">This replaces the other app\'s changes with your text when you save. Their version stays in History.</string>
-    <string name="use_mine_body_history_off">This replaces the other app\'s changes with your text when you save. History is off, so their version isn\'t kept.</string>
-    <string name="use_mine_confirm">Use my version</string>
-    <string name="cancel">Cancel</string>
+    <!-- 冲突面板 -->
+    <string name="conflict_title">%1$s 在你未保存的编辑之后发生了更改</string>
+    <string name="conflict_body">其他应用保存了该文件，你此处还有未保存的编辑。任何内容都不会被覆盖——两者都会保留。</string>
+    <string name="conflict_theirs">当前文件</string>
+    <string name="conflict_mine">你的编辑</string>
+    <string name="conflict_merge">将我的编辑合并到新文件</string>
+    <string name="conflict_merge_clean">你的编辑可无冲突合并</string>
+    <string name="conflict_compare">比较</string>
+    <string name="conflict_keep_theirs">保留文件版本</string>
+    <string name="conflict_keep_theirs_hint">你的编辑保留在历史中，可随时恢复</string>
+    <string name="conflict_keep_theirs_hint_history_off">历史已关闭，你的编辑将丢失</string>
+    <string name="conflict_use_mine">改用我的版本…</string>
+    <string name="conflict_no_base">你的编辑所基于的副本已丢失，无法合并。请通过比较来选择。</string>
+    <string name="use_mine_title">使用你的版本？</string>
+    <string name="use_mine_body">保存时将用你的文本替换其他应用的更改，对方版本保留在历史中。</string>
+    <string name="use_mine_body_history_off">保存时将用你的文本替换其他应用的更改。历史已关闭，对方版本不会保留。</string>
+    <string name="use_mine_confirm">使用我的版本</string>
+    <string name="cancel">取消</string>
 
-    <!-- Merge -->
-    <string name="merge_title">Merge into %1$s</string>
-    <string name="merge_where">Line %1$d. Both you and the other app changed this line.</string>
-    <string name="merge_where_section">Line %1$d · under “%2$s”. Both you and the other app changed this line.</string>
-    <string name="merge_theirs">In the file now</string>
-    <string name="merge_mine">Your edit</string>
-    <string name="merge_use_theirs">Use the file\'s version</string>
-    <string name="merge_use_mine">Use my version</string>
-    <string name="merge_keep_both">Keep both</string>
-    <string name="merge_edit">Edit by hand</string>
-    <string name="merge_edit_apply">Use this text</string>
-    <string name="merge_note">Nothing is written to the file until you save. You can undo the whole merge, and both originals are in History.</string>
-    <string name="merge_note_history_off">Nothing is written to the file until you save. History is off, so the originals aren\'t kept.</string>
-    <string name="merge_done">Done</string>
-    <string name="merge_previous">Previous overlap</string>
-    <string name="merge_next">Next overlap</string>
+    <!-- 合并 -->
+    <string name="merge_title">合并到 %1$s</string>
+    <string name="merge_where">第 %1$d 行：你和其他应用都修改了这一行。</string>
+    <string name="merge_where_section">第 %1$d 行 · 位于“%2$s”下：你和其他应用都修改了这一行。</string>
+    <string name="merge_theirs">当前文件中</string>
+    <string name="merge_mine">你的编辑</string>
+    <string name="merge_use_theirs">使用文件版本</string>
+    <string name="merge_use_mine">使用我的版本</string>
+    <string name="merge_keep_both">两者都保留</string>
+    <string name="merge_edit">手动编辑</string>
+    <string name="merge_edit_apply">使用此文本</string>
+    <string name="merge_note">保存前不会写入文件。你可以撤销整个合并，两个原始版本都在历史中。</string>
+    <string name="merge_note_history_off">保存前不会写入文件。历史已关闭，原始版本不会保留。</string>
+    <string name="merge_done">完成</string>
+    <string name="merge_previous">上一处冲突</string>
+    <string name="merge_next">下一处冲突</string>
 
-    <!-- Compare -->
-    <string name="compare_title">Compare %1$s</string>
-    <string name="compare_changes">Changes</string>
-    <string name="compare_theirs">File\'s version</string>
-    <string name="compare_mine">My version</string>
-    <string name="compare_note">− (red, struck through) is text only in the file; + (green) is text only in yours.</string>
-    <string name="compare_keep_theirs">Keep the file\'s version</string>
-    <string name="compare_merge">Merge my edits</string>
-    <string name="compare_mine_tag">mine</string>
-    <string name="compare_file_tag">file</string>
+    <!-- 比较 -->
+    <string name="compare_title">比较 %1$s</string>
+    <string name="compare_changes">更改</string>
+    <string name="compare_theirs">文件版本</string>
+    <string name="compare_mine">我的版本</string>
+    <string name="compare_note">−（红色删除线）为仅存在于文件中的文本；+（绿色）为仅存在于你版本中的文本。</string>
+    <string name="compare_keep_theirs">保留文件版本</string>
+    <string name="compare_merge">合并我的编辑</string>
+    <string name="compare_mine_tag">我的</string>
+    <string name="compare_file_tag">文件</string>
     <string name="compare_no_tag" translatable="false"></string>
 
-    <!-- Find -->
-    <string name="find_hint">Find</string>
-    <string name="find_count">%1$d of %2$d</string>
-    <string name="find_count_capped">%1$d of %2$d+</string>
-    <string name="find_none">No matches</string>
-    <!-- After the count when Next or Previous wrapped round: "1 of 12, from the top". -->
-    <string name="find_wrapped_first">%1$s, from the top</string>
-    <string name="find_wrapped_last">%1$s, from the end</string>
-    <string name="find_invalid">Not a valid pattern</string>
-    <string name="find_previous">Previous match</string>
-    <string name="find_next">Next match</string>
-    <string name="find_replace_toggle">Replace</string>
-    <string name="find_replace_hint">Replace with</string>
-    <string name="find_replace_one">Replace</string>
-    <string name="find_replace_all">All</string>
-    <string name="find_match_case">Match case</string>
-    <string name="find_whole_word">Whole word</string>
-    <string name="find_regex">Regular expression</string>
-    <string name="find_close">Close find</string>
+    <!-- 查找 -->
+    <string name="find_hint">查找</string>
+    <string name="find_count">%1$d / %2$d</string>
+    <string name="find_count_capped">%1$d / %2$d+</string>
+    <string name="find_none">无匹配结果</string>
+    <string name="find_wrapped_first">%1$s，从头开始</string>
+    <string name="find_wrapped_last">%1$s，从末尾开始</string>
+    <string name="find_invalid">不是有效的模式</string>
+    <string name="find_previous">上一个匹配</string>
+    <string name="find_next">下一个匹配</string>
+    <string name="find_replace_toggle">替换</string>
+    <string name="find_replace_hint">替换为</string>
+    <string name="find_replace_one">替换</string>
+    <string name="find_replace_all">全部</string>
+    <string name="find_match_case">区分大小写</string>
+    <string name="find_whole_word">全字匹配</string>
+    <string name="find_regex">正则表达式</string>
+    <string name="find_close">关闭查找</string>
 
-    <!-- Navigator -->
-    <string name="nav_search_hint">Jump to a heading or file</string>
-    <string name="nav_files">Files</string>
-    <string name="nav_top">Top of document</string>
-    <string name="nav_here">You\'re here</string>
-    <string name="nav_pane_title">Navigator</string>
-    <string name="nav_long_press_hint">Long-press a heading to copy its section</string>
-    <string name="nav_in_file">In this file</string>
-    <string name="nav_recent">Recent</string>
-    <string name="nav_recent_files">Recent files</string>
-    <string name="nav_in_folder">In %1$s</string>
-    <string name="nav_drafts">Drafts · on this phone</string>
-    <string name="nav_old_draft">Old draft</string>
-    <string name="nav_open_file">Open a file…</string>
-    <string name="nav_no_results">Nothing matches “%1$s”</string>
-    <string name="nav_no_headings">No headings yet. Lines that start with # appear here.</string>
+    <!-- 导航器 -->
+    <string name="nav_search_hint">跳转到标题或文件</string>
+    <string name="nav_files">文件</string>
+    <string name="nav_top">文档开头</string>
+    <string name="nav_here">你在这里</string>
+    <string name="nav_pane_title">导航器</string>
+    <string name="nav_long_press_hint">长按标题可复制其章节</string>
+    <string name="nav_in_file">此文件中</string>
+    <string name="nav_recent">最近</string>
+    <string name="nav_recent_files">最近的文件</string>
+    <string name="nav_in_folder">在 %1$s 中</string>
+    <string name="nav_drafts">草稿 · 在本机</string>
+    <string name="nav_old_draft">旧草稿</string>
+    <string name="nav_open_file">打开文件…</string>
+    <string name="nav_no_results">没有匹配“%1$s”的内容</string>
+    <string name="nav_no_headings">暂无标题。以 # 开头的行会显示在这里。</string>
     <string name="nav_ctrl_k">Ctrl K</string>
-    <string name="nav_row_menu">More for %1$s</string>
-    <string name="nav_delete_draft">Delete draft</string>
+    <string name="nav_row_menu">%1$s 的更多操作</string>
+    <string name="nav_delete_draft">删除草稿</string>
 
-    <!-- Section menu -->
-    <string name="section_copy">Copy section as Markdown</string>
-    <string name="section_copy_formatted">Copy section as formatted text</string>
-    <string name="section_select">Select section</string>
-    <string name="section_export">Export section…</string>
-    <string name="section_select_text">Select text instead</string>
+    <!-- 章节菜单 -->
+    <string name="section_copy">复制章节为 Markdown</string>
+    <string name="section_copy_formatted">复制章节为格式化文本</string>
+    <string name="section_select">选择章节</string>
+    <string name="section_export">导出章节…</string>
+    <string name="section_select_text">改为选择文本</string>
 
-    <!-- View (⋮ → View, or long-press a mode) -->
-    <string name="display_title">View</string>
-    <string name="display_lines">Lines</string>
-    <string name="display_appearance">Appearance</string>
-    <string name="appearance_system">System</string>
-    <string name="appearance_light">Light</string>
-    <string name="appearance_dark">Dark</string>
-    <string name="wrap_on">Wrap</string>
-    <string name="wrap_off">No wrap</string>
-    <string name="display_theme_placeholder">Preview themes, fonts and page modes arrive with the theme module.</string>
+    <!-- 视图 -->
+    <string name="display_title">视图</string>
+    <string name="display_lines">行</string>
+    <string name="display_appearance">外观</string>
+    <string name="appearance_system">跟随系统</string>
+    <string name="appearance_light">浅色</string>
+    <string name="appearance_dark">深色</string>
+    <string name="wrap_on">自动换行</string>
+    <string name="wrap_off">不换行</string>
+    <string name="display_theme_placeholder">预览主题、字体和页面模式随主题模块一起提供。</string>
 
-    <!-- Big file -->
-    <string name="big_file_title">Big-file mode</string>
-    <string name="big_file_body">This file is large for this phone, so a few extras are paused to keep typing fast: live preview while typing, the diagram cache and spell suggestions. Everything you type is still saved and recoverable.</string>
-    <string name="too_large">This %1$s file needs about %2$s, and this phone allows %3$s.</string>
-    <string name="too_large_now">This %1$s file needs about %2$s, and only %3$s is free right now. Closing other files may help.</string>
-    <string name="ok">OK</string>
+    <!-- 大文件 -->
+    <string name="big_file_title">大文件模式</string>
+    <string name="big_file_body">此文件对本机而言较大，为保证输入流畅，部分附加功能已暂停：输入时的实时预览、图表缓存和拼写建议。你输入的所有内容仍会被保存并可恢复。</string>
+    <string name="too_large">此 %1$s 文件约需 %2$s，而本机允许 %3$s。</string>
+    <string name="too_large_now">此 %1$s 文件约需 %2$s，当前仅剩 %3$s 可用。关闭其他文件可能有帮助。</string>
+    <string name="ok">确定</string>
 
-    <!-- Save failure -->
-    <string name="save_failed_title">Couldn\'t save</string>
-    <string name="save_failed_untouched">Your text is safe on this phone, and the file on disk was not changed.</string>
+    <!-- 保存失败 -->
+    <string name="save_failed_title">无法保存</string>
+    <string name="save_failed_untouched">文本已安全保存在本机，磁盘上的文件未被改动。</string>
 
-    <!-- Preview slot -->
-    <!-- The fast-scroll bubble in a Code pane with no heading above its top (ux-spec "Fast scroll"). -->
-    <string name="fast_scroll_line">Line %1$d</string>
-    <string name="preview_placeholder">Preview draws here (a stand-in where no WebView runs)</string>
+    <!-- 预览占位 -->
+    <string name="fast_scroll_line">第 %1$d 行</string>
+    <string name="preview_placeholder">预览显示在此处（无 WebView 时显示占位）</string>
 
-    <!-- Bottom bar while the keyboard is up: Done hides it -->
-    <string name="split_divider">Resize panes</string>
-    <string name="split_top_larger">Make top larger</string>
-    <string name="split_top_smaller">Make top smaller</string>
+    <!-- 键盘弹起时的底栏 -->
+    <string name="split_divider">调整分栏大小</string>
+    <string name="split_top_larger">增大上栏</string>
+    <string name="split_top_smaller">减小上栏</string>
 
-    <!-- Folder -->
-    <string name="folder_find">Find a file</string>
-    <string name="folder_unsaved">Unsaved: %1$d</string>
-    <string name="folder_save_all">Save all</string>
-    <string name="folder_changed">Changed</string>
-    <string name="folder_new_file">New file here</string>
-    <string name="folder_open_another">Open another folder</string>
-    <string name="folder_close">Close folder</string>
-    <string name="folder_show_all">Show all files</string>
-    <string name="folder_list_failed">Couldn\'t read this folder.</string>
-    <string name="file_rename">Rename</string>
-    <string name="file_duplicate">Duplicate</string>
-    <string name="file_delete">Delete</string>
-    <string name="file_delete_title">Delete %1$s?</string>
-    <string name="file_delete_body">The file is deleted from the folder. Its version history stays in SS Markdown.</string>
-    <string name="file_name">Name</string>
-    <!-- Pictures beside the document (ux-spec "Pictures"). -->
-    <string name="menu_insert_image">Insert image…</string>
-    <string name="menu_show_pictures">Show pictures beside this file…</string>
-    <string name="copy_picture_title">Copy this picture next to the file?</string>
-    <string name="copy_picture_body">It is outside this file\'s folder, so a link to it would not work elsewhere. SS Markdown copies it into an images folder beside the file and links to the copy.</string>
-    <string name="copy_picture_confirm">Copy into this file\'s folder</string>
-    <string name="msg_picture_folder_granted">Showing pictures from %1$s</string>
-    <string name="msg_picture_folder_unrelated">That folder doesn\'t hold this file. Choose the folder it\'s in.</string>
-    <string name="msg_picture_too_large">That picture is too large (over 32 MB)</string>
-    <string name="msg_picture_not_image">That file isn\'t a picture</string>
-    <string name="msg_picture_failed">Couldn\'t add the picture</string>
-    <string name="msg_picture_insert_stopped">Insert image stopped: another file opened</string>
-    <string name="msg_picture_copied_not_linked">Insert image stopped: another file opened. The picture was copied to %1$s beside the file you left</string>
-    <string name="msg_pictures_stayed">Saved. Its pictures stayed with the draft: insert them again here</string>
+    <!-- 文件夹 -->
+    <string name="folder_find">查找文件</string>
+    <string name="folder_unsaved">未保存：%1$d</string>
+    <string name="folder_save_all">全部保存</string>
+    <string name="folder_changed">已更改</string>
+    <string name="folder_new_file">在此新建文件</string>
+    <string name="folder_open_another">打开其他文件夹</string>
+    <string name="folder_close">关闭文件夹</string>
+    <string name="folder_show_all">显示所有文件</string>
+    <string name="folder_list_failed">无法读取此文件夹。</string>
+    <string name="file_rename">重命名</string>
+    <string name="file_duplicate">创建副本</string>
+    <string name="file_delete">删除</string>
+    <string name="file_delete_title">删除 %1$s？</string>
+    <string name="file_delete_body">文件将从文件夹中删除，其版本历史仍保留在 Markdownfox 中。</string>
+    <string name="file_name">名称</string>
+    <string name="menu_insert_image">插入图片…</string>
+    <string name="menu_show_pictures">显示此文件旁的图片…</string>
+    <string name="copy_picture_title">将图片复制到文件旁边？</string>
+    <string name="copy_picture_body">图片位于此文件所在文件夹之外，直接链接在其他地方无法使用。Markdownfox 会将其复制到文件旁的 images 文件夹并链接副本。</string>
+    <string name="copy_picture_confirm">复制到此文件所在文件夹</string>
+    <string name="msg_picture_folder_granted">正在显示 %1$s 中的图片</string>
+    <string name="msg_picture_folder_unrelated">该文件夹不包含此文件，请选择它所在的文件夹。</string>
+    <string name="msg_picture_too_large">该图片过大（超过 32 MB）</string>
+    <string name="msg_picture_not_image">该文件不是图片</string>
+    <string name="msg_picture_failed">无法添加图片</string>
+    <string name="msg_picture_insert_stopped">插入图片已停止：打开了其他文件</string>
+    <string name="msg_picture_copied_not_linked">插入图片已停止：打开了其他文件。图片已复制到你离开的文件旁的 %1$s</string>
+    <string name="msg_pictures_stayed">已保存。图片仍与草稿一起保留：请在此处重新插入</string>
 </resources>

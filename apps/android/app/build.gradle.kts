@@ -66,7 +66,7 @@ android {
         // AndroidX libraries bring with them. Keep both here or the zh-rCN
         // resources get stripped from the APK.
         localeFilters += "en"
-        localeFilters += "zh"
+        localeFilters += "zh-rCN"
     }
 
     signingConfigs {

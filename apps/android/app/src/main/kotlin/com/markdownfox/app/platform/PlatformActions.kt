@@ -177,7 +177,7 @@ class PlatformActions(
     }
 
     companion object {
-        private const val SOURCE = "https://github.com/scorchsoft/ss-markdown"
+        private const val SOURCE = "https://github.com/gptuser1/markdownfox"
         private const val SHARED_DIR = "shared"
         private const val IMPORT_PREFIX = "import-"
 

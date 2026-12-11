@@ -13,7 +13,7 @@ data class Insertion(
 
 /**
  * Where shared text goes in a file, and with what around it (ux-spec
- * "Share into SS Markdown"). Pure, so Bottom/Top and both prefixes are
+ * "Share into Markdownfox"). Pure, so Bottom/Top and both prefixes are
  * unit tests. The rest of the file is never touched: only one insertion.
  */
 object AppendPlanner {

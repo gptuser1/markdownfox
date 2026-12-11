@@ -78,7 +78,7 @@ sealed interface EditorEvent {
         val url: String,
     ) : EditorEvent
 
-    /** Export images, separate files: `Downloads/SS Markdown/<folder>/`. */
+    /** Export images, separate files: `Downloads/Markdownfox/<folder>/`. */
     class SaveToDownloads(
         val folder: String,
         val files: List<ExportFile>,

@@ -101,7 +101,7 @@ object Samples {
         listOf(
             "# Release notes",
             "",
-            "SS Markdown 1.0",
+            "Markdownfox 1.0",
             "",
             "## Checklist",
             "- [x] Code, Split and Preview",

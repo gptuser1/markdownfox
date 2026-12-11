@@ -14,7 +14,7 @@ import java.security.MessageDigest
 
 /**
  * Android Direct Share targets for recent files (ADR 0017; ux-spec "Share
- * into SS Markdown"): the system share sheet shows the user's recent files,
+ * into Markdownfox"): the system share sheet shows the user's recent files,
  * and tapping one opens our sheet with that file chosen. The same
  * shortcuts appear in the launcher's long-press menu, where they open the
  * file.
