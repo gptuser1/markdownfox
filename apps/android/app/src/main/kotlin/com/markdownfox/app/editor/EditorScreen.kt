@@ -19,12 +19,13 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.layout.imeAnimationSource
 import androidx.compose.foundation.layout.imeAnimationTarget
-import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.isImeVisible
+import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.union
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.material3.VerticalDivider
@@ -278,7 +279,11 @@ private fun Footer(
         onTableAction = { action ->
             onAction(EditorAction.Table(PreviewStripKeys.tableOp(action)))
         },
-        modifier = if (layout.imeVisible) Modifier.imePadding() else Modifier.navigationBarsPadding(),
+        // One inset, always: the larger of the navigation bar and the keyboard. Switching
+        // between the two made the strip jump to the keyboard's height the moment a tap
+        // raised it, which read as a second bar sliding out. A floating keyboard sits off
+        // the bottom, so its inset is zero and the strip stays put.
+        modifier = Modifier.windowInsetsPadding(WindowInsets.navigationBars.union(WindowInsets.ime)),
         rows = rows,
     )
 }
